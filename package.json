@@ -1,0 +1,10 @@
+{
+  "name": "ccaytos-web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sitio web institucional de Ccaytos AQP — voluntariado juvenil de Arequipa",
+  "scripts": {
+    "contraste": "node scripts/contraste.mjs"
+  }
+}

@@ -1,0 +1,83 @@
+# Parametrización del cliente — ÚNICO punto de verdad de los datos del proyecto.
+# Plantilla: .claude/templates/cliente.yml.tpl
+# Los TODO que quedan son bloqueos reales de la Fase 0 (ver docs/00-brief.md §7).
+
+cliente:
+  nombre: Ccaytos AQP
+  nombre_corto: Ccaytos
+  tipo: ong
+  sector: voluntariado juvenil
+  ubicacion: Arequipa, Perú
+  idioma: es-PE
+  fundacion: 2021-12-21
+
+proyecto:
+  concepto: "Un hilo que se vuelve tejido — cada voluntario es un hilo; juntos forman un tejido fuerte"
+  cta_primario: "Aliémonos (formulario de alianzas)"
+  cta_secundario: "Únete como voluntario"
+  mvp:
+    - /
+    - /nosotros/
+    - /ejes/
+    - /aliados/
+    - /contacto/
+
+stack:
+  arquitectura: mpa-estatico
+  generador: astro
+  css: css-puro
+  js_permitido: minimo
+  librerias_aprobadas: []        # VACÍO tras cerrar la Fase 1: ninguna librería
+                                 # justifica su costo (ver docs/01-referencias.md)
+  contenido: estatico            # 2026-12-09: sin CMS. El contenido lo gestiona el
+                                 # responsable técnico en el repo. No hace falta
+                                 # interfaz de edición para el cliente.
+
+hosting:
+  plataforma: github-pages
+  repo: TODO                     # idealmente en una organización de GitHub de Ccaytos
+  dominio: TODO
+  dueno_dominio: TODO
+  correo_institucional: TODO
+  analitica: cloudflare-web-analytics   # alternativa: goatcounter
+
+formularios:
+  backend: apps-script
+  endpoint: TODO
+  antispam: honeypot + cloudflare-turnstile
+  destino: TODO                  # Google Sheet de Ccaytos + aviso por correo a quién
+  requeridos:
+    - alianzas
+    - voluntariado
+    - contacto
+
+presupuesto_rendimiento:
+  lcp_movil_s: 2.5
+  cls: 0.1
+  inp_ms: 200
+  js_inicial_kb: 100
+  peso_total_home_kb: 1500
+
+diseno:
+  metodo: codigo                 # ADR-0002: sin Figma. La puerta de diseño es /estilos/
+  figma_plan: free               # solo lectura vía MCP; no se usa en este proyecto
+  marca_entregada: parcial       # logo en JPG 2048px; falta SVG y manual de marca
+  logo_fuente: assets/img/Fotos/logo.jpg
+  modo_oscuro: false             # decidido en Fase 4
+  paleta:                        # extraída del logo + derivados verificados AA
+    granate_600: "#9E2024"       # marca · acción · eje social
+    oro_500: "#B48340"           # marca · SOLO superficies/iconos/bordes (3.09:1)
+    oro_700: "#7C641D"           # variante legible como texto · eje educativo
+    marron_800: "#623417"        # marca
+    verde_700: "#29754F"         # eje ambiental
+    crudo_50: "#F8F5F2"          # fondo
+    tinta_900: "#2D1E16"         # texto
+    foco: "#1A6ACC"              # anillo de foco sobre fondos claros
+    foco_inverso: "#FFFFFF"      # anillo de foco sobre superficies de color
+  tipografia: "Fraunces (display) + Atkinson Hyperlegible (texto) — a validar en /estilos/"
+
+contacto:
+  responsable_cliente: TODO
+  responsable_tecnico: Miguel Mendoza
+  canal: TODO
+  redes: {}                      # pendiente: cuentas oficiales para sameAs en JSON-LD
