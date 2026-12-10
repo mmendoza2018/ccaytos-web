@@ -32,10 +32,13 @@
 .banco__escena .preloader__hilo,
 .banco__escena .preloader__cola,
 .banco__escena .preloader__ovillo,
+.banco__escena .marca-pieza,
 .banco__escena .pieza {
   animation-iteration-count: infinite;
   animation-direction: alternate;
 }
+
+.banco__escena .marca-pieza { animation-duration: calc(1500ms + var(--i) * 26ms); }
 
 /* Un respiro entre ida y vuelta para que se lea el estado final. */
 .banco__escena .preloader__hilo { animation-duration: 1.6s; }

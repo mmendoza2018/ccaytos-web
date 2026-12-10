@@ -12,8 +12,14 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PreloaderPiezas from '../components/ui/PreloaderPiezas.astro';
+import PreloaderLogo from '../components/ui/PreloaderLogo.astro';
 
 const variantes = [
+  {
+    id: 'logo',
+    nombre: 'El logo real',
+    desc: 'El logo de Ccaytos, no una aproximación: 16 cuñas que son ventanas sobre la propia imagen de la marca y encajan sin costura.',
+  },
   {
     id: 'piezas',
     nombre: 'Piezas',
@@ -57,6 +63,8 @@ const variantes = [
       variantes.map((v) => (
         <section class="banco__caja" aria-labelledby={`h-${v.id}`}>
           <div class="banco__escena" data-variante={v.id}>
+            {v.id === 'logo' && <PreloaderLogo />}
+
             {v.id === 'piezas' && <PreloaderPiezas />}
 
             {v.id === 'telar' && (
@@ -89,9 +97,6 @@ const variantes = [
               </svg>
             )}
 
-            <p class="preloader__texto">
-              Tejiendo<span class="preloader__puntos" aria-hidden="true">…</span>
-            </p>
           </div>
 
           <div class="banco__pie">

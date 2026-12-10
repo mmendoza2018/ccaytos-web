@@ -1,6 +1,6 @@
 ---
 /**
- * Preloader «Tejiendo…» — docs/06-motion.md, efecto 10.
+ * Preloader — docs/06-motion.md, efecto 10. Solo la marca, sin texto visible.
  *
  * Reglas de producción:
  *   · Solo en la home, nunca en rutas internas.
@@ -13,6 +13,7 @@
  *
  * ---- PARA VERLO EN LA PÁGINA (solo en `npm run dev`) ----
  *
+ *     http://localhost:4321/?pre=logo     ← el logo REAL armandose
  *     http://localhost:4321/?pre=telar
  *     http://localhost:4321/?pre=ovillo
  *     http://localhost:4321/?pre=misti
@@ -27,18 +28,19 @@
  */
 
 import PreloaderPiezas from './PreloaderPiezas.astro';
+import PreloaderLogo from './PreloaderLogo.astro';
 
 interface Props {
   /** Variante en producción. */
-  variante?: 'telar' | 'ovillo' | 'misti' | 'piezas';
+  variante?: 'logo' | 'telar' | 'ovillo' | 'misti' | 'piezas';
 }
 
-const { variante: porDefecto = 'telar' } = Astro.props;
+const { variante: porDefecto = 'logo' } = Astro.props;
 
 // En desarrollo se renderizan las tres para poder compararlas en vivo; el script
 // deja visible la que pida la URL. En producción solo va la elegida.
 const dev = import.meta.env.DEV;
-const variantes = dev ? ['telar', 'ovillo', 'misti', 'piezas'] : [porDefecto];
+const variantes = dev ? ['logo', 'telar', 'ovillo', 'misti', 'piezas'] : [porDefecto];
 ---
 
 <div class="preloader" data-preloader data-variante={porDefecto} hidden>
@@ -81,11 +83,13 @@ const variantes = dev ? ['telar', 'ovillo', 'misti', 'piezas'] : [porDefecto];
       )
     }
 
+    {variantes.includes('logo') && <PreloaderLogo />}
+
     {variantes.includes('piezas') && <PreloaderPiezas />}
 
-    <p class="preloader__texto">
-      Tejiendo<span class="preloader__puntos" aria-hidden="true">…</span>
-    </p>
+    {/* Sin texto visible: solo la marca. El aviso queda para lectores de pantalla,
+        que no ven la animación. */}
+    <p class="solo-lectores" role="status">Cargando</p>
   </div>
 </div>
 

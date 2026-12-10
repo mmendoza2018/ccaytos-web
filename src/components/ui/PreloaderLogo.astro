@@ -1,0 +1,59 @@
+---
+/**
+ * Variante «logo» del preloader — el logo REAL de Ccaytos armándose desde cuñas.
+ *
+ * No es una silueta inventada: cada pieza es una ventana recortada sobre
+ * `public/marca.png`, la marca del logo con el fondo blanco ya transparente
+ * (generada desde `assets/img/Fotos/logo.jpg`). Como todas las piezas comparten
+ * exactamente el mismo fondo y tamaño, al llegar a su sitio encajan sin costura y
+ * lo que queda es el logo, no una aproximación.
+ *
+ * Técnica de Species in Pieces (medida el 2026-12-10): clip-path: polygon() de tres
+ * puntos por pieza, con duración y retardo distintos en cada una.
+ *
+ * Las cuñas salen del centro como radios, que es lo que pide una marca circular.
+ */
+
+const CUNAS = 16;
+const R = 78; // radio en %, pasado del borde para cubrir también las esquinas
+
+const punto = (i: number) => {
+  const a = (i / CUNAS) * Math.PI * 2 - Math.PI / 2;
+  return [
+    +(50 + Math.cos(a) * R).toFixed(2),
+    +(50 + Math.sin(a) * R).toFixed(2),
+  ];
+};
+
+const piezas = Array.from({ length: CUNAS }, (_, i) => ({
+  final: [[50, 50], punto(i), punto(i + 1)],
+  // Estado inicial: la misma cuña, encogida y lanzada hacia fuera por su ángulo.
+  inicio: (() => {
+    const a = ((i + 0.5) / CUNAS) * Math.PI * 2 - Math.PI / 2;
+    const dx = Math.cos(a) * 55;
+    const dy = Math.sin(a) * 55;
+    const base = [[50, 50], punto(i), punto(i + 1)];
+    const cx = base.reduce((s, p) => s + p[0], 0) / 3;
+    const cy = base.reduce((s, p) => s + p[1], 0) / 3;
+    return base.map(([x, y]) => [
+      +(cx + (x - cx) * 0.3 + dx).toFixed(2),
+      +(cy + (y - cy) * 0.3 + dy).toFixed(2),
+    ]);
+  })(),
+  i,
+}));
+
+const poly = (pts: number[][]) =>
+  `polygon(${pts.map(([x, y]) => `${x}% ${y}%`).join(', ')})`;
+---
+
+<div class="marca-piezas" data-fig="logo" aria-hidden="true">
+  {
+    piezas.map(({ inicio, final, i }) => (
+      <span
+        class="marca-pieza"
+        style={`--inicio:${poly(inicio)};--final:${poly(final)};--i:${i}`}
+      />
+    ))
+  }
+</div>

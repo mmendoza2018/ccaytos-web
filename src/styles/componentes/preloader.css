@@ -1,4 +1,4 @@
-/* Preloader «Tejiendo…» — docs/06-motion.md, efecto 10. */
+/* Preloader — docs/06-motion.md, efecto 10. */
 
 /* Mientras está puesto, se bloquea el scroll para que no se vea moverse el fondo. */
 html[data-cargando] { overflow: hidden; }
@@ -175,4 +175,40 @@ html[data-cargando] { overflow: hidden; }
     opacity: 1;
     background-color: var(--_fin);
   }
+}
+
+/* ---------- Variante E: el LOGO REAL armándose desde cuñas ----------
+   Cada pieza es una ventana recortada sobre la misma imagen, en la misma posición
+   y tamaño: al encajar forman el logo de verdad, no una aproximación. */
+
+.marca-piezas {
+  position: relative;
+  /* Algo mayor: ahora es lo único en pantalla. */
+  inline-size: min(68vw, 18rem);
+  aspect-ratio: 1;
+}
+
+.marca-pieza {
+  position: absolute;
+  inset: 0;
+  background-image: url('/marca.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  clip-path: var(--inicio);
+  opacity: 0;
+  animation: marca-encajar calc(900ms + var(--i) * 26ms)
+    cubic-bezier(0.62, 0.02, 0.34, 1)
+    calc(var(--i) * 48ms)
+    both;
+}
+
+@keyframes marca-encajar {
+  from { clip-path: var(--inicio); opacity: 0; }
+  30%  { opacity: 1; }
+  to   { clip-path: var(--final); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marca-pieza { animation: none; clip-path: var(--final); opacity: 1; }
 }
