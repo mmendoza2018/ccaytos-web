@@ -1,0 +1,76 @@
+/* Apilado de secciones — docs/06-motion.md, efecto 5.
+   La firma de Ori Scan, medida en la Fase 1: contenedores altos con pantallas de
+   100vh en `position: sticky` dentro. Cada una se fija arriba mientras su contenedor
+   pasa de largo y la siguiente la cubre.
+
+   ESTO ES ESTRUCTURA, NO ANIMACIÓN: las pantallas no llevan ni una transición.
+   Por eso tenía que decidirse antes de maquetar (ADR-0003). */
+
+.pila { position: relative; }
+
+.pila__pantalla {
+  position: sticky;
+  inset-block-start: 0;
+  min-block-size: 100svb;
+  display: grid;
+  align-content: center;
+  padding-block: var(--space-16);
+  /* Fondo opaco obligatorio: si no, se transparenta la pantalla de debajo. */
+  background-color: var(--_fondo, var(--color-base-fondo));
+  color: var(--_texto, var(--color-base-texto));
+  overflow: hidden;
+}
+
+.pila__pantalla[data-eje='social']    { --_fondo: var(--color-eje-social);    --_texto: var(--color-eje-social-texto); }
+.pila__pantalla[data-eje='educativo'] { --_fondo: var(--color-eje-educativo); --_texto: var(--color-eje-educativo-texto); }
+.pila__pantalla[data-eje='ambiental'] { --_fondo: var(--color-eje-ambiental); --_texto: var(--color-eje-ambiental-texto); }
+
+/* Sobre fondo de color, el anillo de foco es el blanco. */
+.pila__pantalla :focus-visible { outline-color: var(--color-foco-inverso); }
+
+.pila__numero {
+  font-family: var(--font-family-titulo);
+  font-size: var(--font-size-titulo-l);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.55;
+  letter-spacing: var(--font-tracking-amplio);
+}
+
+.pila__titulo {
+  font-size: var(--font-size-titulo-xl);
+  line-height: var(--font-leading-titulo-xl);
+  margin-block: var(--space-4);
+}
+
+.pila__texto {
+  max-inline-size: var(--layout-ancho-texto);
+  font-size: var(--font-size-titulo-s);
+  line-height: var(--font-leading-titulo-s);
+}
+
+.pila__pie { margin-block-start: var(--space-8); }
+
+/* Botón claro sobre fondo de color. */
+.pila__pantalla .boton--secundario {
+  --_texto: var(--color-accion-texto);
+  --_borde: var(--color-accion-texto);
+}
+.pila__pantalla .boton--secundario:hover {
+  --_fondo: var(--color-accion-texto);
+  --_texto: var(--color-base-texto);
+  border-color: var(--color-accion-texto);
+}
+
+/* En móvil el apilado se desactiva: en pantallas cortas atrapa al usuario y los
+   100vh dejan el contenido sin aire. Secciones normales, una tras otra. */
+@media (width < 48rem) {
+  .pila__pantalla {
+    position: static;
+    min-block-size: auto;
+    padding-block: var(--space-24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pila__pantalla { position: static; min-block-size: auto; padding-block: var(--space-24); }
+}

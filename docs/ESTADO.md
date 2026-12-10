@@ -5,8 +5,8 @@
 
 - **Fase actual:** 8 — Páginas (1 de 16 maquetada)
 - **Desde:** 2026-12-10
-- **Próxima acción:** `/wf:build /` — la home, que estrena el apilado sticky y
-  resume a todas las demás. Es la última del MVP. — el documento guía §2 trae los 3 ejes con
+- **Próxima acción:** desbloquear el **endpoint de formularios** (bloqueo F) para que
+  el MVP sea funcional, o seguir con `/dona/`, `/impacto/` y `/transparencia/`. — el documento guía §2 trae los 3 ejes con
   todos sus proyectos (Tejiendo Sonrisas, Mochilas Solidarias, ECORETO, Ccaytos
   Yachay, Ccaytos Joven).
 - **Orden de fases nuevo** (ADR-0003): `0 → 1 → 2 → 3 → 4 → 7 → 5′ → 8 → 6+9 → 10`.
@@ -25,7 +25,7 @@
 | 5′ | Maqueta en código | `/estilos/` + `docs/05-maqueta.md` | ✅ 2026-12-10 · pendiente de que el cliente la vea | TEC |
 | 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | 🔄 spec completa · 6 de 13 construidos (hilo trenzado + preloader) | — |
 | 7 | Base técnica | proyecto Astro + 17 rutas | ✅ 2026-12-10 · build limpio, 0 KB de JS | TEC |
-| 8 | Páginas | sitio navegable | 🔄 8/16 + 7 fichas · **MVP cerrado salvo la home** | — |
+| 8 | Páginas | sitio navegable | 🔄 9/16 + 7 fichas · **MVP COMPLETO** | — |
 | 10 | QA / lanzamiento | `docs/07-qa.md` | ⬜ | — |
 
 Estados: ⬜ no empezada · 🔄 en curso · ⚠️ bloqueada · ✅ aprobada (con fecha)
@@ -75,6 +75,26 @@ El repositorio pasó a estar bajo **git** el 2026-12-10, antes de generar el sca
 Pipeline de 10 fases con puertas, skills, comandos `/wf:*` y plantillas instalados en
 `.claude/`. El documento de análisis original quedó en `docs/PLAN.md` como referencia
 histórica.
+
+### 2026-12-10 — La home: MVP completo
+Las 5 rutas del MVP están maquetadas. La home sigue el flujo del §3.1 que calcamos de
+Ori Scan: hero, significado del nombre, cuatro datos, los tres ejes, formas de
+colaborar, impacto, noticias, aliados y formulario corto.
+
+**Estrena el apilado sticky** (efecto 5), la firma de Ori: tres pantallas de 100vh en
+`position: sticky` dentro de un contenedor de 2799 px, cada una con el color de su
+eje y fondo opaco. Verificado en el navegador. En móvil y con `prefers-reduced-motion`
+se desactiva: en pantallas cortas atrapa al usuario.
+
+Esto es exactamente lo que no se podía añadir después — es markup, no decoración — y
+es la razón de haber adelantado la Fase 6.
+
+El hero lleva la foto del Corso **con el Misti al fondo**, encuadrada a propósito en
+el cuadrante donde se ve el volcán: es el vínculo visual con el logo. Carga con
+`fetchpriority="high"` y sin lazy, porque es el LCP.
+
+Dos secciones (impacto y noticias) solo se renderizan en desarrollo, con su bloque de
+pendiente: en producción no aparecen hasta que haya cifras y una primera noticia.
 
 ### 2026-12-10 — `/voluntariado/` y `/contacto/`: MVP cerrado salvo la home
 Las dos con el contenido del documento guía: §3 (los espacios de participación que no
