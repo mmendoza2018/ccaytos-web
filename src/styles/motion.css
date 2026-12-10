@@ -79,3 +79,138 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ============================================================
+   PAQUETE DE DINAMISMO — docs/06-motion.md
+   Todo CSS puro salvo donde se indique. Cada efecto deja el contenido
+   legible sin soporte y sin JS.
+   ============================================================ */
+
+/* ---------- Titulares que suben línea por línea ----------
+   Ninguna de las dos referencias parte el texto: aquí las superamos a coste cero.
+   El <span> por línea lo pone el componente TituloLineas. */
+
+.lineas__marco { display: block; overflow: hidden; }
+
+.lineas__linea {
+  display: block;
+  animation: linea-subir linear both;
+  animation-timeline: view();
+  animation-range: entry 5% entry 65%;
+}
+
+@keyframes linea-subir {
+  from { transform: translateY(105%); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+/* Escalonado: cada línea entra un poco después que la anterior. */
+.lineas__linea:nth-child(2) { animation-range: entry 12% entry 72%; }
+.lineas__linea:nth-child(3) { animation-range: entry 19% entry 79%; }
+.lineas__linea:nth-child(4) { animation-range: entry 26% entry 86%; }
+
+@supports not (animation-timeline: view()) {
+  .lineas__linea { animation: none; transform: none; opacity: 1; }
+}
+
+/* ---------- La frase manifiesto, palabra a palabra ---------- */
+
+.manifiesto__palabra {
+  display: inline-block;
+  animation: palabra-tejer linear both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 30%;
+}
+
+@keyframes palabra-tejer {
+  from { opacity: 0.12; filter: blur(3px); transform: translateY(0.3em); }
+  to   { opacity: 1; filter: none; transform: none; }
+}
+
+@supports not (animation-timeline: view()) {
+  .manifiesto__palabra { animation: none; opacity: 1; filter: none; transform: none; }
+}
+
+/* ---------- Degradado que barre el titular con el scroll ---------- */
+
+.barrido {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-base-texto) 0 33%,
+    var(--color-adorno-oro) 50%,
+    var(--color-base-texto) 67% 100%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: barrido-pasar linear both;
+  animation-timeline: view();
+  animation-range: cover;
+}
+
+@keyframes barrido-pasar { to { background-position: 0 0; } }
+
+/* Sin soporte: texto normal, nunca transparente. */
+@supports not (animation-timeline: view()) {
+  .barrido { background: none; color: var(--color-base-texto); animation: none; }
+}
+
+/* ---------- Foto que se revela por una forma que se abre ----------
+   Lo de QADRI, con clip-path en vez de su SVG de 1905x3884. */
+
+.revelar-forma {
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+  animation: forma-abrir linear both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 45%;
+}
+
+@keyframes forma-abrir {
+  from { clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
+  60%  { clip-path: polygon(0 100%, 100% 100%, 100% 18%, 0 42%); }
+  to   { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+@supports not (animation-timeline: view()) {
+  .revelar-forma { clip-path: none; animation: none; }
+}
+
+/* ---------- Zoom lento mientras la foto está en pantalla ---------- */
+
+.zoom-lento { overflow: hidden; }
+.zoom-lento > img,
+.zoom-lento > picture > img {
+  animation: zoom-respirar linear both;
+  animation-timeline: view();
+  animation-range: cover;
+  transform-origin: center;
+}
+
+@keyframes zoom-respirar {
+  from { scale: 1.12; }
+  to   { scale: 1; }
+}
+
+@supports not (animation-timeline: view()) {
+  .zoom-lento > img, .zoom-lento > picture > img { animation: none; scale: 1; }
+}
+
+/* ---------- Reducción de movimiento: todo lo de arriba, apagado ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .lineas__linea,
+  .manifiesto__palabra,
+  .revelar-forma,
+  .zoom-lento > img,
+  .zoom-lento > picture > img {
+    animation: none;
+    transform: none;
+    opacity: 1;
+    filter: none;
+    clip-path: none;
+    scale: 1;
+  }
+  .barrido { background: none; color: var(--color-base-texto); animation: none; }
+}

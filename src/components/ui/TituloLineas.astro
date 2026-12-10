@@ -1,0 +1,36 @@
+---
+/**
+ * Titular que sube línea por línea desde detrás de una máscara.
+ *
+ * Las líneas se declaran a mano como un array, no se parten en el navegador: así
+ * el HTML que ve Google es texto normal, no hay salto al cargar, y no cuesta JS.
+ * Ninguna de las dos referencias (Ori, QADRI) anima el texto — aquí las superamos
+ * a coste cero.
+ *
+ * Accesibilidad: los <span> de línea son puramente visuales. El texto completo
+ * queda en el encabezado, legible de corrido por un lector de pantalla.
+ */
+interface Props {
+  /** Una entrada por línea visual. */
+  lineas: string[];
+  /** Etiqueta del encabezado. */
+  como?: 'h1' | 'h2' | 'h3' | 'p';
+  /** Añade el degradado que barre con el scroll. */
+  barrido?: boolean;
+  id?: string;
+  class?: string;
+}
+
+const { lineas, como: Etiqueta = 'h2', barrido = false, id, class: clase = '' } =
+  Astro.props;
+---
+
+<Etiqueta id={id} class:list={['lineas', barrido && 'barrido', clase]}>
+  {
+    lineas.map((linea) => (
+      <span class="lineas__marco">
+        <span class="lineas__linea">{linea}</span>
+      </span>
+    ))
+  }
+</Etiqueta>

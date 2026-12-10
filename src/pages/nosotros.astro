@@ -3,6 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Boton from '../components/ui/Boton.astro';
 import Dato from '../components/ui/Dato.astro';
 import Tarjeta from '../components/ui/Tarjeta.astro';
+import TituloLineas from '../components/ui/TituloLineas.astro';
+import Marquee from '../components/ui/Marquee.astro';
 import { rutas, migasDe } from '../data/rutas.js';
 import { migas } from '../data/jsonld.js';
 import site from '../data/site.json';
@@ -62,7 +64,7 @@ const valores = [
   jsonLd={[sobreNosotros, migas(migasDe(ruta))]}
 >
   <div class="contenedor seccion">
-    <h1>{d.h1}</h1>
+    <TituloLineas como="h1" lineas={['Quiénes', 'somos']} barrido={true} />
     <div class="prosa nosotros__entrada">
       <p>
         Ccaytos AQP es una organización juvenil de voluntariado comprometida con la
@@ -87,7 +89,7 @@ const valores = [
   </div>
 
   <!-- ===== Foto del equipo ===== -->
-  <section class="contenedor seccion nosotros__foto revelar" aria-label="El equipo de Ccaytos AQP">
+  <section class="contenedor seccion nosotros__foto zoom-lento revelar-forma" data-hilo-cursor aria-label="El equipo de Ccaytos AQP">
     <Picture
       src={fotoEquipo}
       alt="Una veintena de voluntarios de Ccaytos AQP posando bajo los árboles de un parque de Arequipa, varios sosteniendo flores."
@@ -124,8 +126,15 @@ const valores = [
       </div>
       <blockquote class="nosotros__lema">
         <p>
-          Un solo hilo puede ser frágil, pero muchos hilos unidos pueden convertirse en
-          una gran fuerza.
+          {'Un solo hilo puede ser frágil, pero muchos hilos unidos pueden convertirse en una gran fuerza.'
+            .split(' ')
+            .map((palabra, i) => (
+              <>
+                <span class="manifiesto__palabra" style={`animation-delay:${i * 12}ms`}>
+                  {palabra}
+                </span>{' '}
+              </>
+            ))}
         </p>
       </blockquote>
     </div>
@@ -150,7 +159,7 @@ const valores = [
   <!-- ===== Misión, visión y propósito ===== -->
   <section class="seccion seccion--alt" aria-labelledby="h-mv">
     <div class="contenedor">
-      <h2 id="h-mv">Misión, visión y propósito</h2>
+      <TituloLineas como="h2" id="h-mv" lineas={['Misión, visión', 'y propósito']} />
       <div class="nosotros__mv revelar-grupo">
         <article>
           <h3>Misión</h3>
@@ -184,7 +193,7 @@ const valores = [
 
   <!-- ===== Historia ===== -->
   <section class="contenedor seccion" aria-labelledby="h-historia">
-    <h2 id="h-historia">Nuestra historia</h2>
+    <TituloLineas como="h2" id="h-historia" lineas={['Nuestra historia']} />
     <ol class="linea-tiempo revelar-grupo" role="list">
       {
         hitos.map((h) => (
@@ -203,7 +212,7 @@ const valores = [
   <!-- ===== Valores ===== -->
   <section class="seccion seccion--alt" aria-labelledby="h-valores">
     <div class="contenedor">
-      <h2 id="h-valores">Nuestros valores</h2>
+      <TituloLineas como="h2" id="h-valores" lineas={['Nuestros valores']} />
       <ul class="valores revelar-grupo" role="list">
         {
           valores.map((v) => (
@@ -239,6 +248,25 @@ const valores = [
     </div>
   </section>
 
+  <!-- ===== Aliados ===== -->
+  <section class="contenedor seccion" aria-labelledby="h-aliados">
+    <TituloLineas como="h2" id="h-aliados" lineas={['Quienes tejen', 'con nosotros']} />
+    <p class="prosa">
+      Trabajamos en articulación con instituciones públicas, privadas y otras
+      organizaciones juveniles.
+    </p>
+    {/* PENDIENTE(Miguel, 2027-01-15): logos en vector y permiso de uso por escrito */}
+    <Marquee
+      items={[
+        { nombre: 'Municipalidad de Yanahuara' },
+        { nombre: 'I.E. de Cerro Colorado' },
+        { nombre: 'Comisaría de Casimiro Cuadros' },
+        { nombre: 'IYF' },
+        { nombre: 'SENAJU' },
+      ]}
+    />
+  </section>
+
   <!-- ===== CTA ===== -->
   <section class="seccion seccion--alt" aria-labelledby="h-cta">
     <div class="contenedor nosotros__cta revelar">
@@ -255,4 +283,8 @@ const valores = [
       </div>
     </div>
   </section>
+
+  <script>
+    import '../scripts/hilo-cursor.js';
+  </script>
 </BaseLayout>

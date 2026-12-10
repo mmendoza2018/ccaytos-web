@@ -2,37 +2,90 @@
 /**
  * Preloader «Tejiendo…» — docs/06-motion.md, efecto 10.
  *
- * Decisión del cliente (2026-12-10): es el sello de la organización y se acepta el
- * coste en tiempo. Lo que sí está acotado son los riesgos:
- *
+ * Reglas de producción:
  *   · Solo en la home, nunca en rutas internas.
  *   · Solo en la PRIMERA visita de la sesión.
- *   · Tope duro de 1,2 s por temporizador, no por `load`: si algo tarda, sale igual.
+ *   · Duración FIJA de 2,2 s: la animación se ve entera aunque la página ya esté
+ *     cargada, y sale igual aunque algo tarde. Decisión del cliente.
  *   · El contenido de debajo ya está renderizado; el preloader solo lo cubre.
  *   · Nace con `hidden` y lo destapa el script: SIN JavaScript no aparece nunca.
  *   · Con `prefers-reduced-motion` no aparece.
  *
- * El script es `is:inline` y va justo detrás del marcado, de modo que se ejecuta
- * antes del primer pintado: no hay destello del contenido antes de cubrirlo.
+ * ---- PARA VERLO EN LA PÁGINA (solo en `npm run dev`) ----
+ *
+ *     http://localhost:4321/?pre=telar
+ *     http://localhost:4321/?pre=ovillo
+ *     http://localhost:4321/?pre=misti
+ *     http://localhost:4321/?pre=piezas   ← el Misti armándose desde fragmentos
+ *
+ * Con `?pre=` se repite EN BUCLE hasta que quites el parámetro, e ignora el
+ * sessionStorage. Añade `&ms=4000` para cambiar cuánto dura cada pasada.
+ *
+ * Los parámetros los lee el script EN EL NAVEGADOR, no al renderizar: el servidor
+ * de desarrollo de Astro cachea la página y los parámetros de la URL no llegaban
+ * al frontmatter.
  */
+
+import PreloaderPiezas from './PreloaderPiezas.astro';
+
+interface Props {
+  /** Variante en producción. */
+  variante?: 'telar' | 'ovillo' | 'misti' | 'piezas';
+}
+
+const { variante: porDefecto = 'telar' } = Astro.props;
+
+// En desarrollo se renderizan las tres para poder compararlas en vivo; el script
+// deja visible la que pida la URL. En producción solo va la elegida.
+const dev = import.meta.env.DEV;
+const variantes = dev ? ['telar', 'ovillo', 'misti', 'piezas'] : [porDefecto];
 ---
 
-<div class="preloader" data-preloader hidden>
+<div class="preloader" data-preloader data-variante={porDefecto} hidden>
   <div class="preloader__caja">
-    <svg
-      class="preloader__telar"
-      viewBox="0 0 120 80"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {/* Cuatro hilos que se cruzan y se tejen, igual que el hilo conductor. */}
-      <path class="preloader__hilo preloader__hilo--1" d="M0,40 C30,10 60,70 90,40 C105,25 114,34 120,40" />
-      <path class="preloader__hilo preloader__hilo--2" d="M0,40 C30,70 60,10 90,40 C105,55 114,46 120,40" />
-      <path class="preloader__hilo preloader__hilo--3" d="M0,22 C40,22 80,58 120,58" />
-      <path class="preloader__hilo preloader__hilo--4" d="M0,58 C40,58 80,22 120,22" />
-    </svg>
+    {
+      variantes.includes('telar') && (
+        <svg class="preloader__fig" data-fig="telar" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+          <path class="preloader__hilo preloader__hilo--1" d="M0,40 C30,10 60,70 90,40 C105,25 114,34 120,40" />
+          <path class="preloader__hilo preloader__hilo--2" d="M0,40 C30,70 60,10 90,40 C105,55 114,46 120,40" />
+          <path class="preloader__hilo preloader__hilo--3" d="M0,22 C40,22 80,58 120,58" />
+          <path class="preloader__hilo preloader__hilo--4" d="M0,58 C40,58 80,22 120,22" />
+        </svg>
+      )
+    }
 
-    <p class="preloader__texto">Tejiendo<span class="preloader__puntos" aria-hidden="true">…</span></p>
+    {
+      variantes.includes('ovillo') && (
+        <svg class="preloader__fig preloader__fig--ovillo" data-fig="ovillo" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <g class="preloader__ovillo">
+            <circle class="preloader__hilo preloader__hilo--1" cx="60" cy="52" r="26" />
+            <ellipse class="preloader__hilo preloader__hilo--2" cx="60" cy="52" rx="26" ry="12" />
+            <ellipse class="preloader__hilo preloader__hilo--3" cx="60" cy="52" rx="12" ry="26" />
+            <ellipse class="preloader__hilo preloader__hilo--4" cx="60" cy="52" rx="22" ry="22" transform="rotate(35 60 52)" />
+          </g>
+          {/* El hilo que se suelta por abajo: el mismo hilo del sitio. */}
+          <path class="preloader__cola" d="M60,78 C52,92 68,104 60,120" />
+        </svg>
+      )
+    }
+
+    {
+      variantes.includes('misti') && (
+        <svg class="preloader__fig" data-fig="misti" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+          {/* Los hilos se tienden y dibujan la silueta del Misti — la del logo. */}
+          <path class="preloader__hilo preloader__hilo--3" d="M4,70 L116,70" />
+          <path class="preloader__hilo preloader__hilo--4" d="M22,70 C40,52 80,52 98,70" />
+          <path class="preloader__hilo preloader__hilo--1" d="M4,70 L40,26 L50,36 L60,20 L72,34 L82,24 L116,70" />
+          <path class="preloader__hilo preloader__hilo--2" d="M44,30 L60,20 L76,32" />
+        </svg>
+      )
+    }
+
+    {variantes.includes('piezas') && <PreloaderPiezas />}
+
+    <p class="preloader__texto">
+      Tejiendo<span class="preloader__puntos" aria-hidden="true">…</span>
+    </p>
   </div>
 </div>
 
@@ -41,46 +94,66 @@
     const p = document.querySelector('[data-preloader]');
     if (!p) return;
 
-    const yaVisto = (() => {
-      try {
-        return sessionStorage.getItem('ccaytos:preloader');
-      } catch {
-        return null; // navegación privada con almacenamiento bloqueado
-      }
-    })();
+    // Los parámetros se leen aquí, en el navegador: el dev server cachea el render.
+    const q = new URLSearchParams(location.search);
+    const pedida = q.get('pre');
+    const forzar = !!pedida;
 
+    // DURACIÓN FIJA, decidida por el cliente: la animación se ve entera aunque la
+    // página ya esté cargada. No se corta con `load`. El coste en espera percibida
+    // es deliberado (docs/06-motion.md §El preloader).
+    const DURACION = 2200;
+    const espera = Number(q.get('ms')) || DURACION;
+
+    // En dev vienen las tres figuras: dejar solo la pedida.
+    const figuras = p.querySelectorAll('[data-fig]');
+    if (figuras.length > 1) {
+      const elegida = pedida || p.dataset.variante || 'telar';
+      figuras.forEach((f) => {
+        if (f.dataset.fig !== elegida) f.remove();
+      });
+      p.dataset.variante = elegida;
+    }
+
+    const leer = (k) => {
+      try { return sessionStorage.getItem(k); } catch { return null; }
+    };
     const menosMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (yaVisto || menosMovimiento) {
+    if (!forzar && (leer('ccaytos:preloader') || menosMovimiento)) {
       p.remove();
       return;
     }
-
-    try {
-      sessionStorage.setItem('ccaytos:preloader', '1');
-    } catch {}
+    if (!forzar) {
+      try { sessionStorage.setItem('ccaytos:preloader', '1'); } catch {}
+    }
 
     p.hidden = false;
     document.documentElement.setAttribute('data-cargando', '');
 
     let salido = false;
+
+    const reiniciar = () => {
+      p.removeAttribute('data-saliendo');
+      document.documentElement.setAttribute('data-cargando', '');
+      p.querySelectorAll('.preloader__hilo, .preloader__cola, .preloader__ovillo').forEach((e) => {
+        e.style.animation = 'none';
+        void e.getBoundingClientRect(); // forzar reflujo para rearrancar
+        e.style.animation = '';
+      });
+      salido = false;
+      setTimeout(salir, espera);
+    };
+
     const salir = () => {
       if (salido) return;
       salido = true;
       document.documentElement.removeAttribute('data-cargando');
       p.setAttribute('data-saliendo', '');
-      setTimeout(() => p.remove(), 700);
+      setTimeout(() => (forzar ? reiniciar() : p.remove()), 700);
     };
 
-    // Tope duro: pase lo que pase, a los 1,2 s se va.
-    const tope = setTimeout(salir, 1200);
-    addEventListener(
-      'load',
-      () => {
-        clearTimeout(tope);
-        setTimeout(salir, 400); // que el tejido se vea, no un parpadeo
-      },
-      { once: true }
-    );
+    // Sale SIEMPRE a los `espera` ms, cargue antes o no. Sin atajo por `load`.
+    setTimeout(salir, espera);
   })();
 </script>

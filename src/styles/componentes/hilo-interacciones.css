@@ -1,0 +1,162 @@
+/* El hilo en las interacciones — docs/06-motion.md.
+   Medido en Ori Scan (2026-12-10): bajo cada enlace del menú hay una línea de
+   1,3px con `transition: width 0.3s`, de 0 a 38px al pasar el cursor.
+   Aquí no es un subrayado: es el hilo, que se teje al tocar. */
+
+/* ---------- Enlaces de navegación y de texto ---------- */
+
+.cabecera__enlace,
+.pie__lista a,
+.menu-movil__panel a,
+.prosa a {
+  position: relative;
+  text-decoration: none;
+}
+
+.cabecera__enlace::after,
+.pie__lista a::after,
+.menu-movil__panel a::after,
+.prosa a::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-end: -0.15em;
+  inline-size: 0;
+  block-size: 2px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-adorno-oro);
+  transition: inline-size var(--motion-duracion-media) var(--motion-easing-salida);
+}
+
+.cabecera__enlace:hover::after,
+.cabecera__enlace:focus-visible::after,
+.pie__lista a:hover::after,
+.pie__lista a:focus-visible::after,
+.menu-movil__panel a:hover::after,
+.menu-movil__panel a:focus-visible::after,
+.prosa a:hover::after,
+.prosa a:focus-visible::after {
+  inline-size: 100%;
+}
+
+/* La ruta activa ya tiene su hilo tejido, como en Ori. */
+.cabecera__enlace[aria-current='page']::after,
+.menu-movil__panel a[aria-current='page']::after {
+  inline-size: 100%;
+  background-color: var(--color-accion-fondo);
+}
+
+/* El subrayado de la prosa se mantiene visible sin hover: accesibilidad primero,
+   un enlace no puede distinguirse solo por color. */
+.prosa a { text-decoration: underline; text-decoration-color: var(--color-base-borde); }
+.prosa a:hover { text-decoration-color: transparent; }
+
+/* ---------- El hilo recorre el borde de las tarjetas ---------- */
+
+.tarjeta { --_borde-hilo: var(--_eje, var(--color-adorno-oro)); }
+
+.tarjeta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--_giro, 0deg),
+    transparent 0deg 300deg,
+    var(--_borde-hilo) 330deg 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity var(--motion-duracion-rapida) var(--motion-easing-salida);
+}
+
+@property --_giro {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.tarjeta:hover::after,
+.tarjeta:focus-within::after {
+  opacity: 1;
+  animation: hilo-recorrer 1.8s linear infinite;
+}
+
+@keyframes hilo-recorrer {
+  to { --_giro: 360deg; }
+}
+
+/* ---------- La cabecera se encoge al bajar ---------- */
+
+.cabecera {
+  transition:
+    min-block-size var(--motion-duracion-media) var(--motion-easing-salida),
+    box-shadow var(--motion-duracion-media) var(--motion-easing-salida);
+}
+.cabecera__fila {
+  transition: min-block-size var(--motion-duracion-media) var(--motion-easing-salida);
+}
+
+/* `scroll-state` aún no es universal, así que se usa una animación por scroll:
+   la cabecera se comprime en los primeros 200px de recorrido. */
+@supports (animation-timeline: scroll(root block)) {
+  .cabecera__fila {
+    animation: cabecera-encoger linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 200px;
+  }
+  @keyframes cabecera-encoger {
+    from { min-block-size: var(--layout-altura-cabecera); }
+    to   { min-block-size: calc(var(--layout-altura-cabecera) * 0.72); }
+  }
+  .cabecera {
+    animation: cabecera-sombra linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 200px;
+  }
+  @keyframes cabecera-sombra {
+    from { box-shadow: 0 0 0 0 transparent; }
+    to   { box-shadow: var(--shadow-sm); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cabecera, .cabecera__fila { animation: none; transition: none; }
+  .tarjeta:hover::after, .tarjeta:focus-within::after { animation: none; }
+  .cabecera__enlace::after, .pie__lista a::after,
+  .menu-movil__panel a::after, .prosa a::after { transition: none; }
+}
+
+/* ---------- El hilo que sigue al cursor (hero) ---------- */
+
+[data-hilo-cursor] { position: relative; }
+
+.hilo-cursor {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  margin: -0.375rem 0 0 -0.375rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-adorno-oro);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-duracion-media) var(--motion-easing-salida),
+              scale var(--motion-duracion-rapida) var(--motion-easing-salida);
+  will-change: translate;
+}
+
+[data-hilo-activo] .hilo-cursor { opacity: 1; }
+
+/* Crece sobre lo que se puede pulsar. */
+[data-hilo-cursor] :is(a, button):hover ~ .hilo-cursor,
+[data-hilo-cursor]:has(:is(a, button):hover) .hilo-cursor { scale: 2.2; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hilo-cursor { display: none; }
+}

@@ -1,0 +1,71 @@
+---
+/**
+ * Variante «piezas» del preloader — la silueta del Misti armándose desde fragmentos
+ * dispersos. Es la idea original del plan («hilos sueltos que se enredan y forman
+ * el logo») con la técnica medida en Species in Pieces el 2026-12-10:
+ *
+ *   34 <div class="shard">, cada uno con clip-path: polygon() de 3 puntos y
+ *   transition: clip-path 1.24s cubic-bezier(.62,.02,.34,1) 0.5s
+ *   — duración y retardo distintos en cada pieza. Sin canvas, sin WebGL, sin GSAP.
+ *
+ * Aquí los triángulos se generan en el build desde la cresta del Misti, así que no
+ * hay 20 polígonos escritos a mano que mantener.
+ */
+
+// Cresta del Misti, en % del contenedor. El pico dentado es el del logo.
+const CRESTA = [
+  [4, 88], [14, 72], [24, 60], [33, 46], [40, 33],
+  [45, 24], [50, 31], [56, 17], [63, 29], [71, 44],
+  [80, 60], [90, 74], [96, 88],
+];
+const BASE = 88;
+
+// Cada tramo de cresta da dos triángulos hasta la base: un abanico sencillo.
+const piezas = [];
+for (let i = 0; i < CRESTA.length - 1; i++) {
+  const [x1, y1] = CRESTA[i];
+  const [x2, y2] = CRESTA[i + 1];
+  piezas.push([[x1, y1], [x2, y2], [x1, BASE]]);
+  piezas.push([[x2, y2], [x2, BASE], [x1, BASE]]);
+}
+// La nieve del pico: dos piezas claras arriba.
+piezas.push([[45, 24], [50, 31], [56, 17]]);
+piezas.push([[40, 33], [45, 24], [50, 31]]);
+
+const poly = (pts) => `polygon(${pts.map(([x, y]) => `${x}% ${y}%`).join(', ')})`;
+
+// Posición de partida: la misma pieza, encogida y desplazada fuera de sitio.
+// Determinista a partir del índice: nada de Math.random, para que el build sea estable.
+const disperso = (pts, i) => {
+  const a = (i * 137.5 * Math.PI) / 180; // ángulo áureo: reparte bien
+  const dx = Math.cos(a) * 46;
+  const dy = Math.sin(a) * 34;
+  const cx = pts.reduce((s, p) => s + p[0], 0) / 3;
+  const cy = pts.reduce((s, p) => s + p[1], 0) / 3;
+  return pts.map(([x, y]) => [
+    +(cx + (x - cx) * 0.25 + dx).toFixed(2),
+    +(cy + (y - cy) * 0.25 + dy).toFixed(2),
+  ]);
+};
+
+const COLORES = ['oro', 'social', 'educativo', 'ambiental'];
+---
+
+<div class="piezas" data-fig="piezas" aria-hidden="true">
+  {
+    piezas.map((pts, i) => {
+      const nieve = i >= piezas.length - 2;
+      // La ladera derecha queda en sombra, como en el logo.
+      const centroX = pts.reduce((s, p) => s + p[0], 0) / 3;
+      const ladera = !nieve && centroX > 52;
+      return (
+        <span
+          class:list={['pieza', nieve && 'pieza--nieve']}
+          data-ladera={ladera ? '1' : undefined}
+          data-color={nieve ? 'nieve' : COLORES[i % COLORES.length]}
+          style={`--inicio:${poly(disperso(pts, i))};--final:${poly(pts)};--i:${i}`}
+        />
+      );
+    })
+  }
+</div>

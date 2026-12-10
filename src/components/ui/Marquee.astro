@@ -1,0 +1,42 @@
+---
+/**
+ * Marquee de aliados: los logos desfilan en bucle, como hilos pasando por el telar.
+ *
+ * CSS puro. La lista se duplica en el marcado para que el bucle no tenga costura;
+ * la copia va `aria-hidden` para que un lector de pantalla no lea todo dos veces.
+ * Se detiene al pasar el cursor o al enfocar: si no, no se puede leer ni pinchar.
+ */
+interface Props {
+  items: { nombre: string; logo?: string; url?: string }[];
+  /** Segundos que tarda una vuelta completa. */
+  duracion?: number;
+  etiqueta?: string;
+}
+
+const { items, duracion = 38, etiqueta = 'Organizaciones aliadas' } = Astro.props;
+
+const pintar = (it: { nombre: string; logo?: string; url?: string }) =>
+  it.logo ? { tipo: 'img' as const, ...it } : { tipo: 'texto' as const, ...it };
+
+const lista = items.map(pintar);
+---
+
+<div class="marquee" role="region" aria-label={etiqueta} style={`--_duracion:${duracion}s`}>
+  <div class="marquee__pista">
+    {
+      lista.map((it) => (
+        <div class="marquee__item">
+          {it.logo ? <img src={it.logo} alt={it.nombre} loading="lazy" /> : it.nombre}
+        </div>
+      ))
+    }
+    {/* Copia para el bucle sin costura: invisible para lectores de pantalla. */}
+    {
+      lista.map((it) => (
+        <div class="marquee__item" aria-hidden="true">
+          {it.logo ? <img src={it.logo} alt="" loading="lazy" /> : it.nombre}
+        </div>
+      ))
+    }
+  </div>
+</div>

@@ -203,6 +203,41 @@ view transitions.
 - [ ] KB de JS reales medidos contra los 100 KB de `cliente.yml`
 - [ ] LCP < 2,5 s en móvil 4G sobre el sitio desplegado
 
+## Species in Pieces — la técnica que faltaba medir
+
+Analizado el 2026-12-10, cerrando el ítem que quedaba abierto de la Fase 1.
+
+**34 `<div class="shard">`**, cada uno con `clip-path: polygon()` de tres puntos y
+`transition: clip-path 1.24s cubic-bezier(.62,.02,.34,1) 0.5s` — con **duración y
+retardo distintos en cada pieza**. Sin canvas, sin SVG, sin WebGL, sin GSAP. Solo
+jQuery y Modernizr, que no intervienen en la animación.
+
+El escalonado es lo que lo hace parecer orgánico, y es lo que copiamos.
+
+Aplicado en la variante «piezas» del preloader: la silueta del Misti armándose desde
+fragmentos dispersos, con los colores de los tres ejes **convergiendo al oro de la
+marca**. Eso último no lo hacen ellos y aquí significa algo: muchos hilos distintos
+que se vuelven uno.
+
+## Micro-interacciones medidas en las referencias (2026-12-10)
+
+Segunda pasada, buscando lo que la Fase 1 no catalogó:
+
+| | Ori Scan | QADRI |
+|---|---|---|
+| Elementos con `transition` CSS | **171** | 57 |
+| Texto partido en líneas o caracteres | **0** | 0 |
+| Cursor personalizado | contenedor presente, **desactivado** | no |
+| Revelado por forma | no | SVG 1905×3884 con `clipPath` |
+
+**El hallazgo aprovechable:** bajo cada enlace del menú de Ori hay una línea de
+1,3 px con `transition: width 0.3s`, que pasa de `0` a `38px` al pasar el cursor; la
+ruta activa la lleva ya extendida. En nuestro sitio eso no es un subrayado: **es el
+hilo**, que se teje al tocar el enlace.
+
+Y un hueco que podemos ocupar: **ninguna de las dos anima el texto**. Los titulares
+que suben línea por línea no existen en las referencias y no cuestan nada.
+
 ## Estado de implementación (2026-12-10)
 
 Los cuatro efectos de 0 KB que no dependían de ninguna decisión pendiente ya están
