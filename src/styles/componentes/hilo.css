@@ -1,0 +1,93 @@
+/* El hilo conductor — docs/06-motion.md, efectos 1 y 2.
+   Vive en el canalón izquierdo, fuera de la columna de contenido. */
+
+.hilo {
+  position: fixed;
+  inset-block: 0;
+  /* Centrado en el canalón: mitad del espacio sobrante, menos medio ancho propio.
+     Con max() nunca se sale de la pantalla en anchos intermedios. */
+  inset-inline-start: max(
+    var(--space-4),
+    calc((100vw - var(--layout-ancho-contenido)) / 2 - var(--space-12))
+  );
+  inline-size: 1.25rem;
+  block-size: 100svb;
+  z-index: 1;
+  pointer-events: none;
+  color: var(--color-adorno-oro);
+
+  /* El hilo persiste al navegar entre páginas. */
+  view-transition-name: hilo;
+
+  /* Solo en escritorio: en móvil no hay canalón y competiría con el contenido. */
+  display: none;
+}
+
+@media (width >= 60rem) {
+  .hilo { display: block; }
+}
+
+.hilo__guia {
+  opacity: 0.28;
+}
+
+.hilo__trazo {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hilo-dibujar linear both;
+  animation-timeline: scroll(root block);
+}
+
+@keyframes hilo-dibujar {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* Sin soporte de scroll-driven: el hilo se ve entero. Nunca a medias ni invisible. */
+@supports not (animation-timeline: scroll(root block)) {
+  .hilo__trazo { stroke-dashoffset: 0; animation: none; }
+  .hilo__guia { opacity: 0; }
+}
+
+/* El nudo: viaja por el mismo trazado, en la punta de lo dibujado, para que el hilo
+   no termine cortado en seco. Mismo scroll timeline, así van sincronizados. */
+.hilo__nudo {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: max(
+    var(--space-4),
+    calc((100vw - var(--layout-ancho-contenido)) / 2 - var(--space-12))
+  );
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-inline-start: 0.375rem;   /* centrar sobre el trazo de 1.25rem */
+  margin-block-start: -0.25rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accion-fondo);
+  z-index: 2;
+  pointer-events: none;
+  display: none;
+
+  /* el recorrido vertical cubre el alto del viewport, igual que el SVG */
+  animation: nudo-bajar linear both;
+  animation-timeline: scroll(root block);
+}
+
+@keyframes nudo-bajar {
+  from { translate: 0 0; }
+  to   { translate: 0 100svb; }
+}
+
+@media (width >= 60rem) {
+  .hilo__nudo { display: block; }
+}
+
+@supports not (animation-timeline: scroll(root block)) {
+  .hilo__nudo { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hilo__trazo { stroke-dashoffset: 0; animation: none; }
+  .hilo { view-transition-name: none; }
+  .hilo__nudo { display: none; }
+}

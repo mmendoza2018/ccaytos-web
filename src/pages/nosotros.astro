@@ -87,7 +87,7 @@ const valores = [
   </div>
 
   <!-- ===== Foto del equipo ===== -->
-  <section class="contenedor seccion nosotros__foto" aria-label="El equipo de Ccaytos AQP">
+  <section class="contenedor seccion nosotros__foto revelar" aria-label="El equipo de Ccaytos AQP">
     <Picture
       src={fotoEquipo}
       alt="Una veintena de voluntarios de Ccaytos AQP posando bajo los árboles de un parque de Arequipa, varios sosteniendo flores."
@@ -107,7 +107,7 @@ const valores = [
 
   <!-- ===== El nombre ===== -->
   <section class="seccion seccion--alt" aria-labelledby="h-nombre">
-    <div class="contenedor nosotros__nombre">
+    <div class="contenedor nosotros__nombre revelar">
       <div class="prosa">
         <h2 id="h-nombre">Qué significa Ccaytos</h2>
         <p>
@@ -134,7 +134,7 @@ const valores = [
   <!-- ===== En cuatro datos ===== -->
   <section class="contenedor seccion" aria-labelledby="h-datos">
     <h2 id="h-datos">En cuatro datos</h2>
-    <div class="rejilla">
+    <div class="rejilla revelar-grupo">
       <Dato valor={anios} etiqueta="Años tejiendo" periodo="desde diciembre de 2021" />
       <Dato valor={3} etiqueta="Ejes de acción" periodo="social, educativo y ambiental" />
       {/* PENDIENTE(Miguel, 2027-01-15): nº de voluntarios activos, con respaldo en registros institucionales */}
@@ -151,7 +151,7 @@ const valores = [
   <section class="seccion seccion--alt" aria-labelledby="h-mv">
     <div class="contenedor">
       <h2 id="h-mv">Misión, visión y propósito</h2>
-      <div class="nosotros__mv">
+      <div class="nosotros__mv revelar-grupo">
         <article>
           <h3>Misión</h3>
           <p>
@@ -185,7 +185,7 @@ const valores = [
   <!-- ===== Historia ===== -->
   <section class="contenedor seccion" aria-labelledby="h-historia">
     <h2 id="h-historia">Nuestra historia</h2>
-    <ol class="linea-tiempo" role="list">
+    <ol class="linea-tiempo revelar-grupo" role="list">
       {
         hitos.map((h) => (
           <li class="linea-tiempo__hito">
@@ -204,7 +204,7 @@ const valores = [
   <section class="seccion seccion--alt" aria-labelledby="h-valores">
     <div class="contenedor">
       <h2 id="h-valores">Nuestros valores</h2>
-      <ul class="valores" role="list">
+      <ul class="valores revelar-grupo" role="list">
         {
           valores.map((v) => (
             <li class="valor">
@@ -241,7 +241,7 @@ const valores = [
 
   <!-- ===== CTA ===== -->
   <section class="seccion seccion--alt" aria-labelledby="h-cta">
-    <div class="contenedor nosotros__cta">
+    <div class="contenedor nosotros__cta revelar">
       <h2 id="h-cta">Súmate al tejido</h2>
       <p class="prosa">
         Puedes sumarte como voluntario o, si representas a una empresa o institución,

@@ -1,11 +1,76 @@
 /* Última capa a propósito: se puede apagar entera sin pelear con especificidad.
-   Los efectos de scroll llegan en la Fase 6+9; aquí solo lo transversal. */
+   Especificación completa en docs/06-motion.md. */
+
+/* ---------- Transiciones entre páginas (efecto 2) ---------- */
 
 @view-transition { navigation: auto; }
 
-/* Regla dura del proyecto: el contenido se lee siempre sin animación. */
+::view-transition-old(root) { animation: vt-salir 180ms ease both; }
+::view-transition-new(root) {
+  animation: vt-entrar var(--motion-duracion-media) var(--motion-easing-salida) both;
+}
+@keyframes vt-salir  { to   { opacity: 0; } }
+@keyframes vt-entrar { from { opacity: 0; transform: translateY(0.75rem); } }
+
+/* El hilo se mueve más despacio que el resto: es el elemento que da continuidad. */
+::view-transition-group(hilo) { animation-duration: 480ms; }
+
+/* ---------- Revelado de bloques (efecto 4) ---------- */
+
+/* El estado VISIBLE es el estado por defecto. La animación con `both` solo aplica
+   el `from` mientras la línea de tiempo está activa. Nunca un `opacity: 0` de base
+   esperando a algo que puede no llegar. */
+@keyframes revelar {
+  from { opacity: 0; transform: translateY(2rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+.revelar {
+  animation: revelar linear both;
+  animation-timeline: view();
+  animation-range: entry 15% cover 40%;
+}
+
+/* Escalonado para grupos: cada hijo entra con su propio rango. */
+.revelar-grupo > * {
+  animation: revelar linear both;
+  animation-timeline: view();
+  animation-range: entry 10% cover 35%;
+}
+
+@supports not (animation-timeline: view()) {
+  .revelar,
+  .revelar-grupo > * { animation: none; opacity: 1; transform: none; }
+}
+
+/* ---------- Barra de progreso de lectura (efecto 9) ---------- */
+
+.progreso {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 70;
+  block-size: 3px;
+  background-color: var(--color-accion-fondo);
+  transform-origin: left center;
+  scale: 0 1;
+  animation: progreso-crecer linear both;
+  animation-timeline: scroll(root block);
+}
+@keyframes progreso-crecer { to { scale: 1 1; } }
+
+@supports not (animation-timeline: scroll(root block)) {
+  .progreso { display: none; }
+}
+
+/* ---------- Regla dura: el contenido se lee siempre sin animación ---------- */
+
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
+
+  .revelar,
+  .revelar-grupo > * { animation: none; opacity: 1; transform: none; }
+  .progreso { display: none; }
 
   *, *::before, *::after {
     animation-duration: 1ms !important;

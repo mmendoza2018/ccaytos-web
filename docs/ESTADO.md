@@ -5,7 +5,8 @@
 
 - **Fase actual:** 8 — Páginas (1 de 16 maquetada)
 - **Desde:** 2026-12-10
-- **Próxima acción:** `/wf:build /ejes/` — el documento guía §2 trae los 3 ejes con
+- **Próxima acción:** aprobar `docs/06-motion.md` (3 decisiones abiertas: preloader,
+  definición del hilo, aplazamientos) y seguir con `/wf:build /ejes/` — el documento guía §2 trae los 3 ejes con
   todos sus proyectos (Tejiendo Sonrisas, Mochilas Solidarias, ECORETO, Ccaytos
   Yachay, Ccaytos Joven).
 - **Orden de fases nuevo** (ADR-0003): `0 → 1 → 2 → 3 → 4 → 7 → 5′ → 8 → 6+9 → 10`.
@@ -22,7 +23,7 @@
 | 3 | Contenido | `docs/03-contenido.md` | 🔄 faltantes identificados | — |
 | 4 | Design system | `docs/04-design-system.md` + `tokens/tokens.json` | ✅ 2026-12-10 · 25/25 contraste | TEC (pendiente CLI) |
 | 5′ | Maqueta en código | `/estilos/` + `docs/05-maqueta.md` | ✅ 2026-12-10 · pendiente de que el cliente la vea | TEC |
-| 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | ⬜ | — |
+| 6+9 | Motion (spec + impl.) | `docs/06-motion.md` + el hilo | 🔄 spec completa · 4 de 13 efectos construidos | — |
 | 7 | Base técnica | proyecto Astro + 17 rutas | ✅ 2026-12-10 · build limpio, 0 KB de JS | TEC |
 | 8 | Páginas | sitio navegable | 🔄 1/16 · `/nosotros/` **completa** | — |
 | 10 | QA / lanzamiento | `docs/07-qa.md` | ⬜ | — |
@@ -72,6 +73,26 @@ El repositorio pasó a estar bajo **git** el 2026-12-10, antes de generar el sca
 Pipeline de 10 fases con puertas, skills, comandos `/wf:*` y plantillas instalados en
 `.claude/`. El documento de análisis original quedó en `docs/PLAN.md` como referencia
 histórica.
+
+### 2026-12-10 — Fase 6: especificación de motion y el hilo construido
+`docs/06-motion.md` completo: 16 efectos con disparador, técnica, KB, estado sin JS y
+comportamiento bajo `prefers-reduced-motion`. Total **≈2 KB de JS** contra 100 de
+presupuesto; 9 de los efectos son CSS puro a coste cero.
+
+La fase se adelantó porque **tres efectos son estructura, no decoración** — apilado
+sticky, el hilo y el scroll horizontal — y dos tocan el `BaseLayout`. Maquetar la home
+sin saberlo habría obligado a rehacerla. `/nosotros/` no se vio afectada: es
+`pagina-contenido` y su motion es aditivo.
+
+Construidos ya los 4 efectos de 0 KB que no dependían de decisiones abiertas: el hilo
+con su guía y su nudo viajero, la persistencia entre páginas por `view-transition-name`,
+y los revelados en `/nosotros/`. Sigue en **0 archivos JS**.
+
+Aplazados con motivo: el 3D de Spline (586 KB), la galería «Unwoven» (su referencia
+sigue sin medir) y los contadores de hilos (dependen de cifras que no existen).
+
+**Recomendación registrada: no poner preloader en la v1.** Ori lo necesita porque
+carga 586 KB; nosotros enviamos 0. Queda especificado por si el cliente lo pide.
 
 ### 2026-12-10 — Llegó el documento guía: `/nosotros/` completa
 Miguel aportó el PDF de la organización (11 páginas, en `docs/fuente/`). Resolvió de

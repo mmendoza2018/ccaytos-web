@@ -8,6 +8,7 @@
 @import url('./layout.css')      layer(layout);
 @import url('./componentes/boton.css') layer(componentes);
 @import url('./componentes/cabecera.css') layer(componentes);
+@import url('./componentes/hilo.css') layer(componentes);
 @import url('./componentes/barra-cta.css') layer(componentes);
 @import url('./componentes/menu-movil.css') layer(componentes);
 @import url('./componentes/pie.css') layer(componentes);

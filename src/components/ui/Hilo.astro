@@ -1,0 +1,54 @@
+---
+/**
+ * El hilo conductor. Un único <path> que recorre el canalón izquierdo y se dibuja
+ * a medida que bajas. Cero JavaScript: `stroke-dashoffset` + `animation-timeline`.
+ *
+ * La ondulación es deliberadamente leve (±3 de 20 unidades, ~3px en pantalla): así
+ * el nudo, que baja en vertical sobre el mismo scroll timeline, nunca se despega
+ * visiblemente del trazo. Un hilo tendido, no una serpiente.
+ *
+ * `pathLength="1"` normaliza la longitud del trazo a 1, así `stroke-dasharray: 1`
+ * equivale a la longitud total sin medir nada en JS. Ese es el truco que evita la
+ * librería (docs/01-referencias.md, efecto 5).
+ *
+ * Lleva `view-transition-name: hilo`: al navegar entre páginas el navegador
+ * interpola su geometría y el hilo no se corta. Es lo que hace que un sitio
+ * multipágina se sienta continuo — la razón de ser del MPA del ADR-0001.
+ *
+ * Decorativo: aria-hidden. Nunca comunica nada que no esté en texto.
+ */
+---
+
+<svg
+  class="hilo"
+  viewBox="0 0 20 1000"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+>
+  {/* Guía: el hilo completo, tenue. Está siempre, también arriba del todo — si no,
+      el "hilo conductor" no existiría en la primera pantalla. */}
+  <path
+    class="hilo__guia"
+    d="M10,0 C7,120 13,240 10,360 C7,480 13,600 10,720 C7,840 13,920 10,1000"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    vector-effect="non-scaling-stroke"
+  />
+
+  {/* Lo tejido: se dibuja encima, a todo color, con el scroll. */}
+  <path
+    class="hilo__trazo"
+    pathLength="1"
+    d="M10,0 C7,120 13,240 10,360 C7,480 13,600 10,720 C7,840 13,920 10,1000"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    vector-effect="non-scaling-stroke"
+  />
+</svg>
+
+<span class="hilo__nudo" aria-hidden="true"></span>

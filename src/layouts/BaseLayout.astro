@@ -3,6 +3,7 @@ import Seo from '../components/seo/Seo.astro';
 import Cabecera from '../components/ui/Cabecera.astro';
 import PiePagina from '../components/ui/PiePagina.astro';
 import BarraCta from '../components/ui/BarraCta.astro';
+import Hilo from '../components/ui/Hilo.astro';
 import site from '../data/site.json';
 import '../styles/index.css';
 
@@ -43,6 +44,8 @@ const { title, description, ogImage, jsonLd, noindex, sinBarraCta = false } =
 
   <body>
     <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <Hilo />
 
     <Cabecera />
 
