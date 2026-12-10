@@ -1,0 +1,86 @@
+---
+/**
+ * Preloader «Tejiendo…» — docs/06-motion.md, efecto 10.
+ *
+ * Decisión del cliente (2026-12-10): es el sello de la organización y se acepta el
+ * coste en tiempo. Lo que sí está acotado son los riesgos:
+ *
+ *   · Solo en la home, nunca en rutas internas.
+ *   · Solo en la PRIMERA visita de la sesión.
+ *   · Tope duro de 1,2 s por temporizador, no por `load`: si algo tarda, sale igual.
+ *   · El contenido de debajo ya está renderizado; el preloader solo lo cubre.
+ *   · Nace con `hidden` y lo destapa el script: SIN JavaScript no aparece nunca.
+ *   · Con `prefers-reduced-motion` no aparece.
+ *
+ * El script es `is:inline` y va justo detrás del marcado, de modo que se ejecuta
+ * antes del primer pintado: no hay destello del contenido antes de cubrirlo.
+ */
+---
+
+<div class="preloader" data-preloader hidden>
+  <div class="preloader__caja">
+    <svg
+      class="preloader__telar"
+      viewBox="0 0 120 80"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {/* Cuatro hilos que se cruzan y se tejen, igual que el hilo conductor. */}
+      <path class="preloader__hilo preloader__hilo--1" d="M0,40 C30,10 60,70 90,40 C105,25 114,34 120,40" />
+      <path class="preloader__hilo preloader__hilo--2" d="M0,40 C30,70 60,10 90,40 C105,55 114,46 120,40" />
+      <path class="preloader__hilo preloader__hilo--3" d="M0,22 C40,22 80,58 120,58" />
+      <path class="preloader__hilo preloader__hilo--4" d="M0,58 C40,58 80,22 120,22" />
+    </svg>
+
+    <p class="preloader__texto">Tejiendo<span class="preloader__puntos" aria-hidden="true">…</span></p>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const p = document.querySelector('[data-preloader]');
+    if (!p) return;
+
+    const yaVisto = (() => {
+      try {
+        return sessionStorage.getItem('ccaytos:preloader');
+      } catch {
+        return null; // navegación privada con almacenamiento bloqueado
+      }
+    })();
+
+    const menosMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (yaVisto || menosMovimiento) {
+      p.remove();
+      return;
+    }
+
+    try {
+      sessionStorage.setItem('ccaytos:preloader', '1');
+    } catch {}
+
+    p.hidden = false;
+    document.documentElement.setAttribute('data-cargando', '');
+
+    let salido = false;
+    const salir = () => {
+      if (salido) return;
+      salido = true;
+      document.documentElement.removeAttribute('data-cargando');
+      p.setAttribute('data-saliendo', '');
+      setTimeout(() => p.remove(), 700);
+    };
+
+    // Tope duro: pase lo que pase, a los 1,2 s se va.
+    const tope = setTimeout(salir, 1200);
+    addEventListener(
+      'load',
+      () => {
+        clearTimeout(tope);
+        setTimeout(salir, 400); // que el tejido se vea, no un parpadeo
+      },
+      { once: true }
+    );
+  })();
+</script>

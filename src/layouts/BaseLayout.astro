@@ -4,6 +4,7 @@ import Cabecera from '../components/ui/Cabecera.astro';
 import PiePagina from '../components/ui/PiePagina.astro';
 import BarraCta from '../components/ui/BarraCta.astro';
 import Hilo from '../components/ui/Hilo.astro';
+import Preloader from '../components/ui/Preloader.astro';
 import site from '../data/site.json';
 import '../styles/index.css';
 
@@ -16,9 +17,11 @@ interface Props {
   /** Oculta la barra de CTA: solo en /estilos/ y en las páginas de formulario,
    *  donde el CTA ya está en el contenido. */
   sinBarraCta?: boolean;
+  /** Preloader «Tejiendo…»: SOLO la home. Ver docs/06-motion.md, efecto 10. */
+  preloader?: boolean;
 }
 
-const { title, description, ogImage, jsonLd, noindex, sinBarraCta = false } =
+const { title, description, ogImage, jsonLd, noindex, sinBarraCta = false, preloader = false } =
   Astro.props;
 ---
 
@@ -43,6 +46,8 @@ const { title, description, ogImage, jsonLd, noindex, sinBarraCta = false } =
   </head>
 
   <body>
+    {preloader && <Preloader />}
+
     <a class="saltar" href="#contenido">Saltar al contenido</a>
 
     <Hilo />

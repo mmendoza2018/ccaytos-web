@@ -28,9 +28,16 @@ aditivo (revelados). Se le aplica la pasada de la Fase 9 sin tocar su HTML.
 
 Es la decisión que sostiene todas las demás, así que va primero.
 
-**El hilo es un único `<path>` SVG vertical, ligeramente ondulado, que vive en el
-`BaseLayout` y recorre toda la página.** Se dibuja a medida que bajas, y hace un
-**nudo** en los puntos de anclaje de cada plantilla.
+**Decisión del cliente (2026-12-10): el hilo se trenza.**
+
+Arranca como **un hilo** arriba. En cada tramo del scroll **se suma otro** y empiezan
+a entrelazarse; al llegar al pie hay **cuatro trenzados**. Es la tesis de la
+organización contada por el recorrido de la página: *un hilo es frágil, muchos hilos
+son fuerza*.
+
+Los cuatro son la organización (oro) y sus tres ejes (granate, oro oscuro, verde),
+cada uno entrando en su tramo con `animation-range` sobre el mismo
+`scroll(root block)`. Todo en un SVG del `BaseLayout`.
 
 - **Dónde:** en el canalón izquierdo en escritorio (fuera de la columna de texto);
   en móvil no se dibuja — no hay canalón y competiría con el contenido.
@@ -127,9 +134,25 @@ Lo especifico, pero con una advertencia que conviene leer antes de aprobarlo.
 - Se inyecta por JS: **sin JavaScript no aparece**, que es el comportamiento correcto
 - No se muestra con `prefers-reduced-motion`
 
-**Mi recomendación: no ponerlo en la v1.** Lanzar sin él, medir el LCP real, y
-añadirlo después si el cliente lo echa de menos. Cuesta 0,4 KB ponerlo más tarde y no
-obliga a rehacer nada. Pero queda especificado por si decides lo contrario.
+**Decisión del cliente (2026-12-10): va.** «Será nuestro sello, no importa sacrificar
+segundos.» Planteé la objeción, el cliente la reafirmó: se construye, con todas las
+mitigaciones de arriba.
+
+**Medición en local** (servidor local, `load` en 136 ms — *no* representa móvil 4G):
+
+| | |
+|---|---|
+| LCP | **80 ms** |
+| Elemento del LCP | `<h1>` — **no el preloader** |
+| JS inline añadido a la home | **1,68 KB** (antes: 0) |
+
+El LCP no se rompe porque el contenido de debajo ya está pintado cuando el preloader
+lo cubre. **Pero conviene saber que LCP mide el pintado, no lo que el usuario ve**:
+la métrica puede salir bien mientras la espera percibida sube entre 400 ms y 1,2 s.
+Eso es exactamente lo que se aceptó a cambio del sello.
+
+La medición que vale es con el sitio desplegado y Lighthouse con 4G simulada: queda
+en la verificación de la Fase 10.
 
 ---
 
@@ -188,15 +211,17 @@ decidió no hacer. Míralo en `http://localhost:4321/nosotros/`.
 
 | # | Efecto | Estado |
 |---|---|---|
-| 1 | Hilo que se dibuja | ✅ en el `BaseLayout`, las 17 rutas |
+| 1 | Hilo **trenzado**: 4 hilos escalonados | ✅ en el `BaseLayout`, las 17 rutas |
 | 2 | Hilo persistente entre páginas | ✅ `view-transition-name: hilo`, sin duplicados |
 | 3 | Nudo | ✅ viaja con el scroll, desvío horizontal 0 px |
 | 4 | Revelado de bloques | ✅ aplicado a `/nosotros/`, 20 elementos |
 | 9 | Barra de progreso | ✅ clase lista, sin aplicar aún |
 | 5, 7, 8 | Apilado sticky, scroll horizontal, clip-path | ⬜ nacen con sus plantillas (Fase 8) |
-| 10-13 | Preloader, contadores, formularios, Escape | ⬜ los ~2 KB de JS |
+| 10 | **Preloader «Tejiendo…»** | ✅ solo en la home, 1,68 KB inline |
+| 11-13 | Contadores, formularios, Escape | ⬜ ~1,5 KB restantes |
 
-**Sigue en 0 archivos JavaScript.**
+**0 archivos JavaScript externos.** La home lleva 1,68 KB inline por el preloader;
+el resto de rutas, cero.
 
 Decisiones de diseño tomadas al construirlo, que no estaban en la tabla:
 
@@ -214,6 +239,6 @@ Decisiones de diseño tomadas al construirlo, que no estaban en la tabla:
 | Qué | Fecha | Quién |
 |---|---|---|
 | Especificación completa | ⬜ | TEC+CLI |
-| Definición del hilo | ⬜ | TEC+CLI |
-| **Preloader: sí o no** | ⬜ | CLI |
+| Definición del hilo | ✅ 2026-12-10 · se trenza | CLI |
+| **Preloader: sí o no** | ✅ 2026-12-10 · **sí** | CLI |
 | Aplazar 3D, galería Unwoven y contadores de hilos | ⬜ | CLI |

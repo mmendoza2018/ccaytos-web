@@ -1,0 +1,84 @@
+/* Preloader «Tejiendo…» — docs/06-motion.md, efecto 10. */
+
+/* Mientras está puesto, se bloquea el scroll para que no se vea moverse el fondo. */
+html[data-cargando] { overflow: hidden; }
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background-color: var(--color-base-fondo);
+  opacity: 1;
+  transition: opacity var(--motion-duracion-lenta) var(--motion-easing-salida);
+}
+
+.preloader[data-saliendo] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preloader__caja {
+  display: grid;
+  gap: var(--space-6);
+  justify-items: center;
+}
+
+.preloader__telar {
+  inline-size: min(60vw, 15rem);
+  block-size: auto;
+  overflow: visible;
+}
+
+.preloader__hilo {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  /* Se dibujan solos: mismo recurso que el hilo conductor, pero por tiempo. */
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  pathLength: 1;
+  animation: preloader-tejer 900ms var(--motion-easing-salida) both;
+}
+
+/* `pathLength` no se puede fijar desde CSS en todos los navegadores: se repite el
+   truco con una longitud generosa y dasharray en unidades de usuario. */
+.preloader__hilo {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 220;
+}
+
+@keyframes preloader-tejer {
+  to { stroke-dashoffset: 0; }
+}
+
+.preloader__hilo--1 { stroke: var(--color-adorno-oro);    animation-delay: 0ms; }
+.preloader__hilo--2 { stroke: var(--color-eje-social);    animation-delay: 120ms; }
+.preloader__hilo--3 { stroke: var(--color-eje-educativo); animation-delay: 240ms; }
+.preloader__hilo--4 { stroke: var(--color-eje-ambiental); animation-delay: 360ms; }
+
+.preloader__texto {
+  font-family: var(--font-family-titulo);
+  font-size: var(--font-size-titulo-m);
+  color: var(--color-marca-marron);
+  letter-spacing: var(--font-tracking-apretado);
+}
+
+.preloader__puntos {
+  display: inline-block;
+  animation: preloader-latir 1.2s ease-in-out infinite;
+}
+
+@keyframes preloader-latir {
+  0%, 100% { opacity: 0.3; }
+  50%      { opacity: 1; }
+}
+
+/* No debería llegar aquí —el script no lo muestra con reduced-motion— pero si
+   alguien activa la preferencia con el preloader ya puesto, nada se mueve. */
+@media (prefers-reduced-motion: reduce) {
+  .preloader { display: none; }
+  .preloader__hilo,
+  .preloader__puntos { animation: none; stroke-dashoffset: 0; }
+}

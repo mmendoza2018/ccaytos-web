@@ -1,36 +1,47 @@
 ---
 /**
- * El hilo conductor. Un único <path> que recorre el canalón izquierdo y se dibuja
- * a medida que bajas. Cero JavaScript: `stroke-dashoffset` + `animation-timeline`.
+ * El hilo que se vuelve tejido — docs/06-motion.md, efectos 1-3.
  *
- * La ondulación es deliberadamente leve (±3 de 20 unidades, ~3px en pantalla): así
- * el nudo, que baja en vertical sobre el mismo scroll timeline, nunca se despega
- * visiblemente del trazo. Un hilo tendido, no una serpiente.
+ * Arranca como UN hilo arriba. En cada tramo del scroll se suma otro y empiezan a
+ * entrelazarse; al llegar al pie hay cuatro trenzados. Es la tesis de la
+ * organización contada por el recorrido de la página:
+ *   «Un solo hilo puede ser frágil, pero muchos hilos unidos pueden convertirse
+ *    en una gran fuerza.»
  *
- * `pathLength="1"` normaliza la longitud del trazo a 1, así `stroke-dasharray: 1`
- * equivale a la longitud total sin medir nada en JS. Ese es el truco que evita la
- * librería (docs/01-referencias.md, efecto 5).
+ * Los cuatro hilos son la organización (oro) y sus tres ejes. Cada uno entra en su
+ * propio tramo, con `animation-range`, sobre el mismo `scroll(root block)`.
+ *
+ * Cero JavaScript: `stroke-dashoffset` + `pathLength="1"`, que normaliza la longitud
+ * del trazo a 1 y evita medirlo en JS (docs/01-referencias.md, efecto 5).
  *
  * Lleva `view-transition-name: hilo`: al navegar entre páginas el navegador
- * interpola su geometría y el hilo no se corta. Es lo que hace que un sitio
+ * interpola su geometría y el tejido no se corta. Es lo que hace que un sitio
  * multipágina se sienta continuo — la razón de ser del MPA del ADR-0001.
  *
  * Decorativo: aria-hidden. Nunca comunica nada que no esté en texto.
  */
+
+// Fases alternas para que se crucen: dos de período corto y dos de período largo.
+const HILOS = [
+  { clase: 'hilo__h1', d: 'M20,0 C8,125 32,250 20,375 C8,500 32,625 20,750 C8,875 32,950 20,1000' },
+  { clase: 'hilo__h2', d: 'M20,0 C32,125 8,250 20,375 C32,500 8,625 20,750 C32,875 8,950 20,1000' },
+  { clase: 'hilo__h3', d: 'M20,0 C14,165 26,330 20,500 C14,670 26,835 20,1000' },
+  { clase: 'hilo__h4', d: 'M20,0 C26,165 14,330 20,500 C26,670 14,835 20,1000' },
+];
 ---
 
 <svg
   class="hilo"
-  viewBox="0 0 20 1000"
+  viewBox="0 0 40 1000"
   preserveAspectRatio="none"
   aria-hidden="true"
   focusable="false"
 >
-  {/* Guía: el hilo completo, tenue. Está siempre, también arriba del todo — si no,
-      el "hilo conductor" no existiría en la primera pantalla. */}
+  {/* Guía: el primer hilo completo, tenue. Está siempre, también arriba del todo —
+      si no, el «hilo conductor» no existiría en la primera pantalla. */}
   <path
     class="hilo__guia"
-    d="M10,0 C7,120 13,240 10,360 C7,480 13,600 10,720 C7,840 13,920 10,1000"
+    d={HILOS[0].d}
     fill="none"
     stroke="currentColor"
     stroke-width="2"
@@ -38,17 +49,20 @@
     vector-effect="non-scaling-stroke"
   />
 
-  {/* Lo tejido: se dibuja encima, a todo color, con el scroll. */}
-  <path
-    class="hilo__trazo"
-    pathLength="1"
-    d="M10,0 C7,120 13,240 10,360 C7,480 13,600 10,720 C7,840 13,920 10,1000"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    vector-effect="non-scaling-stroke"
-  />
+  {/* Lo tejido: cada hilo se dibuja en su tramo del scroll. */}
+  {
+    HILOS.map(({ clase, d }) => (
+      <path
+        class:list={['hilo__trazo', clase]}
+        pathLength="1"
+        d={d}
+        fill="none"
+        stroke="currentColor"
+        stroke-linecap="round"
+        vector-effect="non-scaling-stroke"
+      />
+    ))
+  }
 </svg>
 
 <span class="hilo__nudo" aria-hidden="true"></span>

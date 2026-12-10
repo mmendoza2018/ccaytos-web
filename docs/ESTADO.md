@@ -23,7 +23,7 @@
 | 3 | Contenido | `docs/03-contenido.md` | 🔄 faltantes identificados | — |
 | 4 | Design system | `docs/04-design-system.md` + `tokens/tokens.json` | ✅ 2026-12-10 · 25/25 contraste | TEC (pendiente CLI) |
 | 5′ | Maqueta en código | `/estilos/` + `docs/05-maqueta.md` | ✅ 2026-12-10 · pendiente de que el cliente la vea | TEC |
-| 6+9 | Motion (spec + impl.) | `docs/06-motion.md` + el hilo | 🔄 spec completa · 4 de 13 efectos construidos | — |
+| 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | 🔄 spec completa · 6 de 13 construidos (hilo trenzado + preloader) | — |
 | 7 | Base técnica | proyecto Astro + 17 rutas | ✅ 2026-12-10 · build limpio, 0 KB de JS | TEC |
 | 8 | Páginas | sitio navegable | 🔄 1/16 · `/nosotros/` **completa** | — |
 | 10 | QA / lanzamiento | `docs/07-qa.md` | ⬜ | — |
@@ -73,6 +73,25 @@ El repositorio pasó a estar bajo **git** el 2026-12-10, antes de generar el sca
 Pipeline de 10 fases con puertas, skills, comandos `/wf:*` y plantillas instalados en
 `.claude/`. El documento de análisis original quedó en `docs/PLAN.md` como referencia
 histórica.
+
+### 2026-12-10 — El hilo se trenza y el preloader entra
+El cliente eligió, viendo las opciones en pantalla, que **el hilo se trence**: arranca
+como uno solo y en cada tramo del scroll se suma otro, hasta cuatro entrelazados en el
+pie. Los cuatro son la organización (oro) y sus tres ejes. Cero JavaScript.
+
+**Preloader aprobado** pese a mi recomendación contraria: «será nuestro sello, no
+importa sacrificar segundos». Planteé la objeción, el cliente la reafirmó, se
+construyó con todas las mitigaciones: solo en la home, solo primera visita de la
+sesión, tope duro de 1,2 s, nace oculto (sin JS no aparece) y no se muestra con
+`prefers-reduced-motion`.
+
+Medido en local: **LCP 80 ms y el elemento del LCP es el `<h1>`, no el preloader** —
+el contenido de debajo ya está pintado cuando lo cubre. Pero LCP mide el pintado, no
+lo que el usuario ve: la espera percibida sube entre 400 ms y 1,2 s. La medición que
+vale es con Lighthouse y 4G sobre el sitio desplegado, en la Fase 10.
+
+Coste real: la home pasa de 0 a **1,68 KB de JS inline**. El resto de rutas sigue en
+cero, y no hay ni un archivo .js externo.
 
 ### 2026-12-10 — Fase 6: especificación de motion y el hilo construido
 `docs/06-motion.md` completo: 16 efectos con disparador, técnica, KB, estado sin JS y
