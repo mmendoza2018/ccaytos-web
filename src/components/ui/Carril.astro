@@ -1,0 +1,73 @@
+---
+/**
+ * Carril horizontal de proyectos — docs/06-motion.md, efecto 7.
+ *
+ * `overflow-x: auto` + `scroll-snap` NATIVOS, no una librería de carrusel. Lo medido
+ * en la Fase 1: ni Ori ni QADRI usan carrusel real, y Swiper estaba cargado sin
+ * instanciar. Esto funciona con dedo, con rueda, con barra y con teclado desde el
+ * primer momento.
+ *
+ * Accesibilidad, que es donde fallan casi todos los carruseles:
+ *   · `role="region"` + `aria-label` para que se anuncie como una zona.
+ *   · `tabindex="0"` en el carril: alcanzable con teclado y recorrible con flechas.
+ *   · Flechas visibles además del gesto (~260 bytes de JS; sin él, la barra de
+ *     scroll y el teclado siguen funcionando).
+ */
+interface Props {
+  etiqueta: string;
+  id: string;
+}
+const { etiqueta, id } = Astro.props;
+---
+
+<div class="carril-zona">
+  <div
+    class="carril"
+    id={id}
+    role="region"
+    aria-label={etiqueta}
+    tabindex="0"
+  >
+    <slot />
+  </div>
+
+  <div class="carril__mandos" data-carril-mandos={id}>
+    <button class="carril__flecha" type="button" data-dir="-1" aria-controls={id}>
+      <span aria-hidden="true">←</span>
+      <span class="solo-lectores">Ver proyectos anteriores</span>
+    </button>
+    <button class="carril__flecha" type="button" data-dir="1" aria-controls={id}>
+      <span aria-hidden="true">→</span>
+      <span class="solo-lectores">Ver más proyectos</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  // Las flechas. Sin este script el carril sigue siendo usable: barra, dedo y teclado.
+  document.querySelectorAll('[data-carril-mandos]').forEach((mandos) => {
+    const carril = document.getElementById(mandos.dataset.carrilMandos);
+    if (!carril) return;
+
+    const actualizar = () => {
+      const max = carril.scrollWidth - carril.clientWidth - 2;
+      mandos.querySelectorAll('button').forEach((b) => {
+        const dir = Number(b.dataset.dir);
+        b.disabled = dir < 0 ? carril.scrollLeft <= 2 : carril.scrollLeft >= max;
+      });
+      // Si no hay nada que desplazar, las flechas sobran.
+      mandos.hidden = max <= 0;
+    };
+
+    mandos.querySelectorAll('button').forEach((b) => {
+      b.addEventListener('click', () => {
+        const paso = carril.querySelector(':scope > *')?.getBoundingClientRect().width ?? 320;
+        carril.scrollBy({ left: Number(b.dataset.dir) * (paso + 24), behavior: 'smooth' });
+      });
+    });
+
+    carril.addEventListener('scroll', actualizar, { passive: true });
+    addEventListener('resize', actualizar, { passive: true });
+    actualizar();
+  });
+</script>

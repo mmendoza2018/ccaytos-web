@@ -17,8 +17,8 @@ De los 14 bloques de la matriz de la Fase 2, **7 no existen todavía**.
 | Historia (hitos) | `/nosotros/` | ✅ **publicado** (guía §1.2) | `src/pages/nosotros.astro` | ⬜ |
 | Misión, visión y propósito | `/nosotros/` | ✅ **publicado** (guía §1.3-1.5) | `src/pages/nosotros.astro` | ⬜ |
 | Los 7 valores | `/nosotros/` | ✅ **publicado** (guía §1.6) | `src/pages/nosotros.astro` | ⬜ |
-| Descripción de los 3 ejes | `/ejes/<eje>/` | ✅ **disponible** (guía §2) | pendiente de maquetar | ⬜ |
-| Fichas de proyecto | `/proyectos/<slug>/` | ✅ **disponible** (guía §2): Tejiendo Sonrisas, Mochilas Solidarias, ECORETO, Ccaytos Yachay, Ccaytos Joven | pendiente de maquetar | ⬜ |
+| Descripción de los 3 ejes | `/ejes/<eje>/` | ✅ **publicado** (guía §2) | `src/pages/ejes/[eje].astro` | ⬜ |
+| Fichas de proyecto | `/proyectos/<slug>/` | ✅ **7 publicadas** (guía §2) | `src/content/proyectos/` | ⬜ |
 | Modalidades de colaboración | `/aliados/` | ✅ **disponible** (guía §6): 6 modalidades + por qué aliarse + campos del formulario | pendiente de maquetar | ⬜ |
 | Noticias | `/noticias/<slug>/` | hay que redactarlas | — | ⬜ |
 | Indicadores de impacto | `/impacto/` | **falta del cliente** | — | ⬜ |

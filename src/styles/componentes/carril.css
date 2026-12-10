@@ -1,0 +1,61 @@
+/* Carril horizontal nativo — docs/06-motion.md, efecto 7. */
+
+.carril-zona { display: grid; gap: var(--space-4); }
+
+.carril {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82vw, 22rem);
+  gap: var(--space-6);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;   /* no arrastra la página al llegar al final */
+  scroll-snap-type: inline mandatory;
+  scroll-padding-inline: var(--layout-gutter);
+  padding-block-end: var(--space-3);     /* aire para la barra de scroll */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-adorno-oro) transparent;
+}
+
+.carril > * { scroll-snap-align: start; }
+
+/* El carril es enfocable: su anillo tiene que verse. */
+.carril:focus-visible { outline: 3px solid var(--color-foco); outline-offset: 4px; }
+
+.carril::-webkit-scrollbar { block-size: 6px; }
+.carril::-webkit-scrollbar-thumb {
+  background-color: var(--color-adorno-oro);
+  border-radius: var(--radius-pill);
+}
+.carril::-webkit-scrollbar-track { background: transparent; }
+
+/* ---- Flechas ---- */
+
+.carril__mandos { display: flex; gap: var(--space-2); }
+
+.carril__flecha {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;          /* objetivo táctil AA */
+  border: 2px solid var(--color-accion-fondo);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--color-accion-enlace);
+  font-size: var(--font-size-titulo-s);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--motion-duracion-rapida) var(--motion-easing-salida),
+              color var(--motion-duracion-rapida) var(--motion-easing-salida);
+}
+
+.carril__flecha:hover:not([disabled]) {
+  background-color: var(--color-accion-fondo);
+  color: var(--color-accion-texto);
+}
+
+.carril__flecha[disabled] { opacity: 0.35; cursor: not-allowed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .carril { scroll-behavior: auto; }
+  .carril__flecha { transition: none; }
+}

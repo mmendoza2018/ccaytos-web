@@ -1,31 +1,89 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Boton from '../components/ui/Boton.astro';
+import ChipEje from '../components/ui/ChipEje.astro';
+import Tarjeta from '../components/ui/Tarjeta.astro';
+import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas, migasDe } from '../data/rutas.js';
-import { organizacion, paginaWeb, coleccion, migas } from '../data/jsonld.js';
+import { coleccion, migas } from '../data/jsonld.js';
+import site from '../data/site.json';
 
 const ruta = '/ejes/';
 const d = rutas[ruta];
 
-const principal =
-  d.tipo === 'organizacion' ? organizacion
-  : d.tipo === 'coleccion'  ? coleccion(d.h1, ruta)
-  : paginaWeb(d.h1, ruta);
-
-const jsonLd = [principal, migas(migasDe(ruta))];
+const proyectos = (await getCollection('proyectos')).sort(
+  (a, b) => a.data.orden - b.data.orden
+);
+const porEje = (eje) => proyectos.filter((p) => p.data.eje === eje);
 ---
 
 <BaseLayout
   title={d.title}
   description={d.description}
-  jsonLd={jsonLd}
-  noindex={d.noindex}
+  jsonLd={[coleccion(d.h1, ruta), migas(migasDe(ruta))]}
 >
   <div class="contenedor seccion">
-    <h1>{d.h1}</h1>
-    <p class="texto-suave">
-      <!-- PENDIENTE(fase-8): contenido de /ejes/ (plantilla indice-seccion) -->
-      Contenido pendiente. Esta ruta existe con su SEO correcto desde la Fase 7;
-      se maqueta en la Fase 8.
-    </p>
+    <TituloLineas como="h1" lineas={['Nuestros', 'tres ejes']} barrido={true} />
+    <div class="prosa nosotros__entrada">
+      <p>
+        Desarrollamos nuestras actividades a través de tres ejes: social, educativo y
+        ambiental. Cada uno comprende proyectos, campañas e iniciativas que responden
+        a distintas necesidades de nuestra comunidad.
+      </p>
+    </div>
   </div>
+
+  {
+    site.ejes.map((eje) => {
+      const lista = porEje(eje.slug);
+      return (
+        <section class="seccion eje-bloque" data-eje={eje.slug} aria-labelledby={`h-${eje.slug}`}>
+          <div class="contenedor eje-bloque__cabeza">
+            <div>
+              <ChipEje eje={eje.slug} />
+              <TituloLineas como="h2" id={`h-${eje.slug}`} lineas={[`Eje ${eje.nombre.toLowerCase()}`]} />
+              <p class="prosa">{eje.descripcion}</p>
+            </div>
+            <Boton href={`/ejes/${eje.slug}/`} variante="secundario">
+              Ver el eje {eje.nombre.toLowerCase()}
+            </Boton>
+          </div>
+
+          <div class="contenedor">
+            {lista.length > 0 ? (
+              <div class="rejilla">
+                {lista.map((p) => (
+                  <Tarjeta
+                    titulo={p.data.nombre}
+                    href={`/proyectos/${p.id}/`}
+                    resumen={p.data.resumen}
+                    eje={p.data.eje}
+                  />
+                ))}
+              </div>
+            ) : (
+              <p class="texto-suave">Todavía no hay proyectos publicados en este eje.</p>
+            )}
+          </div>
+        </section>
+      );
+    })
+  }
+
+  <section class="seccion seccion--alt" aria-labelledby="h-cta">
+    <div class="contenedor nosotros__cta">
+      <TituloLineas como="h2" id="h-cta" lineas={['¿Te sumas a', 'alguno de ellos?']} />
+      <p class="prosa">
+        Puedes participar como voluntario en cualquiera de los tres, o proponer una
+        alianza si representas a una institución.
+      </p>
+      <div class="grupo">
+        <Boton href={site.ctaPrimario.ruta}>{site.ctaPrimario.texto}</Boton>
+        <Boton href={site.ctaSecundario.ruta} variante="secundario">
+          {site.ctaSecundarioLargo}
+        </Boton>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

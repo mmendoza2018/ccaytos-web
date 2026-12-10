@@ -1,0 +1,170 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Boton from '../../components/ui/Boton.astro';
+import Carril from '../../components/ui/Carril.astro';
+import ChipEje from '../../components/ui/ChipEje.astro';
+import Tarjeta from '../../components/ui/Tarjeta.astro';
+import TituloLineas from '../../components/ui/TituloLineas.astro';
+import { rutas, migasDe } from '../../data/rutas.js';
+import { coleccion, migas } from '../../data/jsonld.js';
+import site from '../../data/site.json';
+
+export async function getStaticPaths() {
+  // Contenido literal del documento guía §2.1, §2.2 y §2.3.
+  const detalle = {
+    social: {
+      intro:
+        'Orientado a promover la solidaridad, la participación comunitaria y el apoyo a poblaciones en situación de vulnerabilidad mediante campañas, actividades recreativas y proyectos sociales.',
+      nota: 'Desarrollamos iniciativas de manera autónoma y en colaboración con otras organizaciones juveniles e instituciones aliadas.',
+      otras: [
+        'Campañas de recolección y entrega de donaciones.',
+        'Charlas informativas y de sensibilización.',
+        'Actividades recreativas y de integración comunitaria.',
+        'Jornadas de acompañamiento y apoyo social.',
+        'Actividades deportivas y culturales.',
+      ],
+      tituloOtras: 'Otras actividades sociales',
+    },
+    ambiental: {
+      intro:
+        'Promovemos la conciencia ambiental y la participación ciudadana en el cuidado y conservación de nuestro entorno, mediante jornadas de limpieza, sensibilización y proyectos educativos ambientales.',
+      nota: 'Trabajamos en coordinación con municipalidades e instituciones que comparten nuestro compromiso con la protección del medio ambiente.',
+      otras: [],
+      tituloOtras: null,
+    },
+    educativo: {
+      intro:
+        'Buscamos generar oportunidades de aprendizaje y desarrollo de capacidades, promoviendo la educación como una herramienta de transformación personal y comunitaria.',
+      nota: 'Desarrollamos talleres formativos, espacios de aprendizaje y proyectos que fortalecen las habilidades de niños, adolescentes y jóvenes.',
+      otras: [],
+      tituloOtras: null,
+    },
+  };
+
+  return Object.keys(detalle).map((eje) => ({
+    params: { eje },
+    props: { eje, detalle: detalle[eje] },
+  }));
+}
+
+const { eje, detalle } = Astro.props;
+const ruta = `/ejes/${eje}/`;
+const d = rutas[ruta];
+
+const proyectos = (await getCollection('proyectos', (p) => p.data.eje === eje)).sort(
+  (a, b) => a.data.orden - b.data.orden
+);
+const nombreEje = site.ejes.find((e) => e.slug === eje).nombre;
+const otrosEjes = site.ejes.filter((e) => e.slug !== eje);
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  jsonLd={[coleccion(d.h1, ruta), migas(migasDe(ruta))]}
+>
+  <div class="contenedor seccion">
+    <ChipEje eje={eje} />
+    <TituloLineas como="h1" lineas={['Eje', nombreEje.toLowerCase()]} barrido={true} />
+    <div class="prosa nosotros__entrada">
+      <p>{detalle.intro}</p>
+    </div>
+    <div class="prosa">
+      <p>{detalle.nota}</p>
+    </div>
+  </div>
+
+  <!-- ===== Proyectos, en carril horizontal ===== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-proyectos">
+    <div class="contenedor">
+      <TituloLineas como="h2" id="h-proyectos" lineas={['Proyectos y actividades']} />
+    </div>
+
+    <div class="contenedor">
+      {
+        proyectos.length > 0 ? (
+          <Carril id={`carril-${eje}`} etiqueta={`Proyectos del eje ${nombreEje.toLowerCase()}`}>
+            {proyectos.map((p) => (
+              <Tarjeta
+                titulo={p.data.nombre}
+                href={`/proyectos/${p.id}/`}
+                resumen={p.data.resumen}
+                eje={p.data.eje}
+              >
+                {p.data.portada && (
+                  <div class="tarjeta__media zoom-lento" slot="media">
+                    <Picture
+                      src={p.data.portada}
+                      alt={p.data.portadaAlt ?? ''}
+                      widths={[360, 720]}
+                      width={720}
+                      height={480}
+                      sizes="(min-width: 48rem) 22rem, 82vw"
+                      formats={['avif']}
+                      fallbackFormat="webp"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <p class="texto-nota texto-suave">
+                  {p.data.estado === 'activo' ? 'En marcha' : 'Concluido'}
+                </p>
+              </Tarjeta>
+            ))}
+          </Carril>
+        ) : (
+          <p class="texto-suave">Todavía no hay proyectos publicados en este eje.</p>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    detalle.otras.length > 0 && (
+      <section class="contenedor seccion" aria-labelledby="h-otras">
+        <TituloLineas como="h2" id="h-otras" lineas={[detalle.tituloOtras]} />
+        <ul class="lista-marcada prosa" role="list">
+          {detalle.otras.map((o) => (
+            <li>{o}</li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <!-- ===== Los otros ejes ===== -->
+  <section class="contenedor seccion" aria-labelledby="h-otros-ejes">
+    <TituloLineas como="h2" id="h-otros-ejes" lineas={['Los otros ejes']} />
+    <div class="rejilla">
+      {
+        otrosEjes.map((e) => (
+          <Tarjeta
+            titulo={e.nombre}
+            href={`/ejes/${e.slug}/`}
+            resumen={e.descripcion}
+            eje={e.slug}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-cta">
+    <div class="contenedor nosotros__cta">
+      <TituloLineas como="h2" id="h-cta" lineas={['Súmate a este eje']} />
+      <p class="prosa">
+        Puedes participar como voluntario o, si representas a una institución,
+        construir una alianza para impulsar estos proyectos.
+      </p>
+      <div class="grupo">
+        <Boton href={site.ctaPrimario.ruta}>{site.ctaPrimario.texto}</Boton>
+        <Boton href={site.ctaSecundario.ruta} variante="secundario">
+          {site.ctaSecundarioLargo}
+        </Boton>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

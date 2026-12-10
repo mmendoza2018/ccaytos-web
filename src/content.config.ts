@@ -32,7 +32,8 @@ const proyectos = defineCollection({
       nombre: z.string(),
       eje: z.enum(['social', 'educativo', 'ambiental']),
       resumen: z.string().max(155),
-      desde: z.number().int().min(2021),
+      // El documento guía no da el año de cada proyecto: opcional antes que inventado.
+      desde: z.number().int().min(2021).optional(),
       estado: z.enum(['activo', 'concluido', 'planificado']),
       portada: image().optional(),
       portadaAlt: z.string().min(15).optional(),

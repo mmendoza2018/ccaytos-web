@@ -119,3 +119,38 @@
   margin-block-end: var(--space-2);
 }
 .valor__texto { color: var(--color-base-texto-suave); }
+
+/* ---- Bloques de eje en /ejes/ ---- */
+
+.eje-bloque {
+  border-inline-start: 6px solid var(--_eje, var(--color-accion-fondo));
+}
+.eje-bloque[data-eje='social']    { --_eje: var(--color-eje-social); }
+.eje-bloque[data-eje='educativo'] { --_eje: var(--color-eje-educativo); }
+.eje-bloque[data-eje='ambiental'] { --_eje: var(--color-eje-ambiental); }
+
+.eje-bloque__cabeza {
+  display: grid;
+  gap: var(--space-6);
+  align-items: end;
+  margin-block-end: var(--space-8);
+}
+@media (width >= 60rem) {
+  .eje-bloque__cabeza { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+.lista-marcada { list-style: none; padding: 0; display: grid; gap: var(--space-3); }
+.lista-marcada li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: start;
+}
+.lista-marcada li::before {
+  content: '';
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  margin-block-start: 0.55em;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-adorno-oro);
+}

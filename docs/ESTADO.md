@@ -5,8 +5,8 @@
 
 - **Fase actual:** 8 — Páginas (1 de 16 maquetada)
 - **Desde:** 2026-12-10
-- **Próxima acción:** aprobar `docs/06-motion.md` (3 decisiones abiertas: preloader,
-  definición del hilo, aplazamientos) y seguir con `/wf:build /ejes/` — el documento guía §2 trae los 3 ejes con
+- **Próxima acción:** `/wf:build /aliados/` — es el CTA primario del sitio y el
+  documento guía §6 trae las 6 modalidades y los campos exactos del formulario. — el documento guía §2 trae los 3 ejes con
   todos sus proyectos (Tejiendo Sonrisas, Mochilas Solidarias, ECORETO, Ccaytos
   Yachay, Ccaytos Joven).
 - **Orden de fases nuevo** (ADR-0003): `0 → 1 → 2 → 3 → 4 → 7 → 5′ → 8 → 6+9 → 10`.
@@ -25,7 +25,7 @@
 | 5′ | Maqueta en código | `/estilos/` + `docs/05-maqueta.md` | ✅ 2026-12-10 · pendiente de que el cliente la vea | TEC |
 | 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | 🔄 spec completa · 6 de 13 construidos (hilo trenzado + preloader) | — |
 | 7 | Base técnica | proyecto Astro + 17 rutas | ✅ 2026-12-10 · build limpio, 0 KB de JS | TEC |
-| 8 | Páginas | sitio navegable | 🔄 1/16 · `/nosotros/` **completa** | — |
+| 8 | Páginas | sitio navegable | 🔄 5/16 + 7 fichas · `/nosotros/`, `/ejes/` y sus 3 hijas | — |
 | 10 | QA / lanzamiento | `docs/07-qa.md` | ⬜ | — |
 
 Estados: ⬜ no empezada · 🔄 en curso · ⚠️ bloqueada · ✅ aprobada (con fecha)
@@ -73,6 +73,26 @@ El repositorio pasó a estar bajo **git** el 2026-12-10, antes de generar el sca
 Pipeline de 10 fases con puertas, skills, comandos `/wf:*` y plantillas instalados en
 `.claude/`. El documento de análisis original quedó en `docs/PLAN.md` como referencia
 histórica.
+
+### 2026-12-10 — Fase 8: los ejes maquetados
+`/ejes/` y sus tres hijas, más **7 fichas de proyecto** generadas desde el documento
+guía §2: Tejiendo Sonrisas, Mochilas Solidarias, Campañas navideñas, Jornadas de
+limpieza, ECORETO, Ccaytos Yachay y Ccaytos Joven. 25 páginas en total.
+
+Estrena el **carril horizontal** (efecto 7): `overflow-x` + `scroll-snap` nativos, con
+`role="region"`, `tabindex="0"` y flechas de 260 bytes. Sin el script el carril sigue
+siendo usable con barra, dedo y teclado.
+
+Las tres hijas salen de una sola ruta dinámica `/ejes/[eje].astro`, no de tres
+archivos casi iguales.
+
+Dos decisiones de honestidad con los datos: `desde` pasó a opcional en el esquema de
+proyectos —el documento guía no da el año de cada uno y ponerlo sería inventarlo— y
+las fotos solo se asignaron a los proyectos cuya imagen he mirado, porque el `alt` lo
+tiene que escribir quien conoce la escena.
+
+Bug corregido: `TituloLineas` concatenaba las líneas sin espacio y un lector de
+pantalla leía «Ejesocial».
 
 ### 2026-12-10 — El hilo se trenza y el preloader entra
 El cliente eligió, viendo las opciones en pantalla, que **el hilo se trence**: arranca

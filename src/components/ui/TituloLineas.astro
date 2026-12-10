@@ -29,7 +29,10 @@ const { lineas, como: Etiqueta = 'h2', barrido = false, id, class: clase = '' } 
   {
     lineas.map((linea) => (
       <span class="lineas__marco">
-        <span class="lineas__linea">{linea}</span>
+        {/* El espacio final es para el lector de pantalla: sin él, `textContent`
+            concatena las líneas y se lee «Ejesocial». No afecta al dibujo porque
+            la línea es un bloque. */}
+        <span class="lineas__linea">{linea}{' '}</span>
       </span>
     ))
   }
