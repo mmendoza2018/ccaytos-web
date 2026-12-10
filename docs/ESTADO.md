@@ -5,8 +5,9 @@
 
 - **Fase actual:** 8 — Páginas (1 de 16 maquetada)
 - **Desde:** 2026-12-10
-- **Próxima acción:** `/wf:build /ejes/` — es la siguiente del MVP y tiene contenido
-  real disponible (los 3 ejes con sus descripciones).
+- **Próxima acción:** `/wf:build /ejes/` — el documento guía §2 trae los 3 ejes con
+  todos sus proyectos (Tejiendo Sonrisas, Mochilas Solidarias, ECORETO, Ccaytos
+  Yachay, Ccaytos Joven).
 - **Orden de fases nuevo** (ADR-0003): `0 → 1 → 2 → 3 → 4 → 7 → 5′ → 8 → 6+9 → 10`.
 - Fases 0 y 1 cerradas en lo técnico; lo pendiente del cliente lo gestiona Miguel y no
   frena el diseño (ver más abajo).
@@ -23,7 +24,7 @@
 | 5′ | Maqueta en código | `/estilos/` + `docs/05-maqueta.md` | ✅ 2026-12-10 · pendiente de que el cliente la vea | TEC |
 | 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | ⬜ | — |
 | 7 | Base técnica | proyecto Astro + 17 rutas | ✅ 2026-12-10 · build limpio, 0 KB de JS | TEC |
-| 8 | Páginas | sitio navegable | 🔄 1/16 · `/nosotros/` | — |
+| 8 | Páginas | sitio navegable | 🔄 1/16 · `/nosotros/` **completa** | — |
 | 10 | QA / lanzamiento | `docs/07-qa.md` | ⬜ | — |
 
 Estados: ⬜ no empezada · 🔄 en curso · ⚠️ bloqueada · ✅ aprobada (con fecha)
@@ -71,6 +72,26 @@ El repositorio pasó a estar bajo **git** el 2026-12-10, antes de generar el sca
 Pipeline de 10 fases con puertas, skills, comandos `/wf:*` y plantillas instalados en
 `.claude/`. El documento de análisis original quedó en `docs/PLAN.md` como referencia
 histórica.
+
+### 2026-12-10 — Llegó el documento guía: `/nosotros/` completa
+Miguel aportó el PDF de la organización (11 páginas, en `docs/fuente/`). Resolvió de
+golpe misión, visión, propósito, los 7 valores y los hitos de la historia.
+
+`/nosotros/` pasa de 4 a **7 secciones completas en producción**, sin un solo hueco.
+Los 7 valores son los de la guía §1.6; la línea de tiempo, los hitos de §1.2.
+
+El documento desbloquea además, sin maquetar todavía: los 3 ejes con sus proyectos
+(§2), las 6 modalidades de alianza y los campos del formulario (§6), las formas de
+donar (§7) y los espacios de participación para voluntarios (§3).
+
+**Lo que sigue faltando también falta en el documento**, que lo marca como
+"información por completar": todos los indicadores de impacto, el detalle de ECORETO
+y de Sin Límites Sin Etiquetas, la cuenta de donaciones, el correo y las redes, y los
+documentos de transparencia. Tabla completa en `docs/03-contenido.md`.
+
+Dos bugs corregidos al maquetar: `grid-template-columns: 1fr auto` dejaba la columna
+de prosa en ~170px, y la **compresión de espacios al estilo JSX de Astro 7** se comía
+el espacio entre etiquetas («ccaito ogaytu»); se fuerza con `{' '}`.
 
 ### 2026-12-10 — Fase 8 abierta: `/nosotros/` maquetada
 Primera ruta con contenido. **~40% del contenido es real** (el significado de

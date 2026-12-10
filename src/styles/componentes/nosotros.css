@@ -1,5 +1,6 @@
 .nosotros__entrada {
   margin-block-start: var(--space-6);
+  margin-block-end: var(--space-8);
   font-size: var(--font-size-titulo-s);
   line-height: var(--font-leading-titulo-s);
   color: var(--color-base-texto-suave);
@@ -11,7 +12,9 @@
   align-items: center;
 }
 @media (width >= 60rem) {
-  .nosotros__nombre { grid-template-columns: 1fr auto; }
+  /* `1fr auto` dejaba la prosa en ~170px: el ancho intrínseco de la cita se comía
+     la fila. Dos columnas acotadas con minmax(0,…) para que ninguna desborde. */
+  .nosotros__nombre { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 }
 
 .nosotros__lema {
@@ -35,3 +38,84 @@
   border-radius: var(--radius-lg);
 }
 .nosotros__foto p { margin-block-start: var(--space-3); }
+
+/* Misión / visión / propósito */
+.nosotros__mv {
+  display: grid;
+  gap: var(--space-8);
+  margin-block-start: var(--space-8);
+}
+@media (width >= 60rem) {
+  .nosotros__mv { grid-template-columns: repeat(3, 1fr); }
+}
+.nosotros__mv h3 {
+  font-size: var(--font-size-titulo-s);
+  color: var(--color-accion-enlace);
+  margin-block-end: var(--space-3);
+}
+.nosotros__mv article {
+  padding-block-start: var(--space-4);
+  border-block-start: 3px solid var(--color-adorno-oro);
+}
+
+/* Línea de tiempo: el hilo que hace un nudo en cada hito */
+.linea-tiempo {
+  list-style: none;
+  padding: 0;
+  margin-block-start: var(--space-8);
+  display: grid;
+  gap: var(--space-8);
+}
+.linea-tiempo__hito {
+  display: grid;
+  gap: var(--space-3);
+  padding-inline-start: var(--space-8);
+  border-inline-start: 2px solid var(--color-adorno-oro);
+  position: relative;
+}
+/* el nudo */
+.linea-tiempo__hito::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--space-2) * -0.5 - 1px);
+  inset-block-start: 0.35em;
+  inline-size: var(--space-2);
+  block-size: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accion-fondo);
+}
+.linea-tiempo__anio {
+  font-family: var(--font-family-titulo);
+  font-size: var(--font-size-titulo-m);
+  font-weight: var(--font-weight-fuerte);
+  color: var(--color-accion-enlace);
+  font-variant-numeric: tabular-nums;
+}
+.linea-tiempo__titulo { font-size: var(--font-size-titulo-s); margin-block-end: var(--space-2); }
+.linea-tiempo__hito p:last-child { max-inline-size: var(--layout-ancho-texto); }
+
+@media (width >= 48rem) {
+  .linea-tiempo__hito { grid-template-columns: 7rem 1fr; gap: var(--space-6); align-items: start; }
+}
+
+/* Los 7 valores */
+.valores {
+  list-style: none;
+  padding: 0;
+  margin-block-start: var(--space-8);
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+}
+.valor {
+  padding: var(--space-6);
+  background-color: var(--color-base-fondo);
+  border: 1px solid var(--color-base-borde);
+  border-radius: var(--radius-md);
+}
+.valor__nombre {
+  font-size: var(--font-size-titulo-s);
+  color: var(--color-marca-marron);
+  margin-block-end: var(--space-2);
+}
+.valor__texto { color: var(--color-base-texto-suave); }

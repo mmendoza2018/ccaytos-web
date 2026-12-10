@@ -2,6 +2,10 @@
 
 > Fase 3. Aprueba: cliente. DoD en `.claude/PIPELINE.md` §Fase 3.
 > **Borrador** sembrado desde `docs/PLAN.md` §10 el 2026-12-09.
+> **2026-12-10: llegó el documento guía de la organización** (`docs/fuente/`, 11
+> páginas). Texto extraído en `docs/fuente/documento-guia.txt`. Resolvió buena parte
+> de lo que estaba en blanco; lo que sigue faltando **también está pendiente en el
+> propio documento**, que lo marca como "información por completar".
 
 ## Estado por bloque
 
@@ -10,12 +14,12 @@ De los 14 bloques de la matriz de la Fase 2, **7 no existen todavía**.
 | Bloque | Ruta canónica | Estado | Archivo | Aprobado por cliente |
 |---|---|---|---|---|
 | Significado del nombre | `/nosotros/` | ✅ **publicado** | `src/pages/nosotros.astro` | ⬜ |
-| Historia (hitos) | `/nosotros/` | **falta del cliente** (faltante 15) | — | ⬜ |
-| Misión y visión | `/nosotros/` | **falta del cliente** (faltante 15) | — | ⬜ |
-| Los 7 valores | `/nosotros/` | **falta del cliente** (faltante 15) | — | ⬜ |
-| Descripción de los 3 ejes | `/ejes/<eje>/` | existe | — | ⬜ |
-| Fichas de proyecto | `/proyectos/<slug>/` | parcial | — | ⬜ |
-| Modalidades de colaboración | `/aliados/` | existe | — | ⬜ |
+| Historia (hitos) | `/nosotros/` | ✅ **publicado** (guía §1.2) | `src/pages/nosotros.astro` | ⬜ |
+| Misión, visión y propósito | `/nosotros/` | ✅ **publicado** (guía §1.3-1.5) | `src/pages/nosotros.astro` | ⬜ |
+| Los 7 valores | `/nosotros/` | ✅ **publicado** (guía §1.6) | `src/pages/nosotros.astro` | ⬜ |
+| Descripción de los 3 ejes | `/ejes/<eje>/` | ✅ **disponible** (guía §2) | pendiente de maquetar | ⬜ |
+| Fichas de proyecto | `/proyectos/<slug>/` | ✅ **disponible** (guía §2): Tejiendo Sonrisas, Mochilas Solidarias, ECORETO, Ccaytos Yachay, Ccaytos Joven | pendiente de maquetar | ⬜ |
+| Modalidades de colaboración | `/aliados/` | ✅ **disponible** (guía §6): 6 modalidades + por qué aliarse + campos del formulario | pendiente de maquetar | ⬜ |
 | Noticias | `/noticias/<slug>/` | hay que redactarlas | — | ⬜ |
 | Indicadores de impacto | `/impacto/` | **falta del cliente** | — | ⬜ |
 | Datos de donación | `/dona/` | **falta del cliente** | — | ⬜ |
@@ -46,7 +50,7 @@ La extracción del documento guía hacia esta estructura se hace con el agente
 | 11 | Documentos de transparencia aprobados para publicar | `/transparencia/` | **sin asignar** | — | pedido | ruta `/transparencia/` |
 | 12 | Texto del aviso de privacidad (qué datos se recogen, para qué, quién los ve, cuánto se guardan, cómo se piden de vuelta) | `/privacidad/` | **sin asignar** | — | por redactar | Fases 8 y 10 |
 | 13 | **Fotos del eje educativo** — solo hay 2 en todo el archivo (Ccaytos UNSA). Sin material propio no se maqueta `/ejes/educativo/` ni las fichas de Ccaytos Yachay y Ccaytos Joven | `/ejes/educativo/`, fichas | **sin asignar** | — | pedido | Fase 8 |
-| 15 | **Misión, visión, propósito, los 7 valores y los hitos de la historia** — están en el documento guía (PDF) que no se ha volcado. Bloquea 3 de las 7 secciones de `/nosotros/` | `/nosotros/` | Miguel | 2027-01-15 | pedido | Fase 8 |
+| ~~15~~ | ~~Misión, visión, propósito, valores e hitos~~ | `/nosotros/` | — | 2026-12-10 | ✅ **resuelto**: llegó el documento guía | — |
 | 14 | Confirmar si `Bienvenida` (×3) y `Proyecto IYF` (×2) son duplicados o fotos distintas | `/galeria/` | **sin asignar** | — | pedido | Fase 7 |
 
 **Ninguno de los 14 tiene dueño ni fecha.** Hasta que los tengan, el proyecto no puede estimar
@@ -176,6 +180,21 @@ y la conversión a AVIF/WebP van en la Fase 7.
 | educativo | 2 | **NO** |
 | institucional | 8 | sí |
 | sin-clasificar | 7 | sí |
+
+### Lo que el documento guía NO resuelve
+
+El propio PDF marca estos puntos como "información por completar". No son un olvido
+nuestro: la organización todavía no los tiene.
+
+| Qué | Lo dice la guía en | Bloquea |
+|---|---|---|
+| Todos los indicadores de impacto (voluntarios, proyectos, beneficiarios, aliados, donaciones) | §5 — "deberán sustentarse en registros institucionales" | `/impacto/`, contadores de la home |
+| ECORETO: actividades, colegios participantes, duración, resultados | §2.2 | ficha del proyecto |
+| Sin Límites, Sin Etiquetas: problemática, objetivos, población, actividades, resultados | §4.1 — "una vez que se cuente con la documentación oficial" | `/impacto/` |
+| Cuenta institucional y datos de transferencia | §7.3 | `/dona/` |
+| Correo, WhatsApp, redes oficiales | §10 | footer, `/contacto/`, `sameAs` del JSON-LD |
+| Documentos de transparencia | §8 — "sujeta a aprobación institucional" | `/transparencia/` |
+| Testimonios | §5 — "siempre con las autorizaciones correspondientes" | `/impacto/` |
 
 ### Hallazgos
 

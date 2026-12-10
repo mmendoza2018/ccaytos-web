@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Boton from '../components/ui/Boton.astro';
 import Dato from '../components/ui/Dato.astro';
-import Pendiente from '../components/ui/Pendiente.astro';
 import Tarjeta from '../components/ui/Tarjeta.astro';
 import { rutas, migasDe } from '../data/rutas.js';
 import { migas } from '../data/jsonld.js';
@@ -23,6 +22,38 @@ const sobreNosotros = {
 };
 
 const anios = new Date().getFullYear() - 2021;
+
+// Contenido literal del documento guía de la organización, §1.2 y §1.6.
+const hitos = [
+  {
+    anio: '2021',
+    titulo: 'Nace Ccaytos AQP',
+    texto:
+      'El 21 de diciembre, un grupo de jóvenes busca generar un espacio de participación y servicio voluntario en beneficio de la comunidad. Ese mismo mes empieza su consolidación como organización autónoma.',
+  },
+  {
+    anio: '2022',
+    titulo: 'Primeras actividades formales',
+    texto:
+      'La organización comienza formalmente sus actividades, orientadas sobre todo al ámbito ambiental: jornadas de limpieza y acciones de sensibilización.',
+  },
+  {
+    anio: 'Hoy',
+    titulo: 'Tres ejes de intervención',
+    texto:
+      'A los proyectos ambientales se suman los ejes social y educativo, lo que permite diversificar las iniciativas y llegar a más poblaciones, en articulación con instituciones públicas, privadas y otras organizaciones.',
+  },
+];
+
+const valores = [
+  { nombre: 'Solidaridad', texto: 'Compromiso con el bienestar de las personas y comunidades.' },
+  { nombre: 'Empatía', texto: 'Capacidad de comprender y reconocer las necesidades de los demás.' },
+  { nombre: 'Responsabilidad', texto: 'Cumplimiento de nuestros compromisos y acciones.' },
+  { nombre: 'Cooperación', texto: 'Trabajo conjunto para alcanzar objetivos comunes.' },
+  { nombre: 'Compromiso', texto: 'Participación activa y constante en las iniciativas sociales.' },
+  { nombre: 'Respeto', texto: 'Reconocimiento de la dignidad y diversidad de todas las personas.' },
+  { nombre: 'Liderazgo', texto: 'Promoción de jóvenes capaces de generar cambios positivos en su entorno.' },
+];
 ---
 
 <BaseLayout
@@ -32,39 +63,31 @@ const anios = new Date().getFullYear() - 2021;
 >
   <div class="contenedor seccion">
     <h1>{d.h1}</h1>
-    <p class="prosa nosotros__entrada">
-      Somos un voluntariado juvenil de Arequipa. Desde 2021 tejemos proyectos
-      sociales, educativos y ambientales junto a las comunidades de nuestra ciudad.
-    </p>
-  </div>
-
-  <!-- ===== El nombre ===== -->
-  <section class="seccion seccion--alt" aria-labelledby="h-nombre">
-    <div class="contenedor nosotros__nombre">
-      <div class="prosa">
-        <h2 id="h-nombre">Qué significa Ccaytos</h2>
-        <p>
-          <strong><i>Ccaito</i></strong> o <strong><i>gaytu</i></strong>
-          quiere decir <strong>hilo</strong> o cordón de lana en el habla
-          <i>loncca</i> arequipeña.
-        </p>
-        <p>
-          El nombre dice lo que somos. Un hilo solo se rompe con facilidad; muchos
-          hilos juntos forman un tejido que aguanta. Cada voluntario es un hilo, y lo
-          que construimos entre todos es el tejido.
-        </p>
-      </div>
-      <blockquote class="nosotros__lema">
-        <p>{site.lema}</p>
-      </blockquote>
+    <div class="prosa nosotros__entrada">
+      <p>
+        Ccaytos AQP es una organización juvenil de voluntariado comprometida con la
+        participación activa de los jóvenes y la transformación social de nuestra
+        comunidad.
+      </p>
     </div>
-  </section>
+    <div class="prosa">
+      <p>
+        A través de iniciativas sociales, educativas y ambientales promovemos espacios
+        de participación, aprendizaje y servicio, donde los voluntarios pueden
+        desarrollar sus capacidades, fortalecer sus valores y contribuir al bienestar
+        de diferentes poblaciones.
+      </p>
+      <p>
+        Trabajamos de manera autónoma y en articulación con instituciones públicas,
+        privadas y organizaciones aliadas. Creemos en el potencial de los jóvenes como
+        agentes de cambio y en el voluntariado como una herramienta para construir una
+        sociedad más solidaria, participativa y equitativa.
+      </p>
+    </div>
+  </div>
 
   <!-- ===== Foto del equipo ===== -->
   <section class="contenedor seccion nosotros__foto" aria-label="El equipo de Ccaytos AQP">
-    {/* <Picture>, no <Image>: `formats` solo existe en Picture. Con Image el AVIF
-        se ignora en silencio y solo se genera WebP. Anchos acotados al contenedor
-        real (68rem = 1088px), no al tamaño del original. */}
     <Picture
       src={fotoEquipo}
       alt="Una veintena de voluntarios de Ccaytos AQP posando bajo los árboles de un parque de Arequipa, varios sosteniendo flores."
@@ -82,13 +105,39 @@ const anios = new Date().getFullYear() - 2021;
     </p>
   </section>
 
+  <!-- ===== El nombre ===== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-nombre">
+    <div class="contenedor nosotros__nombre">
+      <div class="prosa">
+        <h2 id="h-nombre">Qué significa Ccaytos</h2>
+        <p>
+          El nombre está vinculado al término <strong><i>ccaito</i></strong>{' '}o{' '}
+          <strong><i>gaytu</i></strong>, asociado al <strong>hilo</strong> o cordón de
+          lana en el habla <i>loncca</i> arequipeña, y a la idea de fuerza y unión.
+        </p>
+        <p>
+          Cada voluntario es como un hilo que, al unirse con otros, forma una
+          estructura más fuerte y resistente. Cada persona aporta algo único y, cuando
+          trabajamos juntos, nuestras capacidades se complementan y nos permiten
+          alcanzar objetivos mucho mayores.
+        </p>
+      </div>
+      <blockquote class="nosotros__lema">
+        <p>
+          Un solo hilo puede ser frágil, pero muchos hilos unidos pueden convertirse en
+          una gran fuerza.
+        </p>
+      </blockquote>
+    </div>
+  </section>
+
   <!-- ===== En cuatro datos ===== -->
   <section class="contenedor seccion" aria-labelledby="h-datos">
     <h2 id="h-datos">En cuatro datos</h2>
     <div class="rejilla">
       <Dato valor={anios} etiqueta="Años tejiendo" periodo="desde diciembre de 2021" />
       <Dato valor={3} etiqueta="Ejes de acción" periodo="social, educativo y ambiental" />
-      {/* PENDIENTE(Miguel, 2027-01-15): nº de voluntarios activos, con respaldo */}
+      {/* PENDIENTE(Miguel, 2027-01-15): nº de voluntarios activos, con respaldo en registros institucionales */}
       <Dato etiqueta="Voluntarios activos" />
       <div class="dato">
         <span class="dato__valor">Arequipa</span>
@@ -98,58 +147,84 @@ const anios = new Date().getFullYear() - 2021;
     </div>
   </section>
 
-  {/* ===== Misión y visión — PENDIENTE(Miguel, 2027-01-15): misión, visión y propósito del documento guía.
-       La sección entera, titular incluido, no se renderiza en producción: un <h2>
-       suelto sobre una sección vacía hace que el sitio parezca roto. ===== */}
-  {
-    import.meta.env.DEV && (
-      <section class="seccion seccion--alt" aria-labelledby="h-mv">
-        <div class="contenedor">
-          <h2 id="h-mv">Misión y visión</h2>
-          <Pendiente
-            que="Misión, visión y propósito. Están en el documento guía de la organización (PDF), que todavía no se ha volcado al sitio."
-            dueno="Miguel"
-            fecha="2027-01-15"
-          />
-        </div>
-      </section>
-    )
-  }
+  <!-- ===== Misión, visión y propósito ===== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-mv">
+    <div class="contenedor">
+      <h2 id="h-mv">Misión, visión y propósito</h2>
+      <div class="nosotros__mv">
+        <article>
+          <h3>Misión</h3>
+          <p>
+            Promover el voluntariado como un espacio de formación, servicio y
+            transformación, desarrollando campañas solidarias, proyectos educativos y
+            actividades ambientales y culturales que fortalezcan los valores de
+            empatía, responsabilidad y cooperación entre los jóvenes y la comunidad.
+          </p>
+        </article>
+        <article>
+          <h3>Visión</h3>
+          <p>
+            Ser una organización juvenil reconocida a nivel regional y nacional por su
+            impacto social, educativo y humano, consolidando una red de jóvenes
+            líderes comprometidos con la construcción de un Perú más solidario,
+            equitativo y participativo.
+          </p>
+        </article>
+        <article>
+          <h3>Propósito</h3>
+          <p>
+            Construir una comunidad más justa y solidaria, impulsando el voluntariado
+            juvenil y la educación como herramientas de cambio, generando
+            oportunidades de desarrollo integral en niños, adolescentes y familias.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  {/* ===== Historia — PENDIENTE(Miguel, 2027-01-15): hitos de 2021, 2022 y hoy ===== */}
-  {
-    import.meta.env.DEV && (
-      <section class="contenedor seccion" aria-labelledby="h-historia">
-        <h2 id="h-historia">Nuestra historia</h2>
-        <Pendiente
-          que="Los hitos de la línea de tiempo: qué pasó en 2021 (fundación), 2022 y hasta hoy. Hacen falta fecha, título y una frase por hito."
-          dueno="Miguel"
-          fecha="2027-01-15"
-        />
-      </section>
-    )
-  }
+  <!-- ===== Historia ===== -->
+  <section class="contenedor seccion" aria-labelledby="h-historia">
+    <h2 id="h-historia">Nuestra historia</h2>
+    <ol class="linea-tiempo" role="list">
+      {
+        hitos.map((h) => (
+          <li class="linea-tiempo__hito">
+            <p class="linea-tiempo__anio">{h.anio}</p>
+            <div>
+              <h3 class="linea-tiempo__titulo">{h.titulo}</h3>
+              <p>{h.texto}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
 
-  {/* ===== Valores — PENDIENTE(Miguel, 2027-01-15): los 7 valores con nombre y frase ===== */}
-  {
-    import.meta.env.DEV && (
-      <section class="seccion seccion--alt" aria-labelledby="h-valores">
-        <div class="contenedor">
-          <h2 id="h-valores">Nuestros valores</h2>
-          <Pendiente
-            que="Los 7 valores. Sabemos que son siete y que van en una grilla; faltan el nombre de cada uno y una frase que lo explique."
-            dueno="Miguel"
-            fecha="2027-01-15"
-          />
-        </div>
-      </section>
-    )
-  }
+  <!-- ===== Valores ===== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-valores">
+    <div class="contenedor">
+      <h2 id="h-valores">Nuestros valores</h2>
+      <ul class="valores" role="list">
+        {
+          valores.map((v) => (
+            <li class="valor">
+              <h3 class="valor__nombre">{v.nombre}</h3>
+              <p class="valor__texto">{v.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
   <!-- ===== Qué hacemos ===== -->
   <section class="contenedor seccion" aria-labelledby="h-ejes">
     <h2 id="h-ejes">Qué hacemos</h2>
-    <p class="prosa">Trabajamos en tres frentes, y cada uno tiene sus propios proyectos.</p>
+    <p class="prosa">
+      Desarrollamos nuestras actividades a través de tres ejes, y cada uno comprende
+      proyectos, campañas e iniciativas que responden a distintas necesidades de la
+      comunidad.
+    </p>
     <div class="rejilla">
       {
         site.ejes.map((eje) => (
@@ -170,7 +245,7 @@ const anios = new Date().getFullYear() - 2021;
       <h2 id="h-cta">Súmate al tejido</h2>
       <p class="prosa">
         Puedes sumarte como voluntario o, si representas a una empresa o institución,
-        podemos armar una alianza.
+        podemos construir una alianza que transforme realidades.
       </p>
       <div class="grupo">
         <Boton href={site.ctaPrimario.ruta}>{site.ctaPrimario.texto}</Boton>
