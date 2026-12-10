@@ -15,6 +15,8 @@ interface Props {
   autocomplete?: string;
   inputmode?: string;
   textarea?: boolean;
+  /** Si se pasa, el campo es un <select> con estas opciones. */
+  opciones?: string[];
 }
 
 const {
@@ -29,6 +31,7 @@ const {
   autocomplete,
   inputmode,
   textarea = false,
+  opciones,
 } = Astro.props;
 
 const idAyuda = ayuda ? `${id}-ayuda` : undefined;
@@ -46,7 +49,24 @@ const describedby =
   {ayuda && <p class="campo__ayuda" id={idAyuda}>{ayuda}</p>}
 
   {
-    textarea ? (
+    opciones ? (
+      <select
+        class="campo__control"
+        id={id}
+        name={id}
+        required={requerido}
+        disabled={deshabilitado}
+        aria-invalid={error ? 'true' : undefined}
+        aria-describedby={describedby}
+      >
+        <option value="">Elige una opción</option>
+        {opciones.map((o) => (
+          <option value={o} selected={valor === o}>
+            {o}
+          </option>
+        ))}
+      </select>
+    ) : textarea ? (
       <textarea
         class="campo__control"
         id={id}

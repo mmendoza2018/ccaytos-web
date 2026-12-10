@@ -1,31 +1,156 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Campo from '../components/ui/Campo.astro';
+import Formulario from '../components/ui/Formulario.astro';
+import Marquee from '../components/ui/Marquee.astro';
+import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas, migasDe } from '../data/rutas.js';
-import { organizacion, paginaWeb, coleccion, migas } from '../data/jsonld.js';
+import { paginaWeb, migas } from '../data/jsonld.js';
 
 const ruta = '/aliados/';
 const d = rutas[ruta];
 
-const principal =
-  d.tipo === 'organizacion' ? organizacion
-  : d.tipo === 'coleccion'  ? coleccion(d.h1, ruta)
-  : paginaWeb(d.h1, ruta);
+// Contenido literal del documento guía §6.2.
+const modalidades = [
+  {
+    nombre: 'Alianzas institucionales',
+    texto:
+      'Desarrollo conjunto de proyectos, campañas y actividades sociales, educativas y ambientales.',
+  },
+  {
+    nombre: 'Patrocinios',
+    texto:
+      'Apoyo económico para la ejecución de proyectos, campañas y eventos organizados por Ccaytos AQP.',
+  },
+  {
+    nombre: 'Donaciones en especie',
+    texto:
+      'Juguetes, útiles escolares, ropa, alimentos, materiales educativos y otros recursos necesarios para nuestras actividades.',
+  },
+  {
+    nombre: 'Apoyo profesional',
+    texto:
+      'Participación de especialistas que puedan brindar talleres, capacitaciones, asesorías y acompañamiento técnico.',
+  },
+  {
+    nombre: 'Apoyo logístico',
+    texto:
+      'Préstamo o donación de espacios, transporte, materiales, equipos y otros recursos que faciliten nuestras actividades.',
+  },
+  {
+    nombre: 'Voluntariado corporativo',
+    texto:
+      'Participación de trabajadores y colaboradores de empresas en jornadas de voluntariado y proyectos comunitarios.',
+  },
+];
 
-const jsonLd = [principal, migas(migasDe(ruta))];
+// Documento guía §6.3.
+const razones = [
+  'Contribuir al desarrollo de iniciativas sociales con impacto comunitario.',
+  'Promover la responsabilidad social y la participación ciudadana.',
+  'Apoyar el liderazgo y la formación de jóvenes voluntarios.',
+  'Generar oportunidades de cooperación interinstitucional.',
+  'Participar en proyectos con objetivos y resultados verificables.',
+];
 ---
 
 <BaseLayout
   title={d.title}
   description={d.description}
-  jsonLd={jsonLd}
-  noindex={d.noindex}
+  jsonLd={[paginaWeb(d.h1, ruta), migas(migasDe(ruta))]}
 >
   <div class="contenedor seccion">
-    <h1>{d.h1}</h1>
-    <p class="texto-suave">
-      <!-- PENDIENTE(fase-8): contenido de /aliados/ (plantilla formulario) -->
-      Contenido pendiente. Esta ruta existe con su SEO correcto desde la Fase 7;
-      se maqueta en la Fase 8.
-    </p>
+    <TituloLineas
+      como="h1"
+      lineas={['Construyamos alianzas', 'que transformen realidades']}
+      barrido={true}
+    />
+    <div class="prosa nosotros__entrada">
+      <p>
+        En Ccaytos AQP creemos que el trabajo articulado permite alcanzar mayores
+        resultados y generar un impacto positivo en nuestra comunidad.
+      </p>
+    </div>
+    <div class="prosa">
+      <p>
+        Buscamos establecer alianzas estratégicas con instituciones, empresas y
+        organizaciones comprometidas con el desarrollo social, educativo y ambiental.
+        Queremos construir relaciones de cooperación que permitan impulsar proyectos,
+        fortalecer capacidades y generar nuevas oportunidades para las poblaciones con
+        las que trabajamos.
+      </p>
+    </div>
   </div>
+
+  <!-- ===== El formulario, lo primero ===== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-form">
+    <div class="contenedor">
+      <TituloLineas como="h2" id="h-form" lineas={['Escríbenos y armamos', 'la propuesta']} />
+      <p class="prosa">
+        Cuéntanos qué tienen en mente. Respondemos en días hábiles.
+      </p>
+
+      <Formulario tipo="alianza" etiqueta="Formulario de alianzas">
+        <Campo id="institucion" etiqueta="Nombre de la institución o empresa" requerido autocomplete="organization" />
+        <Campo id="contacto" etiqueta="Nombre de la persona de contacto" requerido autocomplete="name" />
+        <Campo id="cargo" etiqueta="Cargo" autocomplete="organization-title" />
+        <Campo id="correo" etiqueta="Correo electrónico" tipo="email" requerido autocomplete="email" inputmode="email" />
+        <Campo id="telefono" etiqueta="Número de contacto" tipo="tel" autocomplete="tel" inputmode="tel" />
+        <Campo
+          id="modalidad"
+          etiqueta="Tipo de colaboración que proponen"
+          requerido
+          opciones={modalidades.map((m) => m.nombre)}
+        />
+        <Campo id="propuesta" etiqueta="Descripción de la propuesta" textarea requerido />
+        <Campo id="mensaje" etiqueta="Mensaje adicional" textarea />
+      </Formulario>
+    </div>
+  </section>
+
+  <!-- ===== Modalidades ===== -->
+  <section class="contenedor seccion" aria-labelledby="h-modalidades">
+    <TituloLineas como="h2" id="h-modalidades" lineas={['Cómo pueden', 'colaborar']} />
+    <p class="prosa">Proponemos seis modalidades de cooperación.</p>
+    <ul class="valores revelar-grupo" role="list">
+      {
+        modalidades.map((m) => (
+          <li class="valor">
+            <h3 class="valor__nombre">{m.nombre}</h3>
+            <p class="valor__texto">{m.texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- ===== Por qué ===== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-porque">
+    <div class="contenedor">
+      <TituloLineas como="h2" id="h-porque" lineas={['Por qué ser', 'nuestro aliado']} />
+      <ul class="lista-marcada prosa" role="list">
+        {razones.map((r) => <li>{r}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Quiénes ya tejen con nosotros ===== -->
+  <section class="contenedor seccion" aria-labelledby="h-aliados">
+    <TituloLineas como="h2" id="h-aliados" lineas={['Quienes ya tejen', 'con nosotros']} />
+    {/* PENDIENTE(Miguel, 2027-01-15): logos en vector y permiso de uso por escrito
+        de cada entidad. Mientras tanto van como texto. */}
+    <Marquee
+      items={[
+        { nombre: 'Municipalidad de Yanahuara' },
+        { nombre: 'I.E. de Cerro Colorado' },
+        { nombre: 'Comisaría de Casimiro Cuadros' },
+        { nombre: 'IYF' },
+        { nombre: 'SENAJU' },
+      ]}
+    />
+  </section>
+
+  <script>
+    import '../scripts/form.js';
+  </script>
 </BaseLayout>

@@ -13,6 +13,7 @@
 @import url('./componentes/hilo-interacciones.css') layer(componentes);
 @import url('./componentes/marquee.css') layer(componentes);
 @import url('./componentes/carril.css') layer(componentes);
+@import url('./componentes/form.css') layer(componentes);
 @import url('./componentes/banco.css') layer(componentes);
 @import url('./componentes/barra-cta.css') layer(componentes);
 @import url('./componentes/menu-movil.css') layer(componentes);

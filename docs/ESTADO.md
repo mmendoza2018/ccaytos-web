@@ -5,8 +5,8 @@
 
 - **Fase actual:** 8 — Páginas (1 de 16 maquetada)
 - **Desde:** 2026-12-10
-- **Próxima acción:** `/wf:build /aliados/` — es el CTA primario del sitio y el
-  documento guía §6 trae las 6 modalidades y los campos exactos del formulario. — el documento guía §2 trae los 3 ejes con
+- **Próxima acción:** `/wf:build /contacto/` y `/voluntariado/` (los otros dos
+  formularios, ya hay componente) o `/dona/`. La home va al final. — el documento guía §2 trae los 3 ejes con
   todos sus proyectos (Tejiendo Sonrisas, Mochilas Solidarias, ECORETO, Ccaytos
   Yachay, Ccaytos Joven).
 - **Orden de fases nuevo** (ADR-0003): `0 → 1 → 2 → 3 → 4 → 7 → 5′ → 8 → 6+9 → 10`.
@@ -25,7 +25,7 @@
 | 5′ | Maqueta en código | `/estilos/` + `docs/05-maqueta.md` | ✅ 2026-12-10 · pendiente de que el cliente la vea | TEC |
 | 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | 🔄 spec completa · 6 de 13 construidos (hilo trenzado + preloader) | — |
 | 7 | Base técnica | proyecto Astro + 17 rutas | ✅ 2026-12-10 · build limpio, 0 KB de JS | TEC |
-| 8 | Páginas | sitio navegable | 🔄 5/16 + 7 fichas · `/nosotros/`, `/ejes/` y sus 3 hijas | — |
+| 8 | Páginas | sitio navegable | 🔄 6/16 + 7 fichas · + `/aliados/` | — |
 | 10 | QA / lanzamiento | `docs/07-qa.md` | ⬜ | — |
 
 Estados: ⬜ no empezada · 🔄 en curso · ⚠️ bloqueada · ✅ aprobada (con fecha)
@@ -52,6 +52,8 @@ y 6 avanzan sin ellos.
 | A | ~~Logo en vector~~ | — | — | ✅ **resuelto**: el JPG 2048px bastó para derivar la paleta; el SVG se traza en la Fase 8 |
 | B | ~~Plan de Figma~~ | — | — | ✅ **resuelto por ADR-0002**: no se usa Figma |
 | C | **Cifras de impacto** — no se maquetan contadores sin dato respaldado | 8 | Miguel | ⚠️ abierto |
+| F | **Endpoint de formularios** (Apps Script → hoja) — `/aliados/` está maquetado pero **el botón de envío está deshabilitado**: sin endpoint, un formulario que traga envíos y los pierde es peor que no tenerlo | 8, 10 | Miguel | ⚠️ **abierto** |
+| G | **WhatsApp y correo institucional** — sin ellos el formulario no tiene alternativa si falla el envío | 8 | Miguel | ⚠️ abierto |
 | D | **Fotos del eje educativo** — solo hay 2 en todo el archivo | 8 | Miguel | ⚠️ abierto |
 | E | **Dominio** — `astro.config.mjs` usa `https://ccaytos.org` como marcador. Cambio de una línea | 10 | Miguel | 🔵 gestión externa |
 
@@ -73,6 +75,21 @@ El repositorio pasó a estar bajo **git** el 2026-12-10, antes de generar el sca
 Pipeline de 10 fases con puertas, skills, comandos `/wf:*` y plantillas instalados en
 `.claude/`. El documento de análisis original quedó en `docs/PLAN.md` como referencia
 histórica.
+
+### 2026-12-10 — `/aliados/`: el CTA primario
+Maquetada con el contenido del documento guía §6: las 6 modalidades de cooperación,
+las 5 razones para aliarse y el formulario con los 8 campos exactos de §6.4.
+
+El formulario está completo y es accesible —etiqueta visible por campo, errores junto
+al campo con `aria-describedby`, estado con `aria-live`, honeypot fuera del foco pero
+en el DOM— pero **el botón de envío está deshabilitado**: no hay endpoint. Es
+deliberado. Un formulario que acepta envíos y los pierde es peor que no tenerlo, y
+este es justo el formulario del que depende el objetivo nº 1 del sitio.
+
+En desarrollo se ve un aviso explicando qué falta; en producción no aparece.
+
+Dos bloqueos nuevos y serios: **F** (endpoint de Apps Script) y **G** (WhatsApp y
+correo, que son la alternativa si el envío falla).
 
 ### 2026-12-10 — Fase 8: los ejes maquetados
 `/ejes/` y sus tres hijas, más **7 fichas de proyecto** generadas desde el documento

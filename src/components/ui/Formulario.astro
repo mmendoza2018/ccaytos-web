@@ -1,0 +1,84 @@
+---
+/**
+ * Envoltorio de formulario — docs/06-motion.md efecto 12 y el skill `web-build`.
+ *
+ * Incluye lo que un formulario necesita y casi nadie pone:
+ *   · honeypot sacado del flujo visual sin `display:none` (algunos bots lo detectan)
+ *   · estado de envío anunciado con `aria-live`
+ *   · alternativa de contacto siempre visible: si el endpoint cae, el cliente no
+ *     pierde el contacto
+ *   · enlace al aviso de privacidad, obligatorio al recoger datos personales
+ *   · funciona sin JS: `<form action method="post">` nativo
+ *
+ * Si no hay endpoint configurado el formulario NO se puede enviar. En desarrollo se
+ * ve un aviso; en producción el botón queda deshabilitado y manda a la alternativa.
+ * Es deliberado: un formulario que traga envíos y los pierde es peor que no tenerlo.
+ */
+import Boton from './Boton.astro';
+import site from '../../data/site.json';
+
+interface Props {
+  /** Identifica el tipo de envío en la hoja de cálculo. */
+  tipo: string;
+  etiqueta: string;
+}
+const { tipo, etiqueta } = Astro.props;
+
+const endpoint = site.formularios?.endpoint ?? '';
+const listo = Boolean(endpoint) && !endpoint.startsWith('PENDIENTE');
+const hayAlternativa = Boolean(site.whatsapp && !String(site.whatsapp).startsWith('PENDIENTE'));
+const dev = import.meta.env.DEV;
+---
+
+<form
+  class="form"
+  data-form
+  data-listo={listo ? '' : undefined}
+  action={listo ? endpoint : undefined}
+  method="post"
+  aria-label={etiqueta}
+  novalidate
+>
+  <input type="hidden" name="tipo" value={tipo} />
+
+  <div class="form__campos">
+    <slot />
+  </div>
+
+  {/* Honeypot: fuera de la vista y fuera del foco, pero en el DOM. */}
+  <div class="honeypot" aria-hidden="true">
+    <label for={`${tipo}-sitioweb`}>No rellenar</label>
+    <input id={`${tipo}-sitioweb`} name="sitioweb" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  {
+    dev && !listo && (
+      <p class="form__aviso-dev">
+        <strong>Sin endpoint configurado.</strong> El formulario está maquetado y es
+        accesible, pero no puede enviar. Falta <code>formularios.endpoint</code> en
+        <code>cliente.yml</code> y <code>src/data/site.json</code> (Google Apps Script
+        → hoja de cálculo). Este aviso solo se ve en desarrollo.
+      </p>
+    )
+  }
+
+  <div class="form__acciones">
+    <Boton type="submit" disabled={!listo}>Enviar</Boton>
+    <p class="form__estado" data-estado role="status" aria-live="polite"></p>
+  </div>
+
+  <p class="form__legal texto-nota texto-suave">
+    {
+      hayAlternativa ? (
+        <>
+          También puedes escribirnos por <a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a>.{' '}
+        </>
+      ) : (
+        /* PENDIENTE(Miguel, 2027-01-15): WhatsApp y correo institucional para la
+           alternativa de contacto. Sin ella, si el envío falla no hay salida. */
+        <></>
+      )
+    }
+    Al enviar aceptas nuestro <a href="/privacidad/">aviso de privacidad</a>.
+  </p>
+</form>

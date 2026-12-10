@@ -19,7 +19,7 @@ De los 14 bloques de la matriz de la Fase 2, **7 no existen todavía**.
 | Los 7 valores | `/nosotros/` | ✅ **publicado** (guía §1.6) | `src/pages/nosotros.astro` | ⬜ |
 | Descripción de los 3 ejes | `/ejes/<eje>/` | ✅ **publicado** (guía §2) | `src/pages/ejes/[eje].astro` | ⬜ |
 | Fichas de proyecto | `/proyectos/<slug>/` | ✅ **7 publicadas** (guía §2) | `src/content/proyectos/` | ⬜ |
-| Modalidades de colaboración | `/aliados/` | ✅ **disponible** (guía §6): 6 modalidades + por qué aliarse + campos del formulario | pendiente de maquetar | ⬜ |
+| Modalidades de colaboración | `/aliados/` | ✅ **publicado** (guía §6) | `src/pages/aliados.astro` | ⬜ |
 | Noticias | `/noticias/<slug>/` | hay que redactarlas | — | ⬜ |
 | Indicadores de impacto | `/impacto/` | **falta del cliente** | — | ⬜ |
 | Datos de donación | `/dona/` | **falta del cliente** | — | ⬜ |

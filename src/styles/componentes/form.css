@@ -1,0 +1,34 @@
+/* Formularios — skill `web-build`, referencia `formularios.md`. */
+
+.form { display: grid; gap: var(--space-8); max-inline-size: 42rem; }
+
+.form__campos {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}
+/* Los campos largos ocupan la fila entera. */
+.form__campos > .campo:has(textarea) { grid-column: 1 / -1; }
+
+.form__acciones { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+.form__estado { font-weight: var(--font-weight-media); }
+
+/* El honeypot no usa display:none: algunos bots lo detectan y lo saltan. */
+.honeypot {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.form__aviso-dev {
+  padding: var(--space-4);
+  border: 2px dashed var(--color-accion-fondo);
+  border-radius: var(--radius-md);
+  background-color: var(--color-base-fondo-alt);
+  font-size: var(--font-size-nota);
+}
+
+.form__legal a { color: var(--color-accion-enlace); }
