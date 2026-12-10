@@ -5,8 +5,8 @@
 
 - **Fase actual:** 8 — Páginas (1 de 16 maquetada)
 - **Desde:** 2026-12-10
-- **Próxima acción:** `/wf:build /contacto/` y `/voluntariado/` (los otros dos
-  formularios, ya hay componente) o `/dona/`. La home va al final. — el documento guía §2 trae los 3 ejes con
+- **Próxima acción:** `/wf:build /` — la home, que estrena el apilado sticky y
+  resume a todas las demás. Es la última del MVP. — el documento guía §2 trae los 3 ejes con
   todos sus proyectos (Tejiendo Sonrisas, Mochilas Solidarias, ECORETO, Ccaytos
   Yachay, Ccaytos Joven).
 - **Orden de fases nuevo** (ADR-0003): `0 → 1 → 2 → 3 → 4 → 7 → 5′ → 8 → 6+9 → 10`.
@@ -25,7 +25,7 @@
 | 5′ | Maqueta en código | `/estilos/` + `docs/05-maqueta.md` | ✅ 2026-12-10 · pendiente de que el cliente la vea | TEC |
 | 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | 🔄 spec completa · 6 de 13 construidos (hilo trenzado + preloader) | — |
 | 7 | Base técnica | proyecto Astro + 17 rutas | ✅ 2026-12-10 · build limpio, 0 KB de JS | TEC |
-| 8 | Páginas | sitio navegable | 🔄 6/16 + 7 fichas · + `/aliados/` | — |
+| 8 | Páginas | sitio navegable | 🔄 8/16 + 7 fichas · **MVP cerrado salvo la home** | — |
 | 10 | QA / lanzamiento | `docs/07-qa.md` | ⬜ | — |
 
 Estados: ⬜ no empezada · 🔄 en curso · ⚠️ bloqueada · ✅ aprobada (con fecha)
@@ -75,6 +75,21 @@ El repositorio pasó a estar bajo **git** el 2026-12-10, antes de generar el sca
 Pipeline de 10 fases con puertas, skills, comandos `/wf:*` y plantillas instalados en
 `.claude/`. El documento de análisis original quedó en `docs/PLAN.md` como referencia
 histórica.
+
+### 2026-12-10 — `/voluntariado/` y `/contacto/`: MVP cerrado salvo la home
+Las dos con el contenido del documento guía: §3 (los espacios de participación que no
+son proyectos) y §10 (las vías de contacto).
+
+`/contacto/` tiene una particularidad: **la lista de vías de contacto se construye
+sola desde `site.json`** y solo muestra las que existen. Hoy solo hay ámbito
+geográfico, así que en su lugar aparece el bloque de pendiente —en desarrollo— con
+exactamente lo que falta. En cuanto se rellene correo, WhatsApp y redes, la lista
+aparece sin tocar código.
+
+Los campos del formulario de voluntariado **son una propuesta mía**: el documento guía
+especifica los de alianzas (§6.4) pero no estos. Marcado para confirmar con Ccaytos.
+
+Los tres formularios siguen con el botón deshabilitado por el bloqueo F.
 
 ### 2026-12-10 — `/aliados/`: el CTA primario
 Maquetada con el contenido del documento guía §6: las 6 modalidades de cooperación,

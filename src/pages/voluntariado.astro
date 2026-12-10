@@ -1,31 +1,134 @@
 ---
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Campo from '../components/ui/Campo.astro';
+import Formulario from '../components/ui/Formulario.astro';
+import Tarjeta from '../components/ui/Tarjeta.astro';
+import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas, migasDe } from '../data/rutas.js';
-import { organizacion, paginaWeb, coleccion, migas } from '../data/jsonld.js';
+import { paginaWeb, migas } from '../data/jsonld.js';
+import site from '../data/site.json';
+import fotoEquipo from '../assets/fotos/actividades-recreativas.jpg';
 
 const ruta = '/voluntariado/';
 const d = rutas[ruta];
 
-const principal =
-  d.tipo === 'organizacion' ? organizacion
-  : d.tipo === 'coleccion'  ? coleccion(d.h1, ruta)
-  : paginaWeb(d.h1, ruta);
-
-const jsonLd = [principal, migas(migasDe(ruta))];
+// Documento guía §3.
+const espacios = [
+  'Charlas informativas y de sensibilización.',
+  'Actividades deportivas y recreativas.',
+  'Visitas a espacios naturales y turísticos.',
+  'Jornadas de integración y convivencia.',
+  'Actividades culturales y de formación personal.',
+];
 ---
 
 <BaseLayout
   title={d.title}
   description={d.description}
-  jsonLd={jsonLd}
-  noindex={d.noindex}
+  jsonLd={[paginaWeb(d.h1, ruta), migas(migasDe(ruta))]}
 >
   <div class="contenedor seccion">
-    <h1>{d.h1}</h1>
-    <p class="texto-suave">
-      <!-- PENDIENTE(fase-8): contenido de /voluntariado/ (plantilla formulario) -->
-      Contenido pendiente. Esta ruta existe con su SEO correcto desde la Fase 7;
-      se maqueta en la Fase 8.
-    </p>
+    <TituloLineas como="h1" lineas={['Únete como', 'voluntario']} barrido={true} />
+    <div class="prosa nosotros__entrada">
+      <p>
+        Creemos en el potencial de los jóvenes como agentes de cambio y en el
+        voluntariado como una herramienta para construir una sociedad más solidaria,
+        participativa y equitativa.
+      </p>
+    </div>
+    <div class="prosa">
+      <p>
+        Promovemos espacios de participación, aprendizaje y servicio donde los
+        voluntarios pueden desarrollar sus capacidades, fortalecer sus valores y
+        contribuir al bienestar de diferentes poblaciones.
+      </p>
+    </div>
   </div>
+
+  <section class="contenedor seccion zoom-lento revelar-forma" aria-label="Voluntarios de Ccaytos en una actividad recreativa">
+    <Picture
+      src={fotoEquipo}
+      alt="Voluntarios corriendo por un sendero de tierra en una actividad recreativa al aire libre, con la cordillera nevada de Arequipa al fondo."
+      widths={[640, 1088]}
+      width={1088}
+      height={1088}
+      sizes="(min-width: 68rem) 68rem, 100vw"
+      formats={['avif']}
+      fallbackFormat="webp"
+      loading="lazy"
+    />
+  </section>
+
+  <!-- ===== Dónde puedes participar ===== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-ejes">
+    <div class="contenedor">
+      <TituloLineas como="h2" id="h-ejes" lineas={['Dónde puedes', 'participar']} />
+      <p class="prosa">
+        Puedes sumarte a cualquiera de nuestros tres ejes, según lo que te mueva.
+      </p>
+      <div class="rejilla">
+        {
+          site.ejes.map((eje) => (
+            <Tarjeta
+              titulo={eje.nombre}
+              href={`/ejes/${eje.slug}/`}
+              resumen={eje.descripcion}
+              eje={eje.slug}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Otros espacios (guía §3) ===== -->
+  <section class="contenedor seccion" aria-labelledby="h-espacios">
+    <TituloLineas como="h2" id="h-espacios" lineas={['No todo son', 'proyectos']} />
+    <p class="prosa">
+      Además de los proyectos, promovemos espacios que contribuyen a la formación, la
+      integración y el bienestar de quienes forman parte:
+    </p>
+    <ul class="lista-marcada prosa" role="list">
+      {espacios.map((e) => <li>{e}</li>)}
+    </ul>
+    <p class="prosa">
+      Estas experiencias permiten fortalecer los vínculos entre voluntarios,
+      desarrollar habilidades sociales y fomentar un sentido de pertenencia.
+    </p>
+  </section>
+
+  <!-- ===== Formulario ===== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-form">
+    <div class="contenedor">
+      <TituloLineas como="h2" id="h-form" lineas={['Déjanos tus datos']} />
+      <p class="prosa">Te escribimos para contarte cómo empezar.</p>
+
+      {/* PENDIENTE(Miguel, 2027-01-15): el documento guía no especifica los campos
+          del formulario de voluntariado (sí los de alianzas, §6.4). Estos son una
+          propuesta: confirmar con Ccaytos antes de publicar. */}
+      <Formulario tipo="voluntariado" etiqueta="Formulario de voluntariado">
+        <Campo id="nombre" etiqueta="Nombre y apellido" requerido autocomplete="name" />
+        <Campo id="correo" etiqueta="Correo electrónico" tipo="email" requerido autocomplete="email" inputmode="email" />
+        <Campo id="telefono" etiqueta="Número de contacto" tipo="tel" autocomplete="tel" inputmode="tel" />
+        <Campo id="ocupacion" etiqueta="¿A qué te dedicas?" ayuda="Estudias, trabajas, ambas…" />
+        <Campo
+          id="eje"
+          etiqueta="¿Qué eje te interesa más?"
+          requerido
+          opciones={[...site.ejes.map((e) => e.nombre), 'Cualquiera']}
+        />
+        <Campo
+          id="disponibilidad"
+          etiqueta="¿Cuándo puedes participar?"
+          opciones={['Fines de semana', 'Entre semana', 'Según la actividad']}
+        />
+        <Campo id="motivacion" etiqueta="¿Por qué quieres ser voluntario?" textarea />
+      </Formulario>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/form.js';
+  </script>
 </BaseLayout>

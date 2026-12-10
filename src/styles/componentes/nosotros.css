@@ -154,3 +154,20 @@
   border-radius: var(--radius-pill);
   background-color: var(--color-adorno-oro);
 }
+
+/* ---- Datos de contacto ---- */
+
+.datos-contacto {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  margin-block: var(--space-8);
+}
+.datos-contacto dt {
+  font-size: var(--font-size-nota);
+  text-transform: uppercase;
+  letter-spacing: var(--font-tracking-amplio);
+  color: var(--color-base-texto-suave);
+  margin-block-end: var(--space-2);
+}
+.datos-contacto dd { margin: 0; font-size: var(--font-size-titulo-s); }

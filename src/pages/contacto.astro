@@ -1,31 +1,132 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Boton from '../components/ui/Boton.astro';
+import Campo from '../components/ui/Campo.astro';
+import Formulario from '../components/ui/Formulario.astro';
+import Pendiente from '../components/ui/Pendiente.astro';
+import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas, migasDe } from '../data/rutas.js';
-import { organizacion, paginaWeb, coleccion, migas } from '../data/jsonld.js';
+import { migas } from '../data/jsonld.js';
+import site from '../data/site.json';
 
 const ruta = '/contacto/';
 const d = rutas[ruta];
 
-const principal =
-  d.tipo === 'organizacion' ? organizacion
-  : d.tipo === 'coleccion'  ? coleccion(d.h1, ruta)
-  : paginaWeb(d.h1, ruta);
+const pendiente = (v) => !v || String(v).startsWith('PENDIENTE');
+const hayCorreo = !pendiente(site.correo);
+const hayWhatsapp = !pendiente(site.whatsapp);
+const hayRedes = Object.keys(site.redes ?? {}).length > 0;
+const hayDatos = hayCorreo || hayWhatsapp || hayRedes;
 
-const jsonLd = [principal, migas(migasDe(ruta))];
+const contacto = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: d.h1,
+  url: new URL(ruta, Astro.site).href,
+  inLanguage: site.idioma,
+  about: { '@type': site.tipoSchema, name: site.nombre },
+};
 ---
 
 <BaseLayout
   title={d.title}
   description={d.description}
-  jsonLd={jsonLd}
-  noindex={d.noindex}
+  jsonLd={[contacto, migas(migasDe(ruta))]}
 >
   <div class="contenedor seccion">
-    <h1>{d.h1}</h1>
-    <p class="texto-suave">
-      <!-- PENDIENTE(fase-8): contenido de /contacto/ (plantilla formulario) -->
-      Contenido pendiente. Esta ruta existe con su SEO correcto desde la Fase 7;
-      se maqueta en la Fase 8.
-    </p>
+    <TituloLineas como="h1" lineas={['Contacto']} barrido={true} />
+    <div class="prosa nosotros__entrada">
+      <p>
+        Escríbenos si quieres sumarte, proponer una alianza, donar o simplemente
+        saber más de lo que hacemos.
+      </p>
+    </div>
   </div>
+
+  <!-- ===== Vías directas ===== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-vias">
+    <div class="contenedor">
+      <TituloLineas como="h2" id="h-vias" lineas={['Dónde encontrarnos']} />
+
+      <dl class="datos-contacto">
+        <div>
+          <dt>Dónde trabajamos</dt>
+          <dd>{site.areaServed}</dd>
+        </div>
+
+        {
+          hayCorreo && (
+            <div>
+              <dt>Correo</dt>
+              <dd><a href={`mailto:${site.correo}`}>{site.correo}</a></dd>
+            </div>
+          )
+        }
+
+        {
+          hayWhatsapp && (
+            <div>
+              <dt>WhatsApp</dt>
+              <dd><a href={`https://wa.me/${site.whatsapp}`}>Escríbenos por WhatsApp</a></dd>
+            </div>
+          )
+        }
+
+        {
+          hayRedes &&
+            Object.entries(site.redes).map(([red, url]) => (
+              <div>
+                <dt>{red}</dt>
+                <dd><a href={url}>{url.replace(/^https?:\/\//, '')}</a></dd>
+              </div>
+            ))
+        }
+      </dl>
+
+      {
+        !hayDatos && (
+          <Pendiente
+            que="Correo institucional, número de WhatsApp y URL de las redes oficiales. El documento guía los pide en §10 pero la organización aún no los ha facilitado. También hacen falta para el sameAs del JSON-LD y para la alternativa de los formularios."
+            dueno="Miguel"
+            fecha="2027-01-15"
+          />
+        )
+      }
+      {/* PENDIENTE(Miguel, 2027-01-15): correo, WhatsApp y redes oficiales (guía §10) */}
+    </div>
+  </section>
+
+  <!-- ===== Formulario general ===== -->
+  <section class="contenedor seccion" aria-labelledby="h-form">
+    <TituloLineas como="h2" id="h-form" lineas={['O déjanos un mensaje']} />
+    <p class="prosa">Respondemos en días hábiles.</p>
+
+    <Formulario tipo="contacto" etiqueta="Formulario de contacto">
+      <Campo id="nombre" etiqueta="Nombre y apellido" requerido autocomplete="name" />
+      <Campo id="correo" etiqueta="Correo electrónico" tipo="email" requerido autocomplete="email" inputmode="email" />
+      <Campo
+        id="motivo"
+        etiqueta="¿Sobre qué nos escribes?"
+        requerido
+        opciones={['Quiero ser voluntario', 'Propuesta de alianza', 'Donaciones', 'Prensa', 'Otro']}
+      />
+      <Campo id="mensaje" etiqueta="Tu mensaje" textarea requerido />
+    </Formulario>
+  </section>
+
+  <!-- ===== Atajos ===== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-atajos">
+    <div class="contenedor nosotros__cta">
+      <TituloLineas como="h2" id="h-atajos" lineas={['Si ya sabes', 'a qué vienes']} />
+      <div class="grupo">
+        <Boton href="/aliados/">Formulario de alianzas</Boton>
+        <Boton href="/voluntariado/" variante="secundario">Quiero ser voluntario</Boton>
+        <Boton href="/dona/" variante="secundario">Quiero donar</Boton>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/form.js';
+  </script>
 </BaseLayout>
