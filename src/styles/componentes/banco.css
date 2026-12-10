@@ -1,0 +1,55 @@
+/* Banco de pruebas del preloader (/preloader/). Página de trabajo, no del sitio. */
+
+.banco {
+  display: grid;
+  gap: var(--space-8);
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  padding-block-end: var(--space-24);
+}
+
+.banco__caja {
+  border: 1px solid var(--color-base-borde);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-base-fondo);
+}
+
+.banco__escena {
+  display: grid;
+  place-items: center;
+  gap: var(--space-4);
+  min-block-size: 20rem;
+  padding: var(--space-8);
+  background-color: var(--color-base-fondo-alt);
+}
+
+.banco__pie { padding: var(--space-6); display: grid; gap: var(--space-3); justify-items: start; }
+.banco__nombre { font-size: var(--font-size-titulo-s); }
+.banco__desc { color: var(--color-base-texto-suave); font-size: var(--font-size-nota); }
+
+/* ---- Bucle: van y vienen, para poder mirarlas sin recargar ---- */
+
+.banco__escena .preloader__hilo,
+.banco__escena .preloader__cola,
+.banco__escena .preloader__ovillo,
+.banco__escena .pieza {
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* Un respiro entre ida y vuelta para que se lea el estado final. */
+.banco__escena .preloader__hilo { animation-duration: 1.6s; }
+.banco__escena .preloader__cola { animation-duration: 1.8s; }
+.banco__escena .preloader__ovillo { animation-duration: 2.4s; }
+.banco__escena .pieza {
+  animation-duration: calc(1600ms + var(--i) * 18ms), calc(1900ms + var(--i) * 14ms);
+}
+
+.banco__escena .preloader__texto { font-size: var(--font-size-titulo-s); }
+
+@media (prefers-reduced-motion: reduce) {
+  .banco__escena .preloader__hilo,
+  .banco__escena .preloader__cola,
+  .banco__escena .preloader__ovillo,
+  .banco__escena .pieza { animation: none; }
+}

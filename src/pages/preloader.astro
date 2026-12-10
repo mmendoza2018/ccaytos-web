@@ -1,0 +1,108 @@
+---
+/**
+ * Banco de pruebas del preloader. Una sola URL, sin parámetros, sin sessionStorage:
+ *
+ *     http://localhost:4321/preloader/
+ *
+ * Las cuatro variantes corren a la vez y en bucle (van y vienen), para poder
+ * compararlas sin recargar nada. Cada una tiene su enlace para verla a pantalla
+ * completa tal y como aparece de verdad.
+ *
+ * Página de trabajo: `noindex` y fuera del sitemap.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PreloaderPiezas from '../components/ui/PreloaderPiezas.astro';
+
+const variantes = [
+  {
+    id: 'piezas',
+    nombre: 'Piezas',
+    desc: 'El Misti se arma desde 27 fragmentos dispersos. Los colores de los tres ejes convergen al oro de la marca. Técnica de Species in Pieces.',
+  },
+  {
+    id: 'telar',
+    nombre: 'Telar',
+    desc: 'Cuatro hilos se tejen cruzándose. Abstracto y tranquilo.',
+  },
+  {
+    id: 'ovillo',
+    nombre: 'Ovillo',
+    desc: 'Un ovillo enredado gira, se aprieta y suelta un hilo que baja: el mismo hilo que luego recorre el sitio.',
+  },
+  {
+    id: 'misti',
+    nombre: 'Misti a trazo',
+    desc: 'Los hilos se tienden y dibujan la silueta del Misti con línea, sin relleno.',
+  },
+];
+---
+
+<BaseLayout
+  title="Banco de pruebas del preloader · Ccaytos AQP"
+  description="Las cuatro variantes del preloader corriendo en bucle para compararlas."
+  noindex={true}
+  sinBarraCta={true}
+>
+  <div class="contenedor seccion">
+    <h1>Preloader</h1>
+    <p class="prosa">
+      Las cuatro variantes, corriendo en bucle. Van y vienen para que puedas mirarlas
+      sin recargar. Cada una tiene abajo su enlace para verla a pantalla completa,
+      tal y como aparece de verdad al entrar en la home.
+    </p>
+  </div>
+
+  <div class="contenedor banco">
+    {
+      variantes.map((v) => (
+        <section class="banco__caja" aria-labelledby={`h-${v.id}`}>
+          <div class="banco__escena" data-variante={v.id}>
+            {v.id === 'piezas' && <PreloaderPiezas />}
+
+            {v.id === 'telar' && (
+              <svg class="preloader__fig" viewBox="0 0 120 80" aria-hidden="true">
+                <path class="preloader__hilo preloader__hilo--1" d="M0,40 C30,10 60,70 90,40 C105,25 114,34 120,40" />
+                <path class="preloader__hilo preloader__hilo--2" d="M0,40 C30,70 60,10 90,40 C105,55 114,46 120,40" />
+                <path class="preloader__hilo preloader__hilo--3" d="M0,22 C40,22 80,58 120,58" />
+                <path class="preloader__hilo preloader__hilo--4" d="M0,58 C40,58 80,22 120,22" />
+              </svg>
+            )}
+
+            {v.id === 'ovillo' && (
+              <svg class="preloader__fig preloader__fig--ovillo" viewBox="0 0 120 120" aria-hidden="true">
+                <g class="preloader__ovillo">
+                  <circle class="preloader__hilo preloader__hilo--1" cx="60" cy="52" r="26" />
+                  <ellipse class="preloader__hilo preloader__hilo--2" cx="60" cy="52" rx="26" ry="12" />
+                  <ellipse class="preloader__hilo preloader__hilo--3" cx="60" cy="52" rx="12" ry="26" />
+                  <ellipse class="preloader__hilo preloader__hilo--4" cx="60" cy="52" rx="22" ry="22" transform="rotate(35 60 52)" />
+                </g>
+                <path class="preloader__cola" d="M60,78 C52,92 68,104 60,120" />
+              </svg>
+            )}
+
+            {v.id === 'misti' && (
+              <svg class="preloader__fig" viewBox="0 0 120 80" aria-hidden="true">
+                <path class="preloader__hilo preloader__hilo--3" d="M4,70 L116,70" />
+                <path class="preloader__hilo preloader__hilo--4" d="M22,70 C40,52 80,52 98,70" />
+                <path class="preloader__hilo preloader__hilo--1" d="M4,70 L40,26 L50,36 L60,20 L72,34 L82,24 L116,70" />
+                <path class="preloader__hilo preloader__hilo--2" d="M44,30 L60,20 L76,32" />
+              </svg>
+            )}
+
+            <p class="preloader__texto">
+              Tejiendo<span class="preloader__puntos" aria-hidden="true">…</span>
+            </p>
+          </div>
+
+          <div class="banco__pie">
+            <h2 id={`h-${v.id}`} class="banco__nombre">{v.nombre}</h2>
+            <p class="banco__desc">{v.desc}</p>
+            <a class="boton boton--secundario" href={`/?pre=${v.id}`}>
+              Verla a pantalla completa
+            </a>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

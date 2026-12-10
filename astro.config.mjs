@@ -13,7 +13,8 @@ export default defineConfig({
   image: { formats: ['avif', 'webp'] },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/estilos/'), // la styleguide no se indexa
+      // páginas de trabajo: no se indexan
+      filter: (page) => !page.includes('/estilos/') && !page.includes('/preloader/'),
       changefreq: 'monthly',
     }),
   ],
