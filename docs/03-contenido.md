@@ -9,9 +9,10 @@ De los 14 bloques de la matriz de la Fase 2, **7 no existen todavía**.
 
 | Bloque | Ruta canónica | Estado | Archivo | Aprobado por cliente |
 |---|---|---|---|---|
-| Historia y significado del nombre | `/nosotros/` | existe (documento guía) | — | ⬜ |
-| Misión y visión | `/nosotros/` | existe | — | ⬜ |
-| Los 7 valores | `/nosotros/` | existe | — | ⬜ |
+| Significado del nombre | `/nosotros/` | ✅ **publicado** | `src/pages/nosotros.astro` | ⬜ |
+| Historia (hitos) | `/nosotros/` | **falta del cliente** (faltante 15) | — | ⬜ |
+| Misión y visión | `/nosotros/` | **falta del cliente** (faltante 15) | — | ⬜ |
+| Los 7 valores | `/nosotros/` | **falta del cliente** (faltante 15) | — | ⬜ |
 | Descripción de los 3 ejes | `/ejes/<eje>/` | existe | — | ⬜ |
 | Fichas de proyecto | `/proyectos/<slug>/` | parcial | — | ⬜ |
 | Modalidades de colaboración | `/aliados/` | existe | — | ⬜ |
@@ -45,6 +46,7 @@ La extracción del documento guía hacia esta estructura se hace con el agente
 | 11 | Documentos de transparencia aprobados para publicar | `/transparencia/` | **sin asignar** | — | pedido | ruta `/transparencia/` |
 | 12 | Texto del aviso de privacidad (qué datos se recogen, para qué, quién los ve, cuánto se guardan, cómo se piden de vuelta) | `/privacidad/` | **sin asignar** | — | por redactar | Fases 8 y 10 |
 | 13 | **Fotos del eje educativo** — solo hay 2 en todo el archivo (Ccaytos UNSA). Sin material propio no se maqueta `/ejes/educativo/` ni las fichas de Ccaytos Yachay y Ccaytos Joven | `/ejes/educativo/`, fichas | **sin asignar** | — | pedido | Fase 8 |
+| 15 | **Misión, visión, propósito, los 7 valores y los hitos de la historia** — están en el documento guía (PDF) que no se ha volcado. Bloquea 3 de las 7 secciones de `/nosotros/` | `/nosotros/` | Miguel | 2027-01-15 | pedido | Fase 8 |
 | 14 | Confirmar si `Bienvenida` (×3) y `Proyecto IYF` (×2) son duplicados o fotos distintas | `/galeria/` | **sin asignar** | — | pedido | Fase 7 |
 
 **Ninguno de los 14 tiene dueño ni fecha.** Hasta que los tengan, el proyecto no puede estimar

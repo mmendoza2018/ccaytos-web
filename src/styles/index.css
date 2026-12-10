@@ -15,5 +15,7 @@
 @import url('./componentes/chip.css') layer(componentes);
 @import url('./componentes/campo.css') layer(componentes);
 @import url('./componentes/dato.css') layer(componentes);
+@import url('./componentes/pendiente.css') layer(componentes);
+@import url('./componentes/nosotros.css') layer(componentes);
 @import url('./utilidades.css')  layer(utilidades);
 @import url('./motion.css')      layer(motion);

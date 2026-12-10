@@ -1,0 +1,37 @@
+.nosotros__entrada {
+  margin-block-start: var(--space-6);
+  font-size: var(--font-size-titulo-s);
+  line-height: var(--font-leading-titulo-s);
+  color: var(--color-base-texto-suave);
+}
+
+.nosotros__nombre {
+  display: grid;
+  gap: var(--space-12);
+  align-items: center;
+}
+@media (width >= 60rem) {
+  .nosotros__nombre { grid-template-columns: 1fr auto; }
+}
+
+.nosotros__lema {
+  margin: 0;
+  padding-inline-start: var(--space-6);
+  border-inline-start: 4px solid var(--color-adorno-oro);
+  font-family: var(--font-family-titulo);
+  font-size: var(--font-size-titulo-m);
+  line-height: var(--font-leading-titulo-m);
+  color: var(--color-marca-marron);
+  text-wrap: balance;
+}
+
+.nosotros__cta > * + * { margin-block-start: var(--space-6); }
+
+.nosotros__foto img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+.nosotros__foto p { margin-block-start: var(--space-3); }

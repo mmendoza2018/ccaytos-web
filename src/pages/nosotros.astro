@@ -1,31 +1,183 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Boton from '../components/ui/Boton.astro';
+import Dato from '../components/ui/Dato.astro';
+import Pendiente from '../components/ui/Pendiente.astro';
+import Tarjeta from '../components/ui/Tarjeta.astro';
 import { rutas, migasDe } from '../data/rutas.js';
-import { organizacion, paginaWeb, coleccion, migas } from '../data/jsonld.js';
+import { migas } from '../data/jsonld.js';
+import site from '../data/site.json';
+import { Picture } from 'astro:assets';
+import fotoEquipo from '../assets/fotos/foto-grupal.jpg';
 
 const ruta = '/nosotros/';
 const d = rutas[ruta];
 
-const principal =
-  d.tipo === 'organizacion' ? organizacion
-  : d.tipo === 'coleccion'  ? coleccion(d.h1, ruta)
-  : paginaWeb(d.h1, ruta);
+const sobreNosotros = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: d.h1,
+  url: new URL(ruta, Astro.site).href,
+  inLanguage: site.idioma,
+  about: { '@type': site.tipoSchema, name: site.nombre },
+};
 
-const jsonLd = [principal, migas(migasDe(ruta))];
+const anios = new Date().getFullYear() - 2021;
 ---
 
 <BaseLayout
   title={d.title}
   description={d.description}
-  jsonLd={jsonLd}
-  noindex={d.noindex}
+  jsonLd={[sobreNosotros, migas(migasDe(ruta))]}
 >
   <div class="contenedor seccion">
     <h1>{d.h1}</h1>
-    <p class="texto-suave">
-      <!-- PENDIENTE(Miguel, sin-fecha): contenido de /nosotros/ (plantilla pagina-contenido) -->
-      Contenido pendiente. Esta ruta existe con su SEO correcto desde la Fase 7;
-      se maqueta en la Fase 8.
+    <p class="prosa nosotros__entrada">
+      Somos un voluntariado juvenil de Arequipa. Desde 2021 tejemos proyectos
+      sociales, educativos y ambientales junto a las comunidades de nuestra ciudad.
     </p>
   </div>
+
+  <!-- ===== El nombre ===== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-nombre">
+    <div class="contenedor nosotros__nombre">
+      <div class="prosa">
+        <h2 id="h-nombre">Qué significa Ccaytos</h2>
+        <p>
+          <strong><i>Ccaito</i></strong> o <strong><i>gaytu</i></strong>
+          quiere decir <strong>hilo</strong> o cordón de lana en el habla
+          <i>loncca</i> arequipeña.
+        </p>
+        <p>
+          El nombre dice lo que somos. Un hilo solo se rompe con facilidad; muchos
+          hilos juntos forman un tejido que aguanta. Cada voluntario es un hilo, y lo
+          que construimos entre todos es el tejido.
+        </p>
+      </div>
+      <blockquote class="nosotros__lema">
+        <p>{site.lema}</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ===== Foto del equipo ===== -->
+  <section class="contenedor seccion nosotros__foto" aria-label="El equipo de Ccaytos AQP">
+    {/* <Picture>, no <Image>: `formats` solo existe en Picture. Con Image el AVIF
+        se ignora en silencio y solo se genera WebP. Anchos acotados al contenedor
+        real (68rem = 1088px), no al tamaño del original. */}
+    <Picture
+      src={fotoEquipo}
+      alt="Una veintena de voluntarios de Ccaytos AQP posando bajo los árboles de un parque de Arequipa, varios sosteniendo flores."
+      widths={[640, 1088]}
+      width={1088}
+      height={1088}
+      sizes="(min-width: 68rem) 68rem, 100vw"
+      formats={['avif']}
+      fallbackFormat="webp"
+      loading="lazy"
+    />
+    <p class="texto-nota texto-suave">
+      {/* PENDIENTE(Miguel, 2027-01-15): confirmar autorización de las personas retratadas */}
+      Equipo de voluntarios, 2026.
+    </p>
+  </section>
+
+  <!-- ===== En cuatro datos ===== -->
+  <section class="contenedor seccion" aria-labelledby="h-datos">
+    <h2 id="h-datos">En cuatro datos</h2>
+    <div class="rejilla">
+      <Dato valor={anios} etiqueta="Años tejiendo" periodo="desde diciembre de 2021" />
+      <Dato valor={3} etiqueta="Ejes de acción" periodo="social, educativo y ambiental" />
+      {/* PENDIENTE(Miguel, 2027-01-15): nº de voluntarios activos, con respaldo */}
+      <Dato etiqueta="Voluntarios activos" />
+      <div class="dato">
+        <span class="dato__valor">Arequipa</span>
+        <span class="dato__etiqueta">Dónde trabajamos</span>
+        <span class="dato__periodo">Perú</span>
+      </div>
+    </div>
+  </section>
+
+  {/* ===== Misión y visión — PENDIENTE(Miguel, 2027-01-15): misión, visión y propósito del documento guía.
+       La sección entera, titular incluido, no se renderiza en producción: un <h2>
+       suelto sobre una sección vacía hace que el sitio parezca roto. ===== */}
+  {
+    import.meta.env.DEV && (
+      <section class="seccion seccion--alt" aria-labelledby="h-mv">
+        <div class="contenedor">
+          <h2 id="h-mv">Misión y visión</h2>
+          <Pendiente
+            que="Misión, visión y propósito. Están en el documento guía de la organización (PDF), que todavía no se ha volcado al sitio."
+            dueno="Miguel"
+            fecha="2027-01-15"
+          />
+        </div>
+      </section>
+    )
+  }
+
+  {/* ===== Historia — PENDIENTE(Miguel, 2027-01-15): hitos de 2021, 2022 y hoy ===== */}
+  {
+    import.meta.env.DEV && (
+      <section class="contenedor seccion" aria-labelledby="h-historia">
+        <h2 id="h-historia">Nuestra historia</h2>
+        <Pendiente
+          que="Los hitos de la línea de tiempo: qué pasó en 2021 (fundación), 2022 y hasta hoy. Hacen falta fecha, título y una frase por hito."
+          dueno="Miguel"
+          fecha="2027-01-15"
+        />
+      </section>
+    )
+  }
+
+  {/* ===== Valores — PENDIENTE(Miguel, 2027-01-15): los 7 valores con nombre y frase ===== */}
+  {
+    import.meta.env.DEV && (
+      <section class="seccion seccion--alt" aria-labelledby="h-valores">
+        <div class="contenedor">
+          <h2 id="h-valores">Nuestros valores</h2>
+          <Pendiente
+            que="Los 7 valores. Sabemos que son siete y que van en una grilla; faltan el nombre de cada uno y una frase que lo explique."
+            dueno="Miguel"
+            fecha="2027-01-15"
+          />
+        </div>
+      </section>
+    )
+  }
+
+  <!-- ===== Qué hacemos ===== -->
+  <section class="contenedor seccion" aria-labelledby="h-ejes">
+    <h2 id="h-ejes">Qué hacemos</h2>
+    <p class="prosa">Trabajamos en tres frentes, y cada uno tiene sus propios proyectos.</p>
+    <div class="rejilla">
+      {
+        site.ejes.map((eje) => (
+          <Tarjeta
+            titulo={eje.nombre}
+            href={`/ejes/${eje.slug}/`}
+            resumen={eje.descripcion}
+            eje={eje.slug}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-cta">
+    <div class="contenedor nosotros__cta">
+      <h2 id="h-cta">Súmate al tejido</h2>
+      <p class="prosa">
+        Puedes sumarte como voluntario o, si representas a una empresa o institución,
+        podemos armar una alianza.
+      </p>
+      <div class="grupo">
+        <Boton href={site.ctaPrimario.ruta}>{site.ctaPrimario.texto}</Boton>
+        <Boton href={site.ctaSecundario.ruta} variante="secundario">
+          {site.ctaSecundarioLargo}
+        </Boton>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

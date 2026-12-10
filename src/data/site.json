@@ -14,7 +14,8 @@
   "whatsapp": "PENDIENTE",
   "redes": {},
   "ctaPrimario":   { "texto": "Aliémonos", "ruta": "/aliados/" },
-  "ctaSecundario": { "texto": "Únete como voluntario", "ruta": "/voluntariado/" },
+  "ctaSecundario": { "texto": "Únete", "ruta": "/voluntariado/" },
+  "ctaSecundarioLargo": "Únete como voluntario",
   "ejes": [
     { "slug": "social",    "nombre": "Social",    "descripcion": "Campañas solidarias y acompañamiento a comunidades de Arequipa." },
     { "slug": "educativo", "nombre": "Educativo", "descripcion": "Talleres y acompañamiento para niños y jóvenes." },

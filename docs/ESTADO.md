@@ -3,10 +3,10 @@
 > **Este archivo se lee al empezar cualquier sesión.** Dice en qué fase estamos, qué
 > puertas están aprobadas y qué nos bloquea. Proceso completo: `.claude/PIPELINE.md`.
 
-- **Fase actual:** 5′ — Maqueta en código (esperando tu aprobación)
+- **Fase actual:** 8 — Páginas (1 de 16 maquetada)
 - **Desde:** 2026-12-10
-- **Próxima acción:** revisar `http://localhost:4321/estilos/` con `npm run dev`.
-  Al aprobarla, empieza la Fase 8 (`/wf:build /nosotros/`).
+- **Próxima acción:** `/wf:build /ejes/` — es la siguiente del MVP y tiene contenido
+  real disponible (los 3 ejes con sus descripciones).
 - **Orden de fases nuevo** (ADR-0003): `0 → 1 → 2 → 3 → 4 → 7 → 5′ → 8 → 6+9 → 10`.
 - Fases 0 y 1 cerradas en lo técnico; lo pendiente del cliente lo gestiona Miguel y no
   frena el diseño (ver más abajo).
@@ -20,10 +20,10 @@
 | 2 | IA / SEO | `docs/02-ia-sitemap.md` | 🔄 borrador desde el plan | — |
 | 3 | Contenido | `docs/03-contenido.md` | 🔄 faltantes identificados | — |
 | 4 | Design system | `docs/04-design-system.md` + `tokens/tokens.json` | ✅ 2026-12-10 · 25/25 contraste | TEC (pendiente CLI) |
-| 5′ | Maqueta en código | `/estilos/` + `docs/05-maqueta.md` | 🔄 construida, **pendiente de tu aprobación** | — |
+| 5′ | Maqueta en código | `/estilos/` + `docs/05-maqueta.md` | ✅ 2026-12-10 · pendiente de que el cliente la vea | TEC |
 | 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | ⬜ | — |
 | 7 | Base técnica | proyecto Astro + 17 rutas | ✅ 2026-12-10 · build limpio, 0 KB de JS | TEC |
-| 8 | Páginas | sitio navegable | ⬜ | — |
+| 8 | Páginas | sitio navegable | 🔄 1/16 · `/nosotros/` | — |
 | 10 | QA / lanzamiento | `docs/07-qa.md` | ⬜ | — |
 
 Estados: ⬜ no empezada · 🔄 en curso · ⚠️ bloqueada · ✅ aprobada (con fecha)
@@ -71,6 +71,29 @@ El repositorio pasó a estar bajo **git** el 2026-12-10, antes de generar el sca
 Pipeline de 10 fases con puertas, skills, comandos `/wf:*` y plantillas instalados en
 `.claude/`. El documento de análisis original quedó en `docs/PLAN.md` como referencia
 histórica.
+
+### 2026-12-10 — Fase 8 abierta: `/nosotros/` maquetada
+Primera ruta con contenido. **~40% del contenido es real** (el significado de
+*Ccaito/gaytu* en habla loncca, la fundación, los 3 ejes, los años transcurridos);
+misión, visión, los 7 valores y los hitos de la historia siguen en el PDF del cliente.
+
+Patrón nuevo: el componente `Pendiente.astro` muestra los huecos **solo en
+desarrollo**, con dueño y fecha. En producción la sección entera —titular incluido—
+no se renderiza: un `<h2>` suelto sobre una sección vacía hace que el sitio parezca
+roto. En producción `/nosotros/` muestra 4 secciones completas, no 7 a medias.
+
+`scripts/pendientes.mjs` creado y en verde. Admite dos formatos:
+`PENDIENTE(persona, fecha)` para contenido de terceros y `PENDIENTE(fase-N)` para
+maquetación nuestra — ponerle fecha inventada a lo segundo sería precisión falsa.
+
+Dos fallos de imágenes corregidos: `formats` no es prop de `<Image>` (solo de
+`<Picture>`), así que **no se estaba generando AVIF**; y el `<img>` de respaldo salía
+al tamaño del original (1440px, 646 KB). Ahora: AVIF de **68 KB en móvil** y 181 KB en
+escritorio. Total de imágenes de 1,5 MB a 800 KB.
+
+Verificado: 1 `<h1>`, sin saltos de nivel, 5 landmarks etiquetados, 0 imágenes sin
+alt, 0 enlaces vagos, sin scroll horizontal a 390px, y con **Tab real** el primer
+enfocable es «Saltar al contenido» con su anillo visible.
 
 ### 2026-12-10 — Fases 7 y 5′: el sistema ya se ve en el navegador
 Proyecto **Astro 7.5** en la raíz, 17 rutas en pie (16 estáticas + 2 dinámicas), cada

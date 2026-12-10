@@ -87,5 +87,10 @@ en tiempo de build. Cero KB de JavaScript.
 
 | Qué | Fecha | Quién |
 |---|---|---|
-| Styleguide completa | ⬜ pendiente | CLI |
-| Familia tipográfica | ⬜ pendiente | TEC+CLI |
+| Styleguide completa | ✅ 2026-12-10 | Miguel (TEC) |
+| Familia tipográfica | ✅ 2026-12-10 | Fraunces + Atkinson Hyperlegible |
+| CTA secundario | ✅ 2026-12-10 | «Únete» en móvil, «Únete como voluntario» en escritorio |
+
+**Pendiente de que el cliente la vea.** Miguel aprobó para desbloquear la Fase 8; si
+Ccaytos pide cambios de dirección visual, se ajusta aquí y se propaga a las rutas ya
+maquetadas (de momento solo `/nosotros/`).

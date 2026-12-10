@@ -12,7 +12,8 @@
     "contraste": "node scripts/contraste.mjs",
     "fotos": "node scripts/fotos.mjs",
     "fuentes": "node scripts/fuentes.mjs",
-    "verificar": "npm run contraste && npm run build"
+    "verificar": "npm run contraste && npm run pendientes && npm run build",
+    "pendientes": "node scripts/pendientes.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

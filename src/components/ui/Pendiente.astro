@@ -1,0 +1,35 @@
+---
+/**
+ * Hueco de contenido que falta.
+ *
+ * En desarrollo se ve, bien marcado, para que nadie olvide que está ahí.
+ * En producción **no renderiza nada**: una sección vacía con un titular suelto hace
+ * que el sitio parezca roto, y es peor que no mostrar la sección.
+ *
+ * El comentario marcador va en la PÁGINA, no aquí: así lo caza `npm run pendientes`
+ * aunque este componente se borre. (Escrito sin el literal para no auto-marcarse.)
+ */
+interface Props {
+  que: string;
+  dueno: string;
+  fecha?: string;
+}
+const { que, dueno, fecha } = Astro.props;
+---
+
+{
+  import.meta.env.DEV && (
+    <div class="pendiente" role="note">
+      <p class="pendiente__titulo">Contenido pendiente</p>
+      <p class="pendiente__que">{que}</p>
+      <p class="pendiente__meta">
+        {dueno}
+        {fecha ? ` · comprometido para ${fecha}` : ' · sin fecha'}
+      </p>
+      <p class="pendiente__nota">
+        Esto no se ve en producción. Al llegar el contenido, se sustituye este
+        componente por la sección real.
+      </p>
+    </div>
+  )
+}
