@@ -1,0 +1,73 @@
+/* ============================================================
+   GENERADO desde tokens/tokens.json — NO EDITAR A MANO.
+   Cualquier cambio aquí se pierde en el próximo `npm run dev`.
+   Para cambiar un valor: edítalo en tokens/tokens.json y ejecuta
+   `npm run contraste` antes de darlo por bueno.
+   ============================================================ */
+
+:root {
+  --color-base-fondo: #F8F5F2;
+  --color-base-fondo-alt: #EFE9E2;
+  --color-base-texto: #2D1E16;
+  --color-base-texto-suave: #6B5848;
+  --color-base-borde: #E2D9CE;
+  --color-accion-fondo: #9E2024;
+  --color-accion-texto: #FFFFFF;
+  --color-accion-enlace: #9E2024;
+  --color-foco: #1A6ACC;
+  --color-foco-inverso: #FFFFFF;
+  --color-eje-social: #9E2024;
+  --color-eje-social-texto: #FFFFFF;
+  --color-eje-educativo: #7C641D;
+  --color-eje-educativo-texto: #FFFFFF;
+  --color-eje-ambiental: #29754F;
+  --color-eje-ambiental-texto: #FFFFFF;
+  --color-adorno-oro: #B48340;
+  --color-marca-marron: #623417;
+  --font-family-titulo: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-family-texto: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-titulo-xl: clamp(2.5rem, 1.667rem + 3.704vw, 5rem);
+  --font-size-titulo-l: clamp(1.9rem, 1.533rem + 1.630vw, 3rem);
+  --font-size-titulo-m: clamp(1.45rem, 1.267rem + 0.815vw, 2rem);
+  --font-size-titulo-s: clamp(1.2rem, 1.133rem + 0.296vw, 1.4rem);
+  --font-size-cuerpo: clamp(1rem, 0.958rem + 0.185vw, 1.125rem);
+  --font-size-nota: clamp(0.875rem, 0.854rem + 0.093vw, 0.9375rem);
+  --font-weight-normal: 400;
+  --font-weight-media: 500;
+  --font-weight-fuerte: 700;
+  --font-leading-titulo-xl: 1.02;
+  --font-leading-titulo-l: 1.08;
+  --font-leading-titulo-m: 1.15;
+  --font-leading-titulo-s: 1.25;
+  --font-leading-cuerpo: 1.6;
+  --font-leading-nota: 1.45;
+  --font-tracking-apretado: -0.02em;
+  --font-tracking-normal: 0;
+  --font-tracking-amplio: 0.08em;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(45 30 22 / 0.08);
+  --shadow-md: 0 8px 24px rgb(45 30 22 / 0.12);
+  --motion-duracion-rapida: 150ms;
+  --motion-duracion-media: 320ms;
+  --motion-duracion-lenta: 700ms;
+  --motion-easing-salida: cubic-bezier(.22,1,.36,1);
+  --motion-easing-entrada: cubic-bezier(.5,0,.75,0);
+  --layout-ancho-contenido: 68rem;
+  --layout-ancho-texto: 34rem;
+  --layout-gutter: 1rem;
+  --layout-altura-cabecera: 4.5rem;
+  --layout-altura-barra-movil: 4.5rem;
+}

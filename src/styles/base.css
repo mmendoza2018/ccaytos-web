@@ -1,0 +1,99 @@
+/* ---- Fuentes auto-hospedadas (scripts/fuentes.mjs las copia a public/fuentes/) ----
+   Nada se carga desde un CDN de terceros. `swap` para que el texto sea legible antes
+   de que llegue la fuente. */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fuentes/fraunces-variable.woff2') format('woff2-variations');
+  font-weight: 100 900;          /* una sola petición cubre todos los pesos */
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2122;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fuentes/atkinson-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2122;
+}
+
+@font-face {
+  font-family: 'Atkinson Hyperlegible';
+  src: url('/fuentes/atkinson-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+2000-206F, U+2122;
+}
+
+/* Candidata alternativa — solo se carga en /estilos/ para compararla. */
+@font-face {
+  font-family: 'Public Sans';
+  src: url('/fuentes/public-sans-variable.woff2') format('woff2-variations');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---- Elementos ---- */
+
+html {
+  color-scheme: light;           /* sin modo oscuro: decidido en la Fase 4 */
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-base-fondo);
+  color: var(--color-base-texto);
+  font-family: var(--font-family-texto);
+  font-size: var(--font-size-cuerpo);
+  line-height: var(--font-leading-cuerpo);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-family-titulo);
+  font-weight: var(--font-weight-fuerte);
+  letter-spacing: var(--font-tracking-apretado);
+}
+
+h1 { font-size: var(--font-size-titulo-xl); line-height: var(--font-leading-titulo-xl); }
+h2 { font-size: var(--font-size-titulo-l);  line-height: var(--font-leading-titulo-l); }
+h3 { font-size: var(--font-size-titulo-m);  line-height: var(--font-leading-titulo-m); }
+h4 { font-size: var(--font-size-titulo-s);  line-height: var(--font-leading-titulo-s); }
+
+small { font-size: var(--font-size-nota); line-height: var(--font-leading-nota); }
+
+a {
+  color: var(--color-accion-enlace);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: from-font;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+/* El foco visible es la verificación que más fallos descubre y la que más se omite.
+   Nunca quitar el outline sin reemplazarlo. */
+:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Sobre superficies de color el azul del foco no contrasta (medido: 1.48:1 sobre
+   granate). Ahí el anillo es blanco. */
+.sobre-color :focus-visible,
+[data-superficie='color'] :focus-visible {
+  outline-color: var(--color-foco-inverso);
+}
+
+::selection {
+  background-color: var(--color-accion-fondo);
+  color: var(--color-accion-texto);
+}
+
+hr {
+  border: 0;
+  border-block-start: 1px solid var(--color-base-borde);
+}

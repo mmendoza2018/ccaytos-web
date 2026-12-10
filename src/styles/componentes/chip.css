@@ -1,0 +1,30 @@
+/* Regla del design system: ningún eje se comunica solo por color.
+   El chip SIEMPRE lleva el nombre escrito. Vale para daltonismo y para distinguir
+   el granate del eje social del granate del CTA. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--_eje, var(--color-base-borde));
+  border-radius: var(--radius-pill);
+  color: var(--_eje, var(--color-base-texto));
+  font-size: var(--font-size-nota);
+  font-weight: var(--font-weight-media);
+  text-decoration: none;
+  background-color: transparent;
+}
+
+.chip[data-eje="social"]    { --_eje: var(--color-eje-social); }
+.chip[data-eje="educativo"] { --_eje: var(--color-eje-educativo); }
+.chip[data-eje="ambiental"] { --_eje: var(--color-eje-ambiental); }
+
+.chip::before {
+  content: '';
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: currentColor;
+}
+
+a.chip:hover { background-color: color-mix(in srgb, currentColor 10%, transparent); }

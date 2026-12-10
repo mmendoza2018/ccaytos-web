@@ -1,0 +1,62 @@
+---
+/**
+ * SEO de cada página. Los valores vienen de docs/02-ia-sitemap.md.
+ *
+ * Lanza un error en el build si falta `title` o `description`. Es deliberado: un
+ * título vacío en producción no lo nota nadie hasta que el sitio lleva meses mal
+ * indexado, y para esta ONG salir en "voluntariado Arequipa" es el objetivo nº 1.
+ */
+import site from '../../data/site.json';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  jsonLd?: object | object[];
+  noindex?: boolean;
+}
+
+const { title, description, ogImage = '/og/default.jpg', jsonLd, noindex = false } =
+  Astro.props;
+
+const ruta = Astro.url.pathname;
+
+if (!title) {
+  throw new Error(`Seo: falta \`title\` en ${ruta} — ver docs/02-ia-sitemap.md`);
+}
+if (!description) {
+  throw new Error(`Seo: falta \`description\` en ${ruta} — ver docs/02-ia-sitemap.md`);
+}
+if (title.length > 60) {
+  console.warn(`[seo] title de ${title.length} car. (máx 60) en ${ruta}`);
+}
+if (description.length > 155) {
+  console.warn(`[seo] description de ${description.length} car. (máx 155) en ${ruta}`);
+}
+
+const canonical = new URL(ruta, Astro.site).href;
+const imagenOG = new URL(ogImage, Astro.site).href;
+const bloques = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.nombre} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imagenOG} />
+<meta property="og:locale" content={site.localeOG} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imagenOG} />
+
+{bloques.map((b) => (
+  <script type="application/ld+json" set:html={JSON.stringify(b)} />
+))}

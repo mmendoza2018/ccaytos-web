@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { migas } from '../../data/jsonld.js';
+import site from '../../data/site.json';
+
+export async function getStaticPaths() {
+  const entradas = await getCollection('noticias', ({ data }) =>
+    import.meta.env.PROD ? !data.borrador : true
+  );
+  return entradas.map((entrada) => ({ params: { slug: entrada.id }, props: { entrada } }));
+}
+
+const { entrada } = Astro.props;
+const { Content } = await render(entrada);
+const ruta = `/noticias/${entrada.id}/`;
+
+const articulo = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: entrada.data.titulo,
+  description: entrada.data.resumen,
+  datePublished: entrada.data.fecha.toISOString(),
+  dateModified: (entrada.data.actualizada ?? entrada.data.fecha).toISOString(),
+  inLanguage: site.idioma,
+  publisher: { '@type': site.tipoSchema, name: site.nombre },
+};
+
+const migasItems = [
+  { nombre: 'Inicio', ruta: '/' },
+  { nombre: 'Noticias', ruta: '/noticias/' },
+  { nombre: entrada.data.titulo, ruta },
+];
+---
+
+<BaseLayout
+  title={`${entrada.data.titulo} · ${site.nombre}`}
+  description={entrada.data.resumen}
+  jsonLd={[articulo, migas(migasItems)]}
+>
+  <article class="contenedor seccion">
+    <h1>{entrada.data.titulo}</h1>
+    <p class="texto-suave">
+      <time datetime={entrada.data.fecha.toISOString()}>
+        {entrada.data.fecha.toLocaleDateString('es-PE', { dateStyle: 'long' })}
+      </time>
+    </p>
+    <div class="prosa">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

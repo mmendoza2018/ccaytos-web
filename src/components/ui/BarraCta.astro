@@ -1,0 +1,10 @@
+---
+import Boton from './Boton.astro';
+import site from '../../data/site.json';
+---
+<div class="barra-cta" role="region" aria-label="Acciones principales">
+  <Boton href={site.ctaSecundario.ruta} variante="secundario">
+    {site.ctaSecundario.texto}
+  </Boton>
+  <Boton href={site.ctaPrimario.ruta}>{site.ctaPrimario.texto}</Boton>
+</div>

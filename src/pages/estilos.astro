@@ -1,0 +1,317 @@
+---
+/**
+ * Styleguide viva — la PUERTA DE DISEÑO de este proyecto (ADR-0002).
+ *
+ * Sustituye al archivo de Figma. Importa los componentes REALES, los mismos que
+ * usan las páginas: una styleguide con HTML escrito a mano no probaría nada.
+ *
+ * Los ratios de contraste se calculan aquí, en el frontmatter, desde
+ * tokens/tokens.json — en build time, 0 KB de JS en el navegador.
+ */
+import { readFileSync } from 'node:fs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Boton from '../components/ui/Boton.astro';
+import Campo from '../components/ui/Campo.astro';
+import ChipEje from '../components/ui/ChipEje.astro';
+import Dato from '../components/ui/Dato.astro';
+import Tarjeta from '../components/ui/Tarjeta.astro';
+import '../styles/componentes/estilos.css';
+
+const tokens = JSON.parse(readFileSync('tokens/tokens.json', 'utf8'));
+
+// --- contraste, calculado en el build ---
+const lum = (hex) => {
+  const h = hex.replace('#', '');
+  const [r, g, b] = [0, 2, 4]
+    .map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const ratio = (a, b) => {
+  const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m);
+  return (x + 0.05) / (y + 0.05);
+};
+const resolver = (v) =>
+  typeof v === 'string' && v.startsWith('{')
+    ? resolver(
+        v
+          .slice(1, -1)
+          .split('.')
+          .reduce((o, k) => o?.[k], tokens)
+      )
+    : typeof v === 'object'
+      ? resolver(v.valor)
+      : v;
+
+const roles = tokens.color.rol;
+const pares = [];
+for (const [nombre, def] of Object.entries(roles)) {
+  const fg = resolver(def.valor);
+  for (const fondo of [def.sobre, ...(def.tambien_sobre ?? [])].filter(Boolean)) {
+    const bg = resolver(roles[fondo].valor);
+    const minimo = def.minimo ?? 4.5;
+    const r = ratio(fg, bg);
+    pares.push({ nombre, fondo, fg, bg, r, minimo, ok: r >= minimo });
+  }
+}
+
+// El par que falla a propósito: el oro de marca usado como texto.
+const oroComoTexto = {
+  fg: resolver('{color.primitivo.oro-500}'),
+  bg: resolver(roles['base-fondo'].valor),
+};
+oroComoTexto.r = ratio(oroComoTexto.fg, oroComoTexto.bg);
+
+const niveles = Object.entries(tokens.font.size);
+const espacios = Object.entries(tokens.space);
+
+const muestra =
+  'Ccaytos AQP teje oportunidades en Arequipa. Un hilo es frágil; muchos hilos son fuerza. Desde 2021 acompañamos a comunidades con proyectos sociales, educativos y ambientales.';
+
+const secciones = [
+  ['color', 'Color'],
+  ['tipografia', 'Tipografía'],
+  ['espaciado', 'Espaciado'],
+  ['botones', 'Botones'],
+  ['formularios', 'Formularios'],
+  ['tarjetas', 'Tarjetas y chips'],
+  ['datos', 'Cifras'],
+  ['fotos', 'Paleta con fotos reales'],
+];
+---
+
+<BaseLayout
+  title="Styleguide · Ccaytos AQP"
+  description="Sistema de diseño en vivo: paleta, tipografía, espaciado y componentes con todos sus estados."
+  noindex={true}
+  sinBarraCta={true}
+>
+  <div class="contenedor seccion">
+    <h1>Styleguide</h1>
+    <p class="prosa">
+      Esta página es la <strong>puerta de diseño</strong> del proyecto (ADR-0002):
+      sustituye al archivo de Figma. Los componentes que ves son los reales, los
+      mismos que usan las páginas del sitio. Lo que se apruebe aquí se congela.
+    </p>
+    <p class="texto-nota texto-suave">
+      Valores desde <code>tokens/tokens.json</code> · ratios calculados en el build ·
+      no indexada.
+    </p>
+  </div>
+
+  <nav class="sg__indice" aria-label="Secciones de la styleguide">
+    <div class="contenedor grupo">
+      {secciones.map(([id, nombre]) => <a href={`#${id}`}>{nombre}</a>)}
+    </div>
+  </nav>
+
+  <!-- ================= COLOR ================= -->
+  <section class="contenedor sg__seccion" id="color" aria-labelledby="h-color">
+    <h2 id="h-color">Color</h2>
+    <p class="prosa">
+      La paleta sale del logo, no se inventó. Cada rol declara sobre qué fondo se usa
+      y qué ratio debe cumplir; el script <code>npm run contraste</code> lo verifica
+      en cada build.
+    </p>
+
+    <div class="sg__paleta">
+      {pares.map((p) => (
+        <div class="sg__color">
+          <div class="sg__muestra" style={`background:${p.bg};color:${p.fg}`}>
+            Aa Bb Cc
+          </div>
+          <div class="sg__color-meta">
+            <strong class="sg__token">--color-{p.nombre}</strong>
+            <span class="texto-suave">sobre {p.fondo}</span>
+            <span class="sg__ratio" data-ok={p.ok ? 'si' : 'no'}>
+              {p.r.toFixed(2)}:1 <span class="texto-suave">(mín {p.minimo})</span>
+            </span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="sg__nota">
+      <h3>El oro de marca no sirve para texto</h3>
+      <p>
+        <span style={`color:${oroComoTexto.fg}`}>Este texto está en oro-500</span> y da
+        <strong>{oroComoTexto.r.toFixed(2)}:1</strong> sobre el fondo — por debajo del
+        4,5 que exige AA. Por eso el sistema lo restringe al rol
+        <code>adorno-oro</code> (superficies, iconos, bordes) y para texto existe
+        <code>oro-700</code>. No es una limitación inventada: es el logo, medido.
+      </p>
+    </div>
+
+    <div class="sg__nota">
+      <h3>Los ejes no se comunican solo por color</h3>
+      <p>
+        El eje social comparte el granate con el CTA. Se distinguen por tratamiento
+        —botón relleno frente a chip con borde— y porque el chip
+        <strong>siempre lleva el nombre escrito</strong>. Vale igual para daltonismo.
+      </p>
+      <p class="grupo">
+        <ChipEje eje="social" />
+        <ChipEje eje="educativo" />
+        <ChipEje eje="ambiental" />
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= TIPOGRAFÍA ================= -->
+  <section class="contenedor sg__seccion" id="tipografia" aria-labelledby="h-tipo">
+    <h2 id="h-tipo">Tipografía</h2>
+    <p class="prosa">
+      Seis niveles semánticos, fluidos entre 360 y 1440 px. Nombrados por su papel,
+      no por su tamaño. <strong>Redimensiona la ventana</strong> para verlos escalar.
+    </p>
+
+    {niveles.map(([nombre, v]) => (
+      <div class="sg__tipo">
+        <p style={`font-size:var(--font-size-${nombre});line-height:var(--font-leading-${nombre});font-family:${nombre.startsWith('titulo') ? 'var(--font-family-titulo)' : 'var(--font-family-texto)'}`}>
+          {nombre.startsWith('titulo') ? 'Un hilo es frágil' : muestra}
+        </p>
+        <p class="sg__tipo-meta">
+          --font-size-{nombre} · {v.min}rem → {v.max}rem · interlínea{' '}
+          {tokens.font.leading[nombre]}
+        </p>
+      </div>
+    ))}
+
+    <div class="sg__nota">
+      <h3>Decisión pendiente: la familia de texto</h3>
+      <p>
+        El mismo párrafo en las tres candidatas. Atkinson Hyperlegible está diseñada
+        por el Braille Institute para legibilidad máxima; Public Sans es la
+        alternativa si Atkinson resulta demasiado particular en bloque.
+      </p>
+    </div>
+
+    <div class="sg__familia">
+      <div>
+        <h3>Fraunces — display (35 KB)</h3>
+        <p class="sg__f-fraunces" style="font-size:var(--font-size-titulo-m)">{muestra}</p>
+      </div>
+      <div>
+        <h3>Atkinson Hyperlegible — texto (33 KB)</h3>
+        <p class="sg__f-atkinson">{muestra}</p>
+      </div>
+      <div>
+        <h3>Public Sans — texto, alternativa (26 KB)</h3>
+        <p class="sg__f-public">{muestra}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ESPACIADO ================= -->
+  <section class="contenedor sg__seccion" id="espaciado" aria-labelledby="h-esp">
+    <h2 id="h-esp">Espaciado</h2>
+    <div class="sg__espacios">
+      {espacios.map(([n, v]) => (
+        <div class="sg__espacio">
+          <span class="sg__token">space-{n} · {v}</span>
+          <span style={`inline-size:var(--space-${n})`}></span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ================= BOTONES ================= -->
+  <section class="contenedor sg__seccion" id="botones" aria-labelledby="h-bot">
+    <h2 id="h-bot">Botones</h2>
+    <div class="sg__estados">
+      <div class="sg__estado"><h4>primario</h4><Boton>Aliémonos</Boton></div>
+      <div class="sg__estado"><h4>secundario</h4><Boton variante="secundario">Únete</Boton></div>
+      <div class="sg__estado"><h4>deshabilitado</h4><Boton disabled>No disponible</Boton></div>
+      <div class="sg__estado"><h4>cargando</h4><Boton cargando>Enviando</Boton></div>
+      <div class="sg__estado"><h4>enlace con forma de botón</h4><Boton href="/aliados/">Ir a alianzas</Boton></div>
+    </div>
+
+    <div class="sg__nota">
+      <h3>Comprueba el foco con el teclado</h3>
+      <p>
+        Pulsa <kbd>Tab</kbd> hasta llegar a estos botones. El anillo de foco azul da
+        1,48:1 sobre el granate —invisible—, así que sobre relleno el anillo es
+        blanco. Es el fallo que la verificación automática atrapó en la Fase 4.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= FORMULARIOS ================= -->
+  <section class="contenedor sg__seccion" id="formularios" aria-labelledby="h-form">
+    <h2 id="h-form">Formularios</h2>
+    <div class="sg__estados">
+      <div><Campo id="sg-nombre" etiqueta="Nombre y apellido" requerido autocomplete="name" /></div>
+      <div><Campo id="sg-correo" etiqueta="Correo" tipo="email" requerido ayuda="Te responderemos aquí." autocomplete="email" inputmode="email" /></div>
+      <div><Campo id="sg-relleno" etiqueta="Organización" valor="Municipalidad de Yanahuara" /></div>
+      <div><Campo id="sg-error" etiqueta="Correo" tipo="email" requerido error="Escribe un correo válido, por ejemplo nombre@organizacion.pe" /></div>
+      <div><Campo id="sg-off" etiqueta="Campo deshabilitado" deshabilitado /></div>
+      <div><Campo id="sg-area" etiqueta="¿Cómo les gustaría colaborar?" textarea /></div>
+    </div>
+  </section>
+
+  <!-- ================= TARJETAS ================= -->
+  <section class="contenedor sg__seccion" id="tarjetas" aria-labelledby="h-tar">
+    <h2 id="h-tar">Tarjetas y chips</h2>
+    <div class="rejilla">
+      <Tarjeta
+        titulo="Tejiendo Sonrisas"
+        href="/proyectos/tejiendo-sonrisas/"
+        resumen="Campañas solidarias con comunidades de Arequipa."
+        eje="social"
+      />
+      <Tarjeta
+        titulo="Ccaytos Yachay"
+        href="/proyectos/ccaytos-yachay/"
+        resumen="Talleres y acompañamiento educativo para niños y jóvenes."
+        eje="educativo"
+      />
+      <Tarjeta
+        titulo="Un título que ocupa tres líneas para comprobar que las tarjetas siguen alineadas"
+        href="/proyectos/ecoreto/"
+        resumen="ECORETO: educación ambiental en colegios."
+        eje="ambiental"
+      />
+      <Tarjeta titulo="Tarjeta sin eje ni resumen" href="/noticias/" />
+    </div>
+  </section>
+
+  <!-- ================= CIFRAS ================= -->
+  <section class="contenedor sg__seccion" id="datos" aria-labelledby="h-dat">
+    <h2 id="h-dat">Cifras</h2>
+    <p class="prosa">
+      El valor final está siempre en el HTML: visible sin JS y legible por buscadores.
+      Una cifra sin período envejece y se vuelve falsa, así que el período es parte
+      del componente.
+    </p>
+    <div class="rejilla">
+      <Dato valor={120} etiqueta="Voluntarios activos" periodo="a diciembre de 2026" />
+      <Dato valor={3} etiqueta="Ejes de acción" periodo="desde 2021" />
+      <Dato etiqueta="Beneficiarios" />
+    </div>
+    <p class="texto-nota texto-suave">
+      La tercera muestra el estado «sin dato»: hoy ninguna cifra de Ccaytos tiene
+      respaldo documental (faltante nº 1). Los dos primeros valores son de ejemplo.
+    </p>
+  </section>
+
+  <!-- ================= FOTOS ================= -->
+  <section class="contenedor sg__seccion" id="fotos" aria-labelledby="h-fot">
+    <h2 id="h-fot">La paleta con fotos reales</h2>
+    <p class="prosa">
+      Lo único que puede obligar a ajustar los tokens. Las fotos son de celular y
+      documentales: el diseño tiene que funcionar con ellas, no contra ellas.
+    </p>
+    <div class="sg__fotos">
+      <img src="/fotos-muestra/foto-grupal.jpg" alt="" width="800" height="600" loading="lazy" />
+      <img src="/fotos-muestra/limpieza-voluntarios.jpg" alt="" width="800" height="600" loading="lazy" />
+      <img src="/fotos-muestra/corso.jpg" alt="" width="800" height="600" loading="lazy" />
+    </div>
+    <div class="sg__sobre-color" data-superficie="color">
+      <h4>Texto sobre superficie granate</h4>
+      <p>
+        Blanco sobre granate da 7,82:1. Pulsa <kbd>Tab</kbd> para ver el anillo de
+        foco inverso: <a href="#color" style="color:inherit">un enlace aquí dentro</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

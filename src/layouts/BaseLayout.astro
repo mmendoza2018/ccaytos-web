@@ -1,0 +1,57 @@
+---
+import Seo from '../components/seo/Seo.astro';
+import Cabecera from '../components/ui/Cabecera.astro';
+import PiePagina from '../components/ui/PiePagina.astro';
+import BarraCta from '../components/ui/BarraCta.astro';
+import site from '../data/site.json';
+import '../styles/index.css';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  jsonLd?: object | object[];
+  noindex?: boolean;
+  /** Oculta la barra de CTA: solo en /estilos/ y en las páginas de formulario,
+   *  donde el CTA ya está en el contenido. */
+  sinBarraCta?: boolean;
+}
+
+const { title, description, ogImage, jsonLd, noindex, sinBarraCta = false } =
+  Astro.props;
+---
+
+<!doctype html>
+<html lang={site.idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    {/* Solo la fuente del titular, que es candidata a LCP. Precargarlas todas
+        sería contraproducente. */}
+    <link
+      rel="preload"
+      href="/fuentes/fraunces-variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <Seo {title} {description} {ogImage} {jsonLd} {noindex} />
+  </head>
+
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+    <Cabecera />
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <PiePagina />
+
+    {!sinBarraCta && <BarraCta />}
+  </body>
+</html>

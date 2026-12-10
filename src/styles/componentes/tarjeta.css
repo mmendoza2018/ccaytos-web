@@ -1,0 +1,42 @@
+.tarjeta {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background-color: var(--color-base-fondo);
+  border: 1px solid var(--color-base-borde);
+  border-radius: var(--radius-md);
+  transition: box-shadow var(--motion-duracion-rapida) var(--motion-easing-salida);
+}
+
+.tarjeta:has(a:hover) { box-shadow: var(--shadow-md); }
+
+.tarjeta__media {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--color-base-fondo-alt);
+}
+.tarjeta__media img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.tarjeta__titulo {
+  font-size: var(--font-size-titulo-s);
+  line-height: var(--font-leading-titulo-s);
+}
+
+/* El enlace cubre la tarjeta entera, pero el área enfocable sigue siendo el enlace. */
+.tarjeta__enlace { text-decoration: none; color: inherit; }
+.tarjeta__enlace::after { content: ''; position: absolute; inset: 0; }
+
+.tarjeta__resumen { color: var(--color-base-texto-suave); }
+
+/* Tarjeta de eje: el color viene del eje, pero el nombre SIEMPRE está escrito. */
+.tarjeta--eje { border-inline-start: 6px solid var(--_eje, var(--color-accion-fondo)); }
+.tarjeta--eje[data-eje="social"]    { --_eje: var(--color-eje-social); }
+.tarjeta--eje[data-eje="educativo"] { --_eje: var(--color-eje-educativo); }
+.tarjeta--eje[data-eje="ambiental"] { --_eje: var(--color-eje-ambiental); }

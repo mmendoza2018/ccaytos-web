@@ -1,0 +1,30 @@
+---
+/**
+ * Cifra de impacto. El valor final SIEMPRE está en el HTML: visible sin JS y
+ * legible por buscadores. El contador de la Fase 9 solo lo anima desde ahí.
+ *
+ * Sin valor renderiza el estado "sin dato": hoy ninguna cifra de Ccaytos tiene
+ * respaldo (docs/03-contenido.md, faltante nº 1).
+ */
+interface Props {
+  valor?: number | null;
+  etiqueta: string;
+  periodo?: string;
+}
+const { valor = null, etiqueta, periodo } = Astro.props;
+const hayDato = valor !== null && valor !== undefined;
+---
+
+<div class:list={['dato', !hayDato && 'dato--sin-dato']}>
+  <span class="dato__valor cifra" data-valor={hayDato ? String(valor) : undefined}>
+    {hayDato ? valor : '—'}
+  </span>
+  <span class="dato__etiqueta">{etiqueta}</span>
+  {
+    periodo ? (
+      <span class="dato__periodo">{periodo}</span>
+    ) : (
+      <span class="dato__periodo">dato pendiente de respaldo</span>
+    )
+  }
+</div>

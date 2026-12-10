@@ -1,0 +1,25 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body { min-block-size: 100svb; -webkit-font-smoothing: antialiased; }
+
+img, picture, video, canvas, svg { display: block; max-inline-size: 100%; }
+
+input, button, textarea, select { font: inherit; color: inherit; }
+
+p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
+
+h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
+
+p, li { text-wrap: pretty; }
+
+ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+
+/* El `display:none` del navegador para [hidden] pierde contra cualquier clase que
+   declare display. Sin esto, un .campo__error[hidden] se sigue viendo. */
+[hidden] { display: none !important; }
+
+:target { scroll-margin-block-start: var(--layout-altura-cabecera); }

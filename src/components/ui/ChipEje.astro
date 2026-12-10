@@ -1,0 +1,12 @@
+---
+interface Props {
+  eje: 'social' | 'educativo' | 'ambiental';
+  href?: string;
+}
+const { eje, href } = Astro.props;
+
+const nombres = { social: 'Social', educativo: 'Educativo', ambiental: 'Ambiental' };
+const Etiqueta = href ? 'a' : 'span';
+---
+
+<Etiqueta class="chip" data-eje={eje} href={href}>{nombres[eje]}</Etiqueta>

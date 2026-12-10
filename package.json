@@ -3,8 +3,25 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Sitio web institucional de Ccaytos AQP — voluntariado juvenil de Arequipa",
+  "description": "Sitio web institucional de Ccaytos AQP - voluntariado juvenil de Arequipa",
   "scripts": {
-    "contraste": "node scripts/contraste.mjs"
+    "dev": "npm run tokens && astro dev",
+    "build": "npm run tokens && astro build",
+    "preview": "astro preview",
+    "tokens": "node scripts/tokens.mjs",
+    "contraste": "node scripts/contraste.mjs",
+    "fotos": "node scripts/fotos.mjs",
+    "fuentes": "node scripts/fuentes.mjs",
+    "verificar": "npm run contraste && npm run build"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.5.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.3.1",
+    "@fontsource-variable/public-sans": "^5.3.1",
+    "@fontsource/atkinson-hyperlegible": "^5.3.1"
   }
 }

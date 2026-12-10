@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { rutas, migasDe } from '../data/rutas.js';
+import { organizacion, paginaWeb, coleccion, migas } from '../data/jsonld.js';
+
+const ruta = '/voluntariado/';
+const d = rutas[ruta];
+
+const principal =
+  d.tipo === 'organizacion' ? organizacion
+  : d.tipo === 'coleccion'  ? coleccion(d.h1, ruta)
+  : paginaWeb(d.h1, ruta);
+
+const jsonLd = [principal, migas(migasDe(ruta))];
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  jsonLd={jsonLd}
+  noindex={d.noindex}
+>
+  <div class="contenedor seccion">
+    <h1>{d.h1}</h1>
+    <p class="texto-suave">
+      <!-- PENDIENTE(Miguel, sin-fecha): contenido de /voluntariado/ (plantilla formulario) -->
+      Contenido pendiente. Esta ruta existe con su SEO correcto desde la Fase 7;
+      se maqueta en la Fase 8.
+    </p>
+  </div>
+</BaseLayout>

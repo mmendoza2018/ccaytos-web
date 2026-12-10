@@ -3,10 +3,10 @@
 > **Este archivo se lee al empezar cualquier sesión.** Dice en qué fase estamos, qué
 > puertas están aprobadas y qué nos bloquea. Proceso completo: `.claude/PIPELINE.md`.
 
-- **Fase actual:** 7 — Base técnica (scaffold)
+- **Fase actual:** 5′ — Maqueta en código (esperando tu aprobación)
 - **Desde:** 2026-12-10
-- **Próxima acción:** `/wf:scaffold` — proyecto Astro, generador de tokens, layout con
-  SEO y las 17 rutas vacías. Es lo que permite renderizar la styleguide de la Fase 5′.
+- **Próxima acción:** revisar `http://localhost:4321/estilos/` con `npm run dev`.
+  Al aprobarla, empieza la Fase 8 (`/wf:build /nosotros/`).
 - **Orden de fases nuevo** (ADR-0003): `0 → 1 → 2 → 3 → 4 → 7 → 5′ → 8 → 6+9 → 10`.
 - Fases 0 y 1 cerradas en lo técnico; lo pendiente del cliente lo gestiona Miguel y no
   frena el diseño (ver más abajo).
@@ -20,9 +20,9 @@
 | 2 | IA / SEO | `docs/02-ia-sitemap.md` | 🔄 borrador desde el plan | — |
 | 3 | Contenido | `docs/03-contenido.md` | 🔄 faltantes identificados | — |
 | 4 | Design system | `docs/04-design-system.md` + `tokens/tokens.json` | ✅ 2026-12-10 · 25/25 contraste | TEC (pendiente CLI) |
-| 5′ | Maqueta en código | ruta `/estilos/` | ⬜ | — |
+| 5′ | Maqueta en código | `/estilos/` + `docs/05-maqueta.md` | 🔄 construida, **pendiente de tu aprobación** | — |
 | 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | ⬜ | — |
-| 7 | Base técnica | repo + deploy | ⬜ | — |
+| 7 | Base técnica | proyecto Astro + 17 rutas | ✅ 2026-12-10 · build limpio, 0 KB de JS | TEC |
 | 8 | Páginas | sitio navegable | ⬜ | — |
 | 10 | QA / lanzamiento | `docs/07-qa.md` | ⬜ | — |
 
@@ -51,6 +51,7 @@ y 6 avanzan sin ellos.
 | B | ~~Plan de Figma~~ | — | — | ✅ **resuelto por ADR-0002**: no se usa Figma |
 | C | **Cifras de impacto** — no se maquetan contadores sin dato respaldado | 8 | Miguel | ⚠️ abierto |
 | D | **Fotos del eje educativo** — solo hay 2 en todo el archivo | 8 | Miguel | ⚠️ abierto |
+| E | **Dominio** — `astro.config.mjs` usa `https://ccaytos.org` como marcador. Cambio de una línea | 10 | Miguel | 🔵 gestión externa |
 
 Ninguno frena el scaffold ni la styleguide. Ambos frenan rutas concretas de la Fase 8.
 
@@ -62,12 +63,37 @@ Ninguno frena el scaffold ni la styleguide. Ambos frenan rutas concretas de la F
 | [0002](adr/0002-diseno-en-codigo.md) | Diseñar en código con styleguide viva; se descarta Figma | 2026-12-10 |
 | [0003](adr/0003-reorden-fases.md) | Adelantar el scaffold antes de la maqueta; fusionar fases 6 y 9 | 2026-12-10 |
 
+El repositorio pasó a estar bajo **git** el 2026-12-10, antes de generar el scaffold.
+
 ## Historial
 
 ### 2026-12-09 — Método instalado
 Pipeline de 10 fases con puertas, skills, comandos `/wf:*` y plantillas instalados en
 `.claude/`. El documento de análisis original quedó en `docs/PLAN.md` como referencia
 histórica.
+
+### 2026-12-10 — Fases 7 y 5′: el sistema ya se ve en el navegador
+Proyecto **Astro 7.5** en la raíz, 17 rutas en pie (16 estáticas + 2 dinámicas), cada
+una con su `title`, `description`, canonical absoluto y JSON-LD de la Fase 2. El
+componente `<Seo>` **rompe el build** si falta título o descripción.
+
+`tokens.css` se genera desde `tokens.json` y el generador **falla** si un alias no
+existe (probado). Fuentes auto-hospedadas, nada desde un CDN. 46 fotos normalizadas
+(5 colisiones de nombre resueltas).
+
+**El sitio envía 0 archivos JavaScript al navegador.** Cero valores literales de color
+en los componentes.
+
+Styleguide en `/estilos/`: la puerta de diseño que sustituye a Figma. Importa los
+componentes reales y calcula los 25 ratios de contraste en tiempo de build.
+
+Tres bugs que encontró construirla, detallados en `docs/05-maqueta.md`: el icono de
+error visible en campos sin error (`[hidden]` perdía contra `display:flex`), la barra
+de CTA tapando 15 px del final de cada página, y la **ausencia total de navegación en
+móvil** — resuelta con `<details>` nativo, 0 KB.
+
+Mejora del método: `.claude/skills/web-build/references/astro.md` documentaba la API
+de colecciones anterior a Astro 5. Corregida y fechada contra Astro 7.5.
 
 ### 2026-12-10 — Fase 4 cerrada: design system
 Paleta **extraída del logo**, no inventada: granate `#9E2024`, oro `#B48340`, marrón

@@ -1,0 +1,19 @@
+/* Orden de capas: lo de abajo gana. `motion` es la última para poder apagarla entera
+   bajo prefers-reduced-motion sin pelear con especificidad. */
+@layer reset, base, layout, componentes, utilidades, motion;
+
+@import url('./tokens.css');      /* GENERADO desde tokens/tokens.json */
+@import url('./reset.css')       layer(reset);
+@import url('./base.css')        layer(base);
+@import url('./layout.css')      layer(layout);
+@import url('./componentes/boton.css') layer(componentes);
+@import url('./componentes/cabecera.css') layer(componentes);
+@import url('./componentes/barra-cta.css') layer(componentes);
+@import url('./componentes/menu-movil.css') layer(componentes);
+@import url('./componentes/pie.css') layer(componentes);
+@import url('./componentes/tarjeta.css') layer(componentes);
+@import url('./componentes/chip.css') layer(componentes);
+@import url('./componentes/campo.css') layer(componentes);
+@import url('./componentes/dato.css') layer(componentes);
+@import url('./utilidades.css')  layer(utilidades);
+@import url('./motion.css')      layer(motion);

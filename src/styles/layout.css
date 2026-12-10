@@ -1,0 +1,40 @@
+.contenedor {
+  inline-size: min(100% - (var(--layout-gutter) * 2), var(--layout-ancho-contenido));
+  margin-inline: auto;
+}
+
+/* Columna de texto largo: 60-75 caracteres por línea. */
+.prosa {
+  inline-size: min(100%, var(--layout-ancho-texto));
+}
+.prosa > * + * { margin-block-start: var(--space-4); }
+.prosa > * + :is(h2, h3) { margin-block-start: var(--space-12); }
+
+.seccion {
+  padding-block: var(--space-16);
+}
+.seccion--alt {
+  background-color: var(--color-base-fondo-alt);
+}
+
+.pila > * + * { margin-block-start: var(--space-6); }
+
+.grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.rejilla {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+
+/* El contenido principal reserva el espacio de la barra de CTA fija en móvil:
+   si no, tapa el final de cada página. */
+main { padding-block-end: calc(var(--layout-altura-barra-movil) + env(safe-area-inset-bottom, 0px)); }
+@media (width >= 48rem) {
+  main { padding-block-end: 0; }
+}

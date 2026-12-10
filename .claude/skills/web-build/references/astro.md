@@ -192,53 +192,61 @@ export const migas = (items) => ({
 
 ## Colecciones de contenido
 
+> **Verificado contra Astro 7.5 el 2026-12-10.** La API cambió en Astro 5: el archivo
+> es `src/content.config.ts` (no `src/content/config.ts`), se usa `loader` con
+> `glob()` (no `type: 'content'`), `z` se importa de `astro/zod`, y se renderiza con
+> `render(entrada)` (no `entrada.render()`). Comprobar la versión antes de copiar esto.
+
 ```ts
-// src/content/config.ts
-import { defineCollection, z } from 'astro:content';
+// src/content.config.ts
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const noticias = defineCollection({
-  type: 'content',
+  loader: glob({ pattern: '**/*.md', base: './src/content/noticias' }),
   schema: ({ image }) => z.object({
     titulo: z.string().max(80),
     resumen: z.string().max(155),
-    fecha: z.date(),
-    actualizada: z.date().optional(),
-    portada: image(),
-    portadaAlt: z.string().min(10, 'El alt debe describir la escena'),
+    fecha: z.coerce.date(),
+    portada: image().optional(),
+    portadaAlt: z.string()
+      .min(15, 'El alt debe describir la escena, no repetir el título')
+      .optional(),
     categoria: z.enum(['campania', 'convocatoria', 'logro', 'alianza']),
     borrador: z.boolean().default(false),
   }),
 });
 
-const proyectos = defineCollection({
-  type: 'content',
-  schema: z.object({
-    nombre: z.string(),
-    eje: z.enum(['social', 'educativo', 'ambiental']),
-    resumen: z.string().max(155),
-    desde: z.number().int(),
-    estado: z.enum(['activo', 'concluido', 'planificado']),
-    indicadores: z.array(z.object({
-      etiqueta: z.string(), valor: z.number(), periodo: z.string(),
-    })).default([]),
-    orden: z.number().default(99),
-  }),
-});
-
-export const collections = { noticias, proyectos };
+export const collections = { noticias };
 ```
 
-Dos decisiones que ahorran problemas: `portadaAlt` obligatorio con mínimo de
-longitud (fuerza un alt real), y `periodo` obligatorio en cada indicador (una cifra
-sin período envejece y se vuelve falsa).
+Dos validaciones que ahorran problemas reales: `portadaAlt` con **longitud mínima**
+(fuerza un alt que describa la escena, no "foto") y, en indicadores, `periodo`
+obligatorio — una cifra sin período envejece y se vuelve falsa sin que nadie la toque.
 
-Filtrar borradores en producción:
+Consultar y renderizar:
 
 ```astro
-const entradas = (await getCollection('noticias', ({ data }) =>
-  import.meta.env.PROD ? !data.borrador : true
-)).sort((a, b) => b.data.fecha - a.data.fecha);
+---
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entradas = await getCollection('noticias', ({ data }) =>
+    import.meta.env.PROD ? !data.borrador : true
+  );
+  return entradas.map((e) => ({ params: { slug: e.id }, props: { entrada: e } }));
+}
+
+const { entrada } = Astro.props;
+const { Content } = await render(entrada);   // no entrada.render()
+---
+<Content />
 ```
+
+Una colección vacía solo emite un aviso en el build, no un error. Eso permite crear
+las rutas dinámicas antes de que exista contenido, y obliga a que los listados
+tengan su **estado vacío** diseñado desde el principio.
 
 ## Auditoría de pendientes — `scripts/pendientes.mjs`
 

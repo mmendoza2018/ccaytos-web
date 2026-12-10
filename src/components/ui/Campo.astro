@@ -1,0 +1,80 @@
+---
+/**
+ * Campo de formulario con etiqueta visible (nunca el placeholder como etiqueta),
+ * y ayuda y error asociados por aria-describedby.
+ */
+interface Props {
+  id: string;
+  etiqueta: string;
+  tipo?: string;
+  requerido?: boolean;
+  ayuda?: string;
+  error?: string;
+  valor?: string;
+  deshabilitado?: boolean;
+  autocomplete?: string;
+  inputmode?: string;
+  textarea?: boolean;
+}
+
+const {
+  id,
+  etiqueta,
+  tipo = 'text',
+  requerido = false,
+  ayuda,
+  error,
+  valor,
+  deshabilitado = false,
+  autocomplete,
+  inputmode,
+  textarea = false,
+} = Astro.props;
+
+const idAyuda = ayuda ? `${id}-ayuda` : undefined;
+const idError = `${id}-error`;
+const describedby =
+  [idAyuda, error ? idError : undefined].filter(Boolean).join(' ') || undefined;
+---
+
+<div class="campo">
+  <label class="campo__etiqueta" for={id}>
+    {etiqueta}
+    {requerido && <abbr title="obligatorio">*</abbr>}
+  </label>
+
+  {ayuda && <p class="campo__ayuda" id={idAyuda}>{ayuda}</p>}
+
+  {
+    textarea ? (
+      <textarea
+        class="campo__control"
+        id={id}
+        name={id}
+        rows="4"
+        maxlength="4000"
+        required={requerido}
+        disabled={deshabilitado}
+        aria-invalid={error ? 'true' : undefined}
+        aria-describedby={describedby}
+        set:text={valor}
+      />
+    ) : (
+      <input
+        class="campo__control"
+        id={id}
+        name={id}
+        type={tipo}
+        value={valor}
+        required={requerido}
+        disabled={deshabilitado}
+        autocomplete={autocomplete}
+        inputmode={inputmode}
+        aria-invalid={error ? 'true' : undefined}
+        aria-describedby={describedby}
+      />
+    )
+  }
+
+  <p class="campo__error" id={idError} hidden={!error}>{error}</p>
+</div>

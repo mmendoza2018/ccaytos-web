@@ -1,0 +1,43 @@
+---
+import Boton from './Boton.astro';
+import MenuMovil from './MenuMovil.astro';
+import site from '../../data/site.json';
+
+const actual = Astro.url.pathname;
+const enlaces = [
+  { texto: 'Nosotros', ruta: '/nosotros/' },
+  { texto: 'Ejes', ruta: '/ejes/' },
+  { texto: 'Impacto', ruta: '/impacto/' },
+  { texto: 'Noticias', ruta: '/noticias/' },
+  { texto: 'Contacto', ruta: '/contacto/' },
+];
+---
+
+<header class="cabecera">
+  <div class="contenedor cabecera__fila">
+    <a class="cabecera__marca" href="/">
+      {site.nombre}
+    </a>
+
+    <nav class="cabecera__nav" aria-label="Principal">
+      {enlaces.map(({ texto, ruta }) => (
+        <a
+          class="cabecera__enlace"
+          href={ruta}
+          aria-current={actual === ruta ? 'page' : undefined}
+        >
+          {texto}
+        </a>
+      ))}
+    </nav>
+
+    <MenuMovil enlaces={enlaces} actual={actual} />
+
+    <div class="cabecera__acciones">
+      <Boton href={site.ctaSecundario.ruta} variante="secundario">
+        {site.ctaSecundario.texto}
+      </Boton>
+      <Boton href={site.ctaPrimario.ruta}>{site.ctaPrimario.texto}</Boton>
+    </div>
+  </div>
+</header>

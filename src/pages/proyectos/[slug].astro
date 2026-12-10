@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChipEje from '../../components/ui/ChipEje.astro';
+import Dato from '../../components/ui/Dato.astro';
+import { migas } from '../../data/jsonld.js';
+import site from '../../data/site.json';
+
+export async function getStaticPaths() {
+  const entradas = await getCollection('proyectos');
+  return entradas.map((entrada) => ({ params: { slug: entrada.id }, props: { entrada } }));
+}
+
+const { entrada } = Astro.props;
+const { Content } = await render(entrada);
+const ruta = `/proyectos/${entrada.id}/`;
+
+const proyecto = {
+  '@context': 'https://schema.org',
+  '@type': 'Project',
+  name: entrada.data.nombre,
+  description: entrada.data.resumen,
+  foundingDate: String(entrada.data.desde),
+  parentOrganization: { '@type': site.tipoSchema, name: site.nombre },
+};
+
+const migasItems = [
+  { nombre: 'Inicio', ruta: '/' },
+  { nombre: 'Ejes', ruta: '/ejes/' },
+  { nombre: entrada.data.nombre, ruta },
+];
+---
+
+<BaseLayout
+  title={`${entrada.data.nombre} · ${site.nombre}`}
+  description={entrada.data.resumen}
+  jsonLd={[proyecto, migas(migasItems)]}
+>
+  <article class="contenedor seccion">
+    <ChipEje eje={entrada.data.eje} href={`/ejes/${entrada.data.eje}/`} />
+    <h1>{entrada.data.nombre}</h1>
+    <p class="texto-suave">Desde {entrada.data.desde} · {entrada.data.estado}</p>
+
+    <div class="prosa">
+      <Content />
+    </div>
+
+    {entrada.data.indicadores.length > 0 && (
+      <section class="rejilla" aria-labelledby="indicadores">
+        <h2 id="indicadores" class="solo-lectores">Indicadores</h2>
+        {entrada.data.indicadores.map((i) => (
+          <Dato valor={i.valor} etiqueta={i.etiqueta} periodo={i.periodo} />
+        ))}
+      </section>
+    )}
+  </article>
+</BaseLayout>

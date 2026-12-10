@@ -1,0 +1,16 @@
+/* Última capa a propósito: se puede apagar entera sin pelear con especificidad.
+   Los efectos de scroll llegan en la Fase 6+9; aquí solo lo transversal. */
+
+@view-transition { navigation: auto; }
+
+/* Regla dura del proyecto: el contenido se lee siempre sin animación. */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

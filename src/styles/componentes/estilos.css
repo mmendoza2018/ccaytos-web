@@ -1,0 +1,76 @@
+/* Estilos propios de la página /estilos/ (la styleguide).
+   No se usan en el sitio: solo sirven para presentar el sistema. */
+
+.sg__indice {
+  position: sticky;
+  inset-block-start: var(--layout-altura-cabecera);
+  background-color: var(--color-base-fondo);
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--color-base-borde);
+  z-index: 40;
+}
+
+.sg__seccion { padding-block: var(--space-16); border-block-start: 1px solid var(--color-base-borde); }
+.sg__seccion > * + * { margin-block-start: var(--space-6); }
+
+.sg__nota {
+  padding: var(--space-4);
+  border-inline-start: 4px solid var(--color-adorno-oro);
+  background-color: var(--color-base-fondo-alt);
+  border-radius: var(--radius-sm);
+}
+
+/* --- paleta --- */
+.sg__paleta { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); }
+
+.sg__color {
+  border: 1px solid var(--color-base-borde);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.sg__muestra {
+  display: grid;
+  place-items: center;
+  min-block-size: 5.5rem;
+  padding: var(--space-3);
+  font-weight: var(--font-weight-fuerte);
+  text-align: center;
+}
+.sg__color-meta { padding: var(--space-3); display: grid; gap: var(--space-1); font-size: var(--font-size-nota); }
+.sg__token { font-family: ui-monospace, monospace; }
+
+.sg__ratio { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: var(--font-weight-fuerte); }
+.sg__ratio[data-ok="si"]::before { content: 'OK'; color: var(--color-eje-ambiental); }
+.sg__ratio[data-ok="no"]::before { content: 'FALLA'; color: var(--color-accion-enlace); }
+
+/* --- tipografía --- */
+.sg__tipo + .sg__tipo { margin-block-start: var(--space-8); padding-block-start: var(--space-8); border-block-start: 1px dashed var(--color-base-borde); }
+.sg__tipo-meta { font-family: ui-monospace, monospace; font-size: var(--font-size-nota); color: var(--color-base-texto-suave); }
+
+.sg__familia { display: grid; gap: var(--space-4); }
+.sg__familia > div { padding: var(--space-4); border: 1px solid var(--color-base-borde); border-radius: var(--radius-md); }
+.sg__familia h3 { font-family: inherit; font-size: var(--font-size-nota); text-transform: uppercase; letter-spacing: var(--font-tracking-amplio); color: var(--color-base-texto-suave); margin-block-end: var(--space-2); }
+.sg__f-fraunces { font-family: 'Fraunces', serif; }
+.sg__f-atkinson { font-family: 'Atkinson Hyperlegible', sans-serif; }
+.sg__f-public   { font-family: 'Public Sans', sans-serif; }
+
+/* --- espaciado --- */
+.sg__espacios { display: grid; gap: var(--space-2); }
+.sg__espacio { display: grid; grid-template-columns: 5rem 1fr; gap: var(--space-4); align-items: center; font-size: var(--font-size-nota); }
+.sg__espacio span:last-child { block-size: 1rem; background-color: var(--color-adorno-oro); border-radius: var(--radius-sm); }
+
+/* --- estados de componentes --- */
+.sg__estados { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+.sg__estado { display: grid; gap: var(--space-2); justify-items: start; }
+.sg__estado > h4 { font-family: ui-monospace, monospace; font-size: var(--font-size-nota); font-weight: var(--font-weight-normal); color: var(--color-base-texto-suave); letter-spacing: 0; }
+
+.sg__sobre-color {
+  padding: var(--space-6);
+  background-color: var(--color-accion-fondo);
+  border-radius: var(--radius-md);
+}
+.sg__sobre-color h4, .sg__sobre-color p { color: var(--color-accion-texto); }
+
+/* --- fotos --- */
+.sg__fotos { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
+.sg__fotos img { border-radius: var(--radius-md); aspect-ratio: 4 / 3; object-fit: cover; inline-size: 100%; }

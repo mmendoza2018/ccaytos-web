@@ -1,0 +1,29 @@
+---
+/**
+ * Navegación en móvil. <details>/<summary> nativo: 0 KB de JS, funciona con teclado
+ * y sin JavaScript. En escritorio se oculta y manda .cabecera__nav.
+ */
+interface Props {
+  enlaces: { texto: string; ruta: string }[];
+  actual: string;
+}
+const { enlaces, actual } = Astro.props;
+---
+
+<details class="menu-movil">
+  <summary class="menu-movil__boton">
+    <span class="menu-movil__icono" aria-hidden="true"></span>
+    <span class="menu-movil__abrir">Menú</span>
+    <span class="menu-movil__cerrar">Cerrar</span>
+  </summary>
+
+  <nav class="menu-movil__panel" aria-label="Principal (móvil)">
+    {
+      enlaces.map(({ texto, ruta }) => (
+        <a href={ruta} aria-current={actual === ruta ? 'page' : undefined}>
+          {texto}
+        </a>
+      ))
+    }
+  </nav>
+</details>

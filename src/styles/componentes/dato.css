@@ -1,0 +1,24 @@
+.dato { display: grid; gap: var(--space-1); }
+
+.dato__valor {
+  font-family: var(--font-family-titulo);
+  font-size: var(--font-size-titulo-l);
+  line-height: var(--font-leading-titulo-l);
+  font-weight: var(--font-weight-fuerte);
+  color: var(--color-accion-enlace);
+  font-variant-numeric: tabular-nums;   /* evita que el layout salte al animar */
+  min-inline-size: 3ch;
+}
+
+.dato__etiqueta { font-weight: var(--font-weight-media); }
+
+/* Una cifra sin período envejece y se vuelve falsa sin que nadie la toque. */
+.dato__periodo {
+  color: var(--color-base-texto-suave);
+  font-size: var(--font-size-nota);
+}
+
+.dato--sin-dato .dato__valor {
+  color: var(--color-base-texto-suave);
+  font-size: var(--font-size-titulo-m);
+}

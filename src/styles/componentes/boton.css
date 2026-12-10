@@ -1,0 +1,60 @@
+.boton {
+  --_fondo: var(--color-accion-fondo);
+  --_texto: var(--color-accion-texto);
+  --_borde: var(--color-accion-fondo);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;          /* objetivo táctil AA: 44px */
+  padding: var(--space-3) var(--space-6);
+  border: 2px solid var(--_borde);
+  border-radius: var(--radius-pill);
+  background-color: var(--_fondo);
+  color: var(--_texto);
+  font-weight: var(--font-weight-fuerte);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--motion-duracion-rapida) var(--motion-easing-salida),
+              color var(--motion-duracion-rapida) var(--motion-easing-salida);
+}
+
+.boton:hover { background-color: var(--color-marca-marron); border-color: var(--color-marca-marron); }
+
+/* El azul de foco no contrasta sobre el granate (1.48:1). Sobre relleno, anillo blanco. */
+.boton--primario:focus-visible { outline-color: var(--color-foco-inverso); outline-offset: -6px; }
+
+.boton--secundario {
+  --_fondo: transparent;
+  --_texto: var(--color-accion-enlace);
+  --_borde: var(--color-accion-fondo);
+}
+.boton--secundario:hover { --_fondo: var(--color-accion-fondo); --_texto: var(--color-accion-texto); }
+
+.boton:active { transform: translateY(1px); }
+
+.boton[disabled],
+.boton[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.boton[data-cargando] { cursor: progress; }
+.boton[data-cargando] .boton__spinner {
+  inline-size: 1em;
+  block-size: 1em;
+  border: 2px solid currentColor;
+  border-block-start-color: transparent;
+  border-radius: var(--radius-pill);
+  animation: boton-girar var(--motion-duracion-lenta) linear infinite;
+}
+
+@keyframes boton-girar { to { rotate: 1turn; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .boton[data-cargando] .boton__spinner { animation: none; opacity: 0.6; }
+}

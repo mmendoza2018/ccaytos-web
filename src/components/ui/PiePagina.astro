@@ -1,0 +1,50 @@
+---
+import site from '../../data/site.json';
+
+const secciones = [
+  { titulo: 'La organización', enlaces: [
+    { texto: 'Quiénes somos', ruta: '/nosotros/' },
+    { texto: 'Nuestro impacto', ruta: '/impacto/' },
+    { texto: 'Transparencia', ruta: '/transparencia/' },
+  ]},
+  { titulo: 'Qué hacemos', enlaces: site.ejes.map((e) => ({
+    texto: e.nombre, ruta: `/ejes/${e.slug}/`,
+  }))},
+  { titulo: 'Participa', enlaces: [
+    { texto: site.ctaSecundario.texto, ruta: site.ctaSecundario.ruta },
+    { texto: site.ctaPrimario.texto, ruta: site.ctaPrimario.ruta },
+    { texto: 'Dona', ruta: '/dona/' },
+  ]},
+];
+const anio = new Date().getFullYear();
+---
+
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__rejilla">
+      {secciones.map((s) => (
+        <nav aria-label={s.titulo}>
+          <h2 class="pie__titulo">{s.titulo}</h2>
+          <ul class="pie__lista" role="list">
+            {s.enlaces.map((e) => (
+              <li><a href={e.ruta}>{e.texto}</a></li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+
+      <div>
+        <h2 class="pie__titulo">Contacto</h2>
+        <ul class="pie__lista" role="list">
+          <li><a href="/contacto/">Escríbenos</a></li>
+          {/* PENDIENTE(Miguel, sin-fecha): correo, WhatsApp y redes oficiales */}
+        </ul>
+      </div>
+    </div>
+
+    <p class="pie__legal">
+      © {anio} {site.nombre} · Arequipa, Perú ·
+      <a href="/privacidad/">Aviso de privacidad</a>
+    </p>
+  </div>
+</footer>

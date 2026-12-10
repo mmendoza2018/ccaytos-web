@@ -1,0 +1,27 @@
+/* Visible para lectores de pantalla, no para la vista. */
+.solo-lectores {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Primer elemento enfocable de cada página. */
+.saltar {
+  position: absolute;
+  inset-block-start: var(--space-2);
+  inset-inline-start: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background-color: var(--color-accion-fondo);
+  color: var(--color-accion-texto);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+}
+.saltar:focus-visible { transform: none; }
+
+.texto-suave { color: var(--color-base-texto-suave); }
+.texto-nota  { font-size: var(--font-size-nota); line-height: var(--font-leading-nota); }
+.cifra       { font-variant-numeric: tabular-nums; }

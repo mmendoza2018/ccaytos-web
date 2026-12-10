@@ -1,0 +1,46 @@
+.campo { display: grid; gap: var(--space-2); }
+
+.campo__etiqueta { font-weight: var(--font-weight-media); }
+.campo__etiqueta abbr { color: var(--color-accion-enlace); text-decoration: none; }
+
+.campo__control {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: var(--space-3);
+  background-color: var(--color-base-fondo);
+  border: 2px solid var(--color-base-texto-suave);  /* 6.21:1 contra el fondo */
+  border-radius: var(--radius-sm);
+  color: var(--color-base-texto);
+}
+
+.campo__control::placeholder { color: var(--color-base-texto-suave); opacity: 1; }
+.campo__control:hover { border-color: var(--color-base-texto); }
+
+.campo__control[aria-invalid="true"] {
+  border-color: var(--color-accion-fondo);
+  border-width: 3px;
+}
+
+.campo__control[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  background-color: var(--color-base-fondo-alt);
+}
+
+textarea.campo__control { min-block-size: 6rem; resize: vertical; }
+
+/* El error se describe en texto, nunca solo con color. */
+.campo__error {
+  display: flex;
+  gap: var(--space-2);
+  align-items: start;
+  color: var(--color-accion-enlace);
+  font-size: var(--font-size-nota);
+  font-weight: var(--font-weight-media);
+}
+.campo__error::before { content: '\26A0'; }
+
+.campo__ayuda {
+  color: var(--color-base-texto-suave);
+  font-size: var(--font-size-nota);
+}

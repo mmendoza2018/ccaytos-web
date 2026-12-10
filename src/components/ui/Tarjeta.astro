@@ -1,0 +1,18 @@
+---
+interface Props {
+  titulo: string;
+  href: string;
+  resumen?: string;
+  eje?: 'social' | 'educativo' | 'ambiental';
+}
+const { titulo, href, resumen, eje } = Astro.props;
+---
+
+<article class:list={['tarjeta', eje && 'tarjeta--eje']} data-eje={eje}>
+  <slot name="media" />
+  <h3 class="tarjeta__titulo">
+    <a class="tarjeta__enlace" href={href}>{titulo}</a>
+  </h3>
+  {resumen && <p class="tarjeta__resumen">{resumen}</p>}
+  <slot />
+</article>

@@ -1,0 +1,23 @@
+{
+  "_nota": "Refleja cliente.yml. Ningún dato del cliente se escribe en una página: todo sale de aquí. Los PENDIENTE son bloqueos reales (ver docs/ESTADO.md).",
+  "nombre": "Ccaytos AQP",
+  "nombreCorto": "Ccaytos",
+  "tipoSchema": "NGO",
+  "url": "https://ccaytos.org",
+  "descripcion": "Voluntariado juvenil de Arequipa. Tejemos proyectos sociales, educativos y ambientales desde 2021.",
+  "lema": "Un hilo es frágil. Muchos hilos son fuerza.",
+  "idioma": "es-PE",
+  "localeOG": "es_PE",
+  "fundacion": "2021-12-21",
+  "areaServed": "Arequipa, Perú",
+  "correo": "PENDIENTE",
+  "whatsapp": "PENDIENTE",
+  "redes": {},
+  "ctaPrimario":   { "texto": "Aliémonos", "ruta": "/aliados/" },
+  "ctaSecundario": { "texto": "Únete como voluntario", "ruta": "/voluntariado/" },
+  "ejes": [
+    { "slug": "social",    "nombre": "Social",    "descripcion": "Campañas solidarias y acompañamiento a comunidades de Arequipa." },
+    { "slug": "educativo", "nombre": "Educativo", "descripcion": "Talleres y acompañamiento para niños y jóvenes." },
+    { "slug": "ambiental", "nombre": "Ambiental", "descripcion": "Jornadas de limpieza y educación ambiental." }
+  ]
+}
