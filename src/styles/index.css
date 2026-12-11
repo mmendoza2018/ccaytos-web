@@ -16,6 +16,7 @@
 @import url('./componentes/form.css') layer(componentes);
 @import url('./componentes/pila.css') layer(componentes);
 @import url('./componentes/hero.css') layer(componentes);
+@import url('./componentes/legal.css') layer(componentes);
 @import url('./componentes/banco.css') layer(componentes);
 @import url('./componentes/barra-cta.css') layer(componentes);
 @import url('./componentes/menu-movil.css') layer(componentes);

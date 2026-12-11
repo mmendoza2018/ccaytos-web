@@ -1,31 +1,150 @@
 ---
+/**
+ * Aviso de privacidad. Obligatorio: los tres formularios del sitio recogen datos
+ * personales.
+ *
+ * Redactado a partir de lo que el sitio HACE de verdad, no de una plantilla
+ * genérica. Si cambia el tratamiento (se añade analítica, cambia el destino de los
+ * envíos), este texto hay que actualizarlo.
+ *
+ * NO es un documento revisado por un abogado. Antes de publicar debería verlo
+ * alguien con criterio legal, sobre todo el plazo de conservación y el canal para
+ * ejercer derechos.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import TituloLineas from '../components/ui/TituloLineas.astro';
+import Pendiente from '../components/ui/Pendiente.astro';
 import { rutas, migasDe } from '../data/rutas.js';
-import { organizacion, paginaWeb, coleccion, migas } from '../data/jsonld.js';
+import { paginaWeb, migas } from '../data/jsonld.js';
+import site from '../data/site.json';
 
 const ruta = '/privacidad/';
 const d = rutas[ruta];
 
-const principal =
-  d.tipo === 'organizacion' ? organizacion
-  : d.tipo === 'coleccion'  ? coleccion(d.h1, ruta)
-  : paginaWeb(d.h1, ruta);
+const pendiente = (v) => !v || String(v).startsWith('PENDIENTE');
+const hayCorreo = !pendiente(site.correo);
 
-const jsonLd = [principal, migas(migasDe(ruta))];
+const actualizado = '10 de diciembre de 2026';
 ---
 
 <BaseLayout
   title={d.title}
   description={d.description}
-  jsonLd={jsonLd}
-  noindex={d.noindex}
+  jsonLd={[paginaWeb(d.h1, ruta), migas(migasDe(ruta))]}
 >
   <div class="contenedor seccion">
-    <h1>{d.h1}</h1>
-    <p class="texto-suave">
-      <!-- PENDIENTE(fase-8): contenido de /privacidad/ (plantilla legal) -->
-      Contenido pendiente. Esta ruta existe con su SEO correcto desde la Fase 7;
-      se maqueta en la Fase 8.
-    </p>
+    <TituloLineas como="h1" lineas={['Aviso de', 'privacidad']} />
+    <p class="texto-nota texto-suave">Última actualización: {actualizado}</p>
+
+    <div class="prosa legal">
+      <p>
+        En {site.nombre} tratamos los datos que nos dejas con un único fin:
+        responderte. Este aviso explica qué recogemos, para qué, quién lo ve y cómo
+        puedes pedirnos que lo borremos.
+      </p>
+
+      <h2>Quién es responsable</h2>
+      <p>
+        {site.nombre}, organización juvenil de voluntariado con ámbito de intervención
+        en {site.areaServed}.
+      </p>
+
+      <h2>Qué datos recogemos</h2>
+      <p>Solo los que escribes tú en alguno de nuestros tres formularios:</p>
+      <ul>
+        <li>
+          <strong>Formulario de alianzas:</strong> nombre de la institución o empresa,
+          nombre y cargo de la persona de contacto, correo electrónico, número de
+          contacto, tipo de colaboración y la descripción de la propuesta.
+        </li>
+        <li>
+          <strong>Formulario de voluntariado:</strong> nombre y apellido, correo
+          electrónico, número de contacto, ocupación, eje de interés, disponibilidad y
+          tu motivación.
+        </li>
+        <li>
+          <strong>Formulario de contacto:</strong> nombre y apellido, correo
+          electrónico, motivo y tu mensaje.
+        </li>
+      </ul>
+      <p>
+        No recogemos nada más. El sitio <strong>no usa cookies</strong> ni
+        herramientas de seguimiento, y no hay publicidad ni perfilado.
+      </p>
+
+      <h2>Para qué los usamos</h2>
+      <p>
+        Únicamente para ponernos en contacto contigo y dar seguimiento a lo que nos
+        escribes. No los usamos para enviarte comunicaciones que no hayas pedido, no
+        los vendemos y no los cedemos a terceros con fines comerciales.
+      </p>
+
+      <h2>Dónde se guardan y quién los ve</h2>
+      <p>
+        Los envíos llegan a una hoja de cálculo de Google que administra
+        {' '}{site.nombre}. Solo accede a ella el equipo de la organización encargado
+        de responder. Google actúa como proveedor del servicio de almacenamiento y
+        puede alojar la información en servidores fuera del Perú.
+      </p>
+
+      <h2>Cuánto tiempo los conservamos</h2>
+      {/* PENDIENTE(Miguel, 2027-01-15): decidir y escribir el plazo de conservación.
+          Es el punto que más se improvisa y el que un auditor mira primero. */}
+      <Pendiente
+        que="El plazo de conservación de los datos. Hay que decidir cuánto tiempo se guardan los envíos de cada formulario y qué se hace al cumplirse. Es el punto que más se improvisa y el primero que miraría un auditor."
+        dueno="Miguel"
+        fecha="2027-01-15"
+      />
+
+      <h2>Tus derechos</h2>
+      <p>
+        Puedes pedirnos en cualquier momento acceder a tus datos, corregirlos,
+        actualizarlos o eliminarlos, así como oponerte a que los tratemos, conforme a
+        la Ley N.º 29733 de Protección de Datos Personales del Perú y su reglamento.
+      </p>
+      {
+        hayCorreo ? (
+          <p>
+            Para ejercerlos escríbenos a <a href={`mailto:${site.correo}`}>{site.correo}</a>{' '}
+            indicando qué quieres que hagamos. Te responderemos en un plazo razonable.
+          </p>
+        ) : (
+          <>
+            {/* PENDIENTE(Miguel, 2027-01-15): correo institucional para ejercer
+                derechos. Sin un canal, el aviso no se sostiene. */}
+            <Pendiente
+              que="El correo institucional al que escribir para ejercer los derechos de acceso, rectificación y eliminación. Sin un canal de contacto real este aviso no se sostiene y no debería publicarse."
+              dueno="Miguel"
+              fecha="2027-01-15"
+            />
+          </>
+        )
+      }
+
+      <h2>Menores de edad</h2>
+      <p>
+        Nuestros formularios están pensados para personas mayores de edad y para
+        representantes de instituciones. Si eres menor, pide a tu madre, padre o
+        tutor que escriba por ti.
+      </p>
+      <p>
+        En las fotografías publicadas en este sitio en las que aparecen personas
+        identificables contamos con su autorización, y con la del tutor cuando se
+        trata de menores.
+      </p>
+
+      <h2>Seguridad</h2>
+      <p>
+        Los formularios se envían cifrados mediante HTTPS y cuentan con medidas
+        antispam. Ningún sistema es infalible: si detectamos un incidente que afecte a
+        tus datos, te lo comunicaremos.
+      </p>
+
+      <h2>Cambios en este aviso</h2>
+      <p>
+        Si cambiamos cómo tratamos los datos —por ejemplo, si en el futuro añadimos
+        analítica— actualizaremos este texto y su fecha.
+      </p>
+    </div>
   </div>
 </BaseLayout>

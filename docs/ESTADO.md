@@ -5,8 +5,9 @@
 
 - **Fase actual:** 8 — Páginas (1 de 16 maquetada)
 - **Desde:** 2026-12-10
-- **Próxima acción:** desbloquear el **endpoint de formularios** (bloqueo F) para que
-  el MVP sea funcional, o seguir con `/dona/`, `/impacto/` y `/transparencia/`. — el documento guía §2 trae los 3 ejes con
+- **Próxima acción:** desbloquear el **endpoint de formularios** (bloqueo F). Todo lo
+  que no depende de terceros está hecho salvo `/noticias/`, `/galeria/`, `/dona/`,
+  `/impacto/` y `/transparencia/`, que necesitan contenido del cliente. — el documento guía §2 trae los 3 ejes con
   todos sus proyectos (Tejiendo Sonrisas, Mochilas Solidarias, ECORETO, Ccaytos
   Yachay, Ccaytos Joven).
 - **Orden de fases nuevo** (ADR-0003): `0 → 1 → 2 → 3 → 4 → 7 → 5′ → 8 → 6+9 → 10`.
@@ -25,7 +26,7 @@
 | 5′ | Maqueta en código | `/estilos/` + `docs/05-maqueta.md` | ✅ 2026-12-10 · pendiente de que el cliente la vea | TEC |
 | 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | 🔄 spec completa · 6 de 13 construidos (hilo trenzado + preloader) | — |
 | 7 | Base técnica | proyecto Astro + 17 rutas | ✅ 2026-12-10 · build limpio, 0 KB de JS | TEC |
-| 8 | Páginas | sitio navegable | 🔄 9/16 + 7 fichas · **MVP COMPLETO** | — |
+| 8 | Páginas | sitio navegable | 🔄 11/16 + 7 fichas · + `/privacidad/` y `/404` | — |
 | 10 | QA / lanzamiento | `docs/07-qa.md` | ⬜ | — |
 
 Estados: ⬜ no empezada · 🔄 en curso · ⚠️ bloqueada · ✅ aprobada (con fecha)
@@ -49,7 +50,7 @@ y 6 avanzan sin ellos.
 
 | # | Bloqueo | Bloquea fase | Dueño | Estado |
 |---|---|---|---|---|
-| A | ~~Logo en vector~~ | — | — | ✅ **resuelto**: el JPG 2048px bastó para derivar la paleta; el SVG se traza en la Fase 8 |
+| A | ~~Logo en vector~~ | — | — | ✅ **resuelto 2026-12-11**: trazado a SVG real desde el JPG (`public/marca.svg`, 4 KB) |
 | B | ~~Plan de Figma~~ | — | — | ✅ **resuelto por ADR-0002**: no se usa Figma |
 | C | **Cifras de impacto** — no se maquetan contadores sin dato respaldado | 8 | Miguel | ⚠️ abierto |
 | F | **Endpoint de formularios** (Apps Script → hoja) — `/aliados/` está maquetado pero **el botón de envío está deshabilitado**: sin endpoint, un formulario que traga envíos y los pierde es peor que no tenerlo | 8, 10 | Miguel | ⚠️ **abierto** |
@@ -75,6 +76,29 @@ El repositorio pasó a estar bajo **git** el 2026-12-10, antes de generar el sca
 Pipeline de 10 fases con puertas, skills, comandos `/wf:*` y plantillas instalados en
 `.claude/`. El documento de análisis original quedó en `docs/PLAN.md` como referencia
 histórica.
+
+### 2026-12-11 — `/privacidad/`, `/404` y el logo en vector
+Tres cosas que no dependían de nadie.
+
+**Aviso de privacidad**, obligatorio porque los tres formularios recogen datos
+personales. Redactado a partir de lo que el sitio hace de verdad —qué campos tiene
+cada formulario, que no hay cookies ni analítica, que los envíos van a una hoja de
+Google— y no de una plantilla. Cita la Ley N.º 29733. **No lo ha revisado un
+abogado**: debería verlo alguien con criterio legal antes de publicar, sobre todo el
+plazo de conservación, que queda marcado como pendiente.
+
+**Página 404** con el hilo roto en dos cabos y enlaces a las cinco rutas a las que la
+gente iba a ir, no solo al inicio.
+
+**Bug encontrado y corregido:** el layout pedía `/favicon.svg` y ese archivo **no
+existía** — un 404 en las 25 páginas desde el scaffold.
+
+**Logo en vector.** No hay potrace en el entorno, así que se trazó a mano
+(`scripts/trazar-logo.py`): cuantización a los tres colores de marca, seguimiento de
+contornos de Moore y simplificación Ramer–Douglas–Peucker. Resultado: `marca.svg` de
+4 KB, visualmente indistinguible del PNG. Ya está en la cabecera —que hasta ahora era
+solo texto— y se encoge con ella al bajar. Más `favicon.png` y `apple-touch-icon.png`
+de respaldo. **Cierra el bloqueo A.**
 
 ### 2026-12-10 — La home: MVP completo
 Las 5 rutas del MVP están maquetadas. La home sigue el flujo del §3.1 que calcamos de

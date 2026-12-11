@@ -1,31 +1,59 @@
 ---
+/**
+ * Página de error. El hilo se corta y hay un nudo suelto: el concepto del sitio
+ * también sirve para decir «esto no está».
+ *
+ * Una 404 útil enlaza a donde la gente iba a ir, no solo al inicio.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { rutas, migasDe } from '../data/rutas.js';
-import { organizacion, paginaWeb, coleccion, migas } from '../data/jsonld.js';
+import Boton from '../components/ui/Boton.astro';
+import TituloLineas from '../components/ui/TituloLineas.astro';
+import { rutas } from '../data/rutas.js';
+import site from '../data/site.json';
 
-const ruta = '/404';
-const d = rutas[ruta];
+const d = rutas['/404'];
 
-const principal =
-  d.tipo === 'organizacion' ? organizacion
-  : d.tipo === 'coleccion'  ? coleccion(d.h1, ruta)
-  : paginaWeb(d.h1, ruta);
-
-const jsonLd = principal;
+const destinos = [
+  { texto: 'Quiénes somos', ruta: '/nosotros/', nota: 'Nuestra historia, misión y valores' },
+  { texto: 'Nuestros tres ejes', ruta: '/ejes/', nota: 'Social, educativo y ambiental' },
+  { texto: 'Aliémonos', ruta: '/aliados/', nota: 'Si representas a una institución' },
+  { texto: 'Únete como voluntario', ruta: '/voluntariado/', nota: 'Si quieres participar' },
+  { texto: 'Contacto', ruta: '/contacto/', nota: 'Escríbenos directamente' },
+];
 ---
 
-<BaseLayout
-  title={d.title}
-  description={d.description}
-  jsonLd={jsonLd}
-  noindex={d.noindex}
->
-  <div class="contenedor seccion">
-    <h1>{d.h1}</h1>
-    <p class="texto-suave">
-      <!-- PENDIENTE(fase-8): contenido de /404 (plantilla 404) -->
-      Contenido pendiente. Esta ruta existe con su SEO correcto desde la Fase 7;
-      se maqueta en la Fase 8.
+<BaseLayout title={d.title} description={d.description} noindex={true}>
+  <div class="contenedor seccion error">
+    <svg class="error__hilo" viewBox="0 0 200 60" aria-hidden="true" focusable="false">
+      {/* Dos cabos que no se tocan: el hilo roto. */}
+      <path d="M0,30 C30,30 50,12 72,26" />
+      <path d="M128,34 C150,48 170,30 200,30" />
+      <circle cx="74" cy="27" r="4" />
+      <circle cx="126" cy="33" r="4" />
+    </svg>
+
+    <TituloLineas como="h1" lineas={['Se soltó', 'el hilo']} />
+
+    <p class="prosa error__texto">
+      La página que buscas no existe o cambió de dirección. No se pierde nada: todo
+      sigue tejido unas líneas más abajo.
+    </p>
+
+    <ul class="error__destinos" role="list">
+      {
+        destinos.map((x) => (
+          <li>
+            <a href={x.ruta}>
+              <strong>{x.texto}</strong>
+              <span class="texto-suave">{x.nota}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="error__volver">
+      <Boton href="/">Volver al inicio</Boton>
     </p>
   </div>
 </BaseLayout>

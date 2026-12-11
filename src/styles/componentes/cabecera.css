@@ -23,6 +23,30 @@
   color: var(--color-base-texto);
   text-decoration: none;
 }
+/* La marca se encoge con la cabecera al bajar. */
+.cabecera__logo {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  transition: inline-size var(--motion-duracion-media) var(--motion-easing-salida),
+              block-size var(--motion-duracion-media) var(--motion-easing-salida);
+}
+
+@supports (animation-timeline: scroll(root block)) {
+  .cabecera__logo {
+    animation: logo-encoger linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 200px;
+  }
+  @keyframes logo-encoger {
+    from { inline-size: 2.5rem; block-size: 2.5rem; }
+    to   { inline-size: 1.9rem; block-size: 1.9rem; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cabecera__logo { animation: none; transition: none; }
+}
+
 .cabecera__nav { display: none; }
 .cabecera__acciones { display: none; }
 

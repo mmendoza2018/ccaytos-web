@@ -31,6 +31,9 @@ const { title, description, ogImage, jsonLd, noindex, sinBarraCta = false, prelo
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {/* Respaldo para navegadores sin favicon SVG. */}
+    <link rel="icon" href="/favicon.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     {/* Solo la fuente del titular, que es candidata a LCP. Precargarlas todas
         sería contraproducente. */}
