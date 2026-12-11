@@ -11,7 +11,12 @@
  *   · Nace con `hidden` y lo destapa el script: SIN JavaScript no aparece nunca.
  *   · Con `prefers-reduced-motion` no aparece.
  *
- * ---- PARA VERLO EN LA PÁGINA (solo en `npm run dev`) ----
+ * ---- PARA VERLO ----
+ *
+ * En `npm run dev` **sale siempre**, en cada recarga de la home. La regla de «una
+ * vez por sesión» solo se aplica en producción.
+ *
+ * Para comparar variantes (solo en dev):
  *
  *     http://localhost:4321/?pre=logo     ← el logo REAL armandose
  *     http://localhost:4321/?pre=telar
@@ -43,7 +48,13 @@ const dev = import.meta.env.DEV;
 const variantes = dev ? ['logo', 'telar', 'ovillo', 'misti', 'piezas'] : [porDefecto];
 ---
 
-<div class="preloader" data-preloader data-variante={porDefecto} hidden>
+<div
+  class="preloader"
+  data-preloader
+  data-variante={porDefecto}
+  data-dev={dev ? '1' : undefined}
+  hidden
+>
   <div class="preloader__caja">
     {
       variantes.includes('telar') && (
@@ -124,11 +135,17 @@ const variantes = dev ? ['logo', 'telar', 'ovillo', 'misti', 'piezas'] : [porDef
     };
     const menosMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (!forzar && (leer('ccaytos:preloader') || menosMovimiento)) {
+    // EN DESARROLLO SE VE SIEMPRE. La regla de «una vez por sesión» es de
+    // producción; en local hace que sea imposible volver a verlo sin cerrar la
+    // pestaña, que es justo lo que no se quiere mientras se está ajustando.
+    const dev = p.dataset.dev === '1';
+    const saltar = !forzar && !dev && (leer('ccaytos:preloader') || menosMovimiento);
+
+    if (saltar) {
       p.remove();
       return;
     }
-    if (!forzar) {
+    if (!forzar && !dev) {
       try { sessionStorage.setItem('ccaytos:preloader', '1'); } catch {}
     }
 
