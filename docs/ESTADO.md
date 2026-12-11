@@ -3,13 +3,11 @@
 > **Este archivo se lee al empezar cualquier sesión.** Dice en qué fase estamos, qué
 > puertas están aprobadas y qué nos bloquea. Proceso completo: `.claude/PIPELINE.md`.
 
-- **Fase actual:** 8 — Páginas (1 de 16 maquetada)
-- **Desde:** 2026-12-10
+- **Fase actual:** 8 — Páginas · 11 de 16 rutas + las 7 fichas de proyecto
+- **Desde:** 2026-12-11
 - **Próxima acción:** desbloquear el **endpoint de formularios** (bloqueo F). Todo lo
   que no depende de terceros está hecho salvo `/noticias/`, `/galeria/`, `/dona/`,
-  `/impacto/` y `/transparencia/`, que necesitan contenido del cliente. — el documento guía §2 trae los 3 ejes con
-  todos sus proyectos (Tejiendo Sonrisas, Mochilas Solidarias, ECORETO, Ccaytos
-  Yachay, Ccaytos Joven).
+  `/impacto/` y `/transparencia/`, que necesitan contenido del cliente.
 - **Orden de fases nuevo** (ADR-0003): `0 → 1 → 2 → 3 → 4 → 7 → 5′ → 8 → 6+9 → 10`.
 - Fases 0 y 1 cerradas en lo técnico; lo pendiente del cliente lo gestiona Miguel y no
   frena el diseño (ver más abajo).
