@@ -69,7 +69,7 @@ cada uno entrando en su tramo con `animation-range` sobre el mismo
 | 7 | **Scroll horizontal de proyectos** | `/ejes/` y sus 3 hijas | gesto / rueda / teclado | — | — | `overflow-x: auto` + `scroll-snap-type: inline mandatory` nativo | **0** | Lista horizontal con scroll nativo | Igual; `scroll-behavior: auto` |
 | 8 | **Reveal por `clip-path`** | home (bloque de ejes) | scroll | ligado | `linear` | `clip-path: polygon()` + `view()` | **0** | Imagen completa sin recortar | Imagen completa |
 | 9 | **Barra de progreso de lectura** | `pagina-contenido`, `ficha` | scroll | ligado | `linear` | `scale` + `scroll(root block)` | **0** | Barra oculta | Barra fija al 100% o oculta |
-| 10 | **Preloader: el logo armándose** | **solo `/`** | primera visita de la sesión | máx **1,2 s** | salida | CSS + JS con `sessionStorage` y salida por tiempo | **0,4** | **No se muestra** (se inyecta por JS) | No se muestra |
+| 10 | **Preloader: el nombre entintándose** | **solo `/`** | primera visita de la sesión | **2,4 s fijos** | salida | CSS + JS con `sessionStorage` y salida por tiempo | **0,4** | **No se muestra** (se inyecta por JS) | No se muestra |
 | 11 | **Contadores de impacto** | home, `/impacto/` | entra en viewport | 900ms | `easeOutCubic` | `IntersectionObserver` | **0,6** | **El número final, ya en el HTML** | El número final, sin contar |
 | 12 | **Formularios** | `/aliados/`, `/voluntariado/`, `/contacto/` | envío | — | — | `fetch` + estados + `aria-live` | **0,8** | `<form>` nativo con `action` | Igual |
 | 13 | **Cerrar menú móvil con Escape** | todas | tecla Escape | — | — | listener sobre `<details>` | **0,15** | El menú abre y cierra con el `<summary>` | Igual |
@@ -108,6 +108,33 @@ de las autorizaciones de fotos, que están pendientes.
 respaldo (faltante nº 1). Sin el dato no hay efecto que mostrar.
 
 ---
+
+## El preloader: la variante elegida
+
+Se construyeron ocho variantes y se compararon en el navegador en `/preloader/`.
+La elegida el 2026-12-15 es **trazo entintado**: «Ccaytos» dibujado a contorno
+vacío, un ovillo que rueda por encima entintando las letras de oro, y el cuy
+asomando cuando el nombre ya está completo.
+
+**Sin librería de tecleo.** El tecleo clásico de CSS anima el ancho con
+`steps()`, que solo cae en el límite exacto de cada letra con tipografía
+monoespaciada; Fraunces no lo es. La solución —cada letra con su propio cursor,
+visible solo en su turno— acierta siempre y cuesta **0 KB**, frente a los ~11 KB
+de typed.js. `stack.librerias_aprobadas` sigue vacío.
+
+Tres fallos que solo aparecieron al verificarlo en el navegador y que conviene
+recordar:
+
+1. `container-type: inline-size` aplica **contención de tamaño**: el contenido
+   deja de contribuir al ancho intrínseco. Puesto sobre una caja que se dimensiona
+   por su contenido, la deja en 0 px. El contenedor de consulta tiene que ir en un
+   hijo absoluto, no en la caja medida.
+2. `stroke-dasharray` va en unidades del `viewBox`. Con
+   `preserveAspectRatio="none"` esas unidades se estiran y el trazo sale a trozos.
+   `pathLength="100"` normaliza la longitud; y el hueco debe ser mayor que el guion
+   para que el patrón no se repita por delante.
+3. Un elemento desplazado con `translate: 0 100%` **no está oculto** si nada lo
+   recorta: queda justo debajo, a la vista.
 
 ## El preloader: la decisión discutible
 
@@ -252,7 +279,7 @@ decidió no hacer. Míralo en `http://localhost:4321/nosotros/`.
 | 4 | Revelado de bloques | ✅ aplicado a `/nosotros/`, 20 elementos |
 | 9 | Barra de progreso | ✅ clase lista, sin aplicar aún |
 | 5, 7, 8 | Apilado sticky, scroll horizontal, clip-path | ⬜ nacen con sus plantillas (Fase 8) |
-| 10 | **Preloader: el logo real** | ✅ solo en la home · 16 cuñas sobre `marca.png` · sin texto |
+| 10 | **Preloader: trazo entintado** | ✅ solo en la home · «Ccaytos» a contorno que el ovillo entinta de oro · el cuy asoma al final |
 | 11-13 | Contadores, formularios, Escape | ⬜ ~1,5 KB restantes |
 
 **0 archivos JavaScript externos.** La home lleva 1,68 KB inline por el preloader;
@@ -276,5 +303,5 @@ Decisiones de diseño tomadas al construirlo, que no estaban en la tabla:
 | Especificación completa | ⬜ | TEC+CLI |
 | Definición del hilo | ✅ 2026-12-10 · se trenza | CLI |
 | **Preloader: sí o no** | ✅ 2026-12-10 · **sí** | CLI |
-| Variante del preloader | ✅ 2026-12-10 · **el logo real**, sin texto | CLI |
+| Variante del preloader | ✅ 2026-12-15 · **trazo entintado** (el nombre a contorno que el ovillo entinta, y el cuy) | CLI |
 | Aplazar 3D, galería Unwoven y contadores de hilos | ⬜ | CLI |

@@ -1,11 +1,15 @@
 ---
 /**
- * Preloader — docs/06-motion.md, efecto 10. Solo la marca, sin texto visible.
+ * Preloader — docs/06-motion.md, efecto 10.
+ *
+ * En producción va la variante `trazo`: el nombre dibujado a contorno que el
+ * ovillo va entintando de oro, y el cuy asomando al final. Elegida por el
+ * cliente el 2026-12-15 entre las ocho del banco de `/preloader/`.
  *
  * Reglas de producción:
  *   · Solo en la home, nunca en rutas internas.
  *   · Solo en la PRIMERA visita de la sesión.
- *   · Duración FIJA de 2,2 s: la animación se ve entera aunque la página ya esté
+ *   · Duración FIJA de 2,4 s: la animación se ve entera aunque la página ya esté
  *     cargada, y sale igual aunque algo tarde. Decisión del cliente.
  *   · El contenido de debajo ya está renderizado; el preloader solo lo cubre.
  *   · Nace con `hidden` y lo destapa el script: SIN JavaScript no aparece nunca.
@@ -18,7 +22,10 @@
  *
  * Para comparar variantes (solo en dev):
  *
- *     http://localhost:4321/?pre=logo     ← el logo REAL armandose
+ *     http://localhost:4321/?pre=trazo    ← LA ELEGIDA
+ *     http://localhost:4321/?pre=tecleo
+ *     http://localhost:4321/?pre=escrito
+ *     http://localhost:4321/?pre=logo     ← el logo REAL armándose
  *     http://localhost:4321/?pre=telar
  *     http://localhost:4321/?pre=ovillo
  *     http://localhost:4321/?pre=misti
@@ -41,7 +48,8 @@ interface Props {
   variante?: 'logo' | 'telar' | 'ovillo' | 'misti' | 'piezas' | 'tecleo' | 'escrito' | 'trazo';
 }
 
-const { variante: porDefecto = 'logo' } = Astro.props;
+// Elegida por el cliente el 2026-12-15 entre las ocho del banco de pruebas.
+const { variante: porDefecto = 'trazo' } = Astro.props;
 
 // En desarrollo se renderizan las tres para poder compararlas en vivo; el script
 // deja visible la que pida la URL. En producción solo va la elegida.
@@ -125,13 +133,14 @@ const variantes = dev
     // DURACIÓN FIJA, decidida por el cliente: la animación se ve entera aunque la
     // página ya esté cargada. No se corta con `load`. El coste en espera percibida
     // es deliberado (docs/06-motion.md §El preloader).
-    const DURACION = 2200;
+    // 2,4 s: el cuy asoma a los 1,75 s y necesita terminar de entrar.
+    const DURACION = 2400;
     const espera = Number(q.get('ms')) || DURACION;
 
     // En dev vienen las tres figuras: dejar solo la pedida.
     const figuras = p.querySelectorAll('[data-fig]');
     if (figuras.length > 1) {
-      const elegida = pedida || p.dataset.variante || 'telar';
+      const elegida = pedida || p.dataset.variante || 'trazo';
       figuras.forEach((f) => {
         if (f.dataset.fig !== elegida) f.remove();
       });

@@ -22,7 +22,7 @@
 | 3 | Contenido | `docs/03-contenido.md` | 🔄 faltantes identificados | — |
 | 4 | Design system | `docs/04-design-system.md` + `tokens/tokens.json` | ✅ 2026-12-10 · 25/25 contraste | TEC (pendiente CLI) |
 | 5′ | Maqueta en código | `/estilos/` + `docs/05-maqueta.md` | ✅ 2026-12-10 · pendiente de que el cliente la vea | TEC |
-| 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | 🔄 spec completa · 6 de 13 construidos (hilo trenzado + preloader) | — |
+| 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | 🔄 spec completa · 8 de 13 construidos (hilo trenzado, preloader `trazo`, barrido, cuy) | — |
 | 7 | Base técnica | proyecto Astro + 17 rutas | ✅ 2026-12-10 · build limpio, 0 KB de JS | TEC |
 | 8 | Páginas | sitio navegable | 🔄 11/16 + 7 fichas · + `/privacidad/` y `/404` | — |
 | 10 | QA / lanzamiento | `docs/07-qa.md` | ⬜ | — |
@@ -69,6 +69,24 @@ Ninguno frena el scaffold ni la styleguide. Ambos frenan rutas concretas de la F
 El repositorio pasó a estar bajo **git** el 2026-12-10, antes de generar el scaffold.
 
 ## Historial
+
+### 2026-12-15 — Rediseño de la home y preloader elegido
+
+**El cliente rechazó el diseño por «muy tradicional».** El diagnóstico no fue falta
+de animaciones: eran doce secciones con la misma forma (título, párrafo, rejilla).
+La home pasa a alternar tipos de sección —a sangre, declaración tipográfica a 9 rem,
+cifras a 11 rem, pantallas apiladas con foto detrás, mosaico irregular— y las fotos
+en uso suben de 4 a 9 de las 46.
+
+**Mascota.** Se dibujó un cuy propio en SVG con la paleta de marca. Respira,
+parpadea y mueve las orejas.
+
+**Preloader: variante `trazo`**, elegida entre ocho comparadas en `/preloader/`. El
+nombre dibujado a contorno que un ovillo entinta de oro, con el cuy asomando al
+final. Sin librería de tecleo: 0 KB frente a los ~11 KB de typed.js. Detalle técnico
+en `docs/06-motion.md`.
+
+**Barrido de degradado** extendido a los titulares de sección de todo el sitio.
 
 ### 2026-12-09 — Método instalado
 Pipeline de 10 fases con puertas, skills, comandos `/wf:*` y plantillas instalados en
