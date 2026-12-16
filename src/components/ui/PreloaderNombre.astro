@@ -1,0 +1,116 @@
+---
+/**
+ * Preloader con el nombre — tres modos sobre la misma pieza.
+ *
+ *   tecleo   El nombre se escribe letra a letra con cursor. El cuy mira y mueve
+ *            las orejas a cada tecla. Debajo, el hilo crece con la palabra.
+ *   escrito  El cuy cruza tirando del ovillo; las letras aparecen a su paso, como
+ *            si el hilo que arrastra las fuera dejando escritas.
+ *   trazo    El nombre está dibujado a contorno, vacío. El ovillo rueda por encima
+ *            y va entintando las letras de oro a su paso.
+ *
+ * Sin librería. El tecleo clásico de CSS anima el ancho con `steps()`, que solo
+ * cae en el sitio exacto con tipografía monoespaciada; Fraunces no lo es, así que
+ * cada letra lleva su propio cursor y aparece en su turno. Pesa 0 KB de JS frente
+ * a los ~11 KB de typed.js, y encima acierta con las letras.
+ *
+ * Decorativo entero: el aviso para lectores de pantalla lo pone Preloader.astro.
+ */
+import Cuy from './Cuy.astro';
+
+interface Props {
+  modo: 'tecleo' | 'escrito' | 'trazo';
+}
+const { modo } = Astro.props;
+
+const PALABRA = 'Ccaytos';
+const letras = [...PALABRA];
+---
+
+<div class:list={['nombre', `nombre--${modo}`]} data-fig={modo} aria-hidden="true">
+  {/* ===== TECLEO ===== */}
+  {
+    modo === 'tecleo' && (
+      <div class="nombre__fila">
+        <Cuy class="nombre__cuy" />
+        <div class="nombre__pista">
+          <p class="nombre__palabra">
+            {letras.map((l, i) => (
+              <span
+                class:list={['nombre__l', i === letras.length - 1 && 'nombre__l--fin']}
+                style={`--i:${i}`}
+              >
+                {l}
+              </span>
+            ))}
+          </p>
+          <svg class="nombre__hilo" viewBox="0 0 100 6" preserveAspectRatio="none" focusable="false">
+            <path pathLength="100" d="M0,3 C14,0.5 28,5.5 42,3 C56,0.5 70,5.5 84,3 C90,2 96,3.4 100,3" />
+          </svg>
+        </div>
+      </div>
+    )
+  }
+
+  {/* ===== ESCRITO ===== */}
+  {
+    modo === 'escrito' && (
+      <div class="nombre__pista nombre__pista--viaje">
+        <p class="nombre__palabra">
+          {letras.map((l, i) => (
+            <span class="nombre__l" style={`--i:${i}`}>
+              {l}
+            </span>
+          ))}
+        </p>
+
+        {/* El hilo que el cuy va dejando: se dibuja al mismo ritmo que avanza. */}
+        <svg class="nombre__hilo nombre__hilo--rastro" viewBox="0 0 100 6" preserveAspectRatio="none" focusable="false">
+          <path pathLength="100" d="M0,3 C14,0.5 28,5.5 42,3 C56,0.5 70,5.5 84,3 C90,2 96,3.4 100,3" />
+        </svg>
+
+        <div class="nombre__carril">
+          <div class="nombre__viajero">
+          <svg class="nombre__ovillo" viewBox="0 0 60 60" focusable="false">
+            <g class="nombre__ovillo-g">
+              <circle class="nombre__vuelta" cx="30" cy="30" r="22" />
+              <ellipse class="nombre__vuelta" cx="30" cy="30" rx="22" ry="10" />
+              <ellipse class="nombre__vuelta" cx="30" cy="30" rx="10" ry="22" />
+              <ellipse class="nombre__vuelta" cx="30" cy="30" rx="19" ry="19" transform="rotate(35 30 30)" />
+            </g>
+          </svg>
+          <Cuy class="nombre__cuy nombre__cuy--tira" />
+        </div>
+        </div>
+      </div>
+    )
+  }
+
+  {/* ===== TRAZO ===== */}
+  {
+    modo === 'trazo' && (
+      <div class="nombre__pista nombre__pista--viaje">
+        {/* Dos copias exactas: la de abajo es el contorno vacío, la de arriba va
+            entintada y se descubre de izquierda a derecha. */}
+        <p class="nombre__palabra nombre__palabra--contorno">{PALABRA}</p>
+        <p class="nombre__palabra nombre__palabra--tinta">{PALABRA}</p>
+
+        <div class="nombre__carril">
+          <div class="nombre__viajero nombre__viajero--alto">
+          <svg class="nombre__ovillo" viewBox="0 0 60 60" focusable="false">
+            <g class="nombre__ovillo-g">
+              <circle class="nombre__vuelta" cx="30" cy="30" r="22" />
+              <ellipse class="nombre__vuelta" cx="30" cy="30" rx="22" ry="10" />
+              <ellipse class="nombre__vuelta" cx="30" cy="30" rx="10" ry="22" />
+              <ellipse class="nombre__vuelta" cx="30" cy="30" rx="19" ry="19" transform="rotate(35 30 30)" />
+            </g>
+          </svg>
+        </div>
+        </div>
+
+        {/* El cuy asoma por debajo cuando el nombre ya está entintado. */}
+        <Cuy class="nombre__cuy nombre__cuy--asoma" pose="asomando" />
+      </div>
+    )
+  }
+</div>

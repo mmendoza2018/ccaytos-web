@@ -1,0 +1,356 @@
+/* ===========================================================================
+   PRELOADER CON EL NOMBRE — tres modos: tecleo, escrito, trazo.
+
+   Tiempos: todo cabe en los 2,2 s fijos del preloader. La entrada arranca a los
+   250 ms para que no empiece a la vez que aparece el velo.
+
+   Sin `prefers-reduced-motion` el preloader ni se monta (lo decide el script),
+   así que aquí no hace falta el bloque de respaldo salvo para la página de
+   pruebas, que sí lo fuerza: por eso al final todo queda en su estado final.
+   =========================================================================== */
+
+.nombre {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  inline-size: min(90vw, 46rem);
+}
+
+.nombre__fila {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.nombre__pista {
+  position: relative;
+  /* Se ciñe a la palabra, para que el viajero recorra exactamente el nombre y no
+     el ancho entero de la pantalla. */
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+
+/* El carril existe solo para medir: `container-type` aplica contención de
+   tamaño, así que si se pone en la pista su contenido deja de contar y la pista
+   mide 0 px —lo que dejaba el hilo dorado invisible—. Aquí no molesta, porque
+   el carril es absoluto y su ancho ya viene dado por la pista. */
+.nombre__carril {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+.nombre__palabra {
+  margin: 0;
+  display: flex;
+  font-family: var(--font-family-titulo);
+  font-size: clamp(2.6rem, 1rem + 8vw, 6.5rem);
+  font-weight: var(--font-weight-fuerte);
+  letter-spacing: var(--font-tracking-apretado);
+  line-height: 1;
+  color: var(--color-base-texto);
+}
+
+.nombre__l {
+  position: relative;
+  opacity: 0;
+}
+
+.nombre__cuy {
+  inline-size: clamp(3rem, 9vw, 5rem);
+  flex: none;
+}
+
+/* El hilo que crece bajo la palabra. `preserveAspectRatio: none` lo estira al
+   ancho real sin deformar el grosor, porque el trazo no escala. */
+.nombre__hilo {
+  display: block;
+  inline-size: 100%;
+  block-size: 0.5rem;
+  margin-block-start: var(--space-2);
+  overflow: visible;
+}
+
+.nombre__hilo path {
+  fill: none;
+  stroke: var(--color-adorno-oro);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  /* El path declara pathLength="100": el guion va en porcentaje de su longitud. */
+  stroke-dasharray: 100 200;
+  stroke-dashoffset: 100;
+}
+
+/* ---------- Ovillo ---------- */
+
+.nombre__ovillo {
+  display: block;
+  inline-size: 100%;
+}
+
+.nombre__vuelta {
+  fill: none;
+  stroke: var(--color-marca-marron);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.nombre__ovillo-g {
+  transform-origin: 50% 50%;
+  animation: nombre-rodar 900ms linear infinite;
+}
+
+@keyframes nombre-rodar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ===========================================================================
+   MODO 1 · TECLEO
+   =========================================================================== */
+
+.nombre--tecleo .nombre__l {
+  animation: nombre-letra 10ms step-end forwards;
+  animation-delay: calc(var(--i) * 130ms + 250ms);
+}
+
+@keyframes nombre-letra {
+  to {
+    opacity: 1;
+  }
+}
+
+/* El cursor no es uno que se desplaza: cada letra lleva el suyo pegado detrás y
+   solo se ve en su turno. Con tipografía proporcional cae siempre en el sitio
+   exacto, cosa que animar el ancho con `steps()` no consigue. */
+.nombre--tecleo .nombre__l::after {
+  content: '';
+  position: absolute;
+  inset-block: 10% 4%;
+  inset-inline-start: 100%;
+  inline-size: 0.07em;
+  background: var(--color-adorno-oro);
+  opacity: 0;
+  animation: nombre-cursor 130ms step-end forwards;
+  animation-delay: calc(var(--i) * 130ms + 250ms);
+}
+
+@keyframes nombre-cursor {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* El último se queda parpadeando hasta que el preloader sale. */
+.nombre--tecleo .nombre__l--fin::after {
+  animation: nombre-parpadeo 560ms steps(1) infinite;
+}
+
+@keyframes nombre-parpadeo {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.nombre--tecleo .nombre__hilo path {
+  animation: nombre-tender 1s ease-out 250ms forwards;
+}
+
+@keyframes nombre-tender {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* El cuy teclea con las orejas: un respingo por letra. Siete letras, siete
+   respingos. Gana a la animación de reposo de cuy.css por especificidad. */
+.nombre--tecleo .nombre__cuy .cuy__orejas {
+  transform-origin: 50% 70%;
+  animation: nombre-oreja 130ms ease-in-out 250ms 7;
+}
+
+@keyframes nombre-oreja {
+  50% {
+    transform: translateY(-4px) rotate(-4deg);
+  }
+}
+
+/* ===========================================================================
+   MODO 2 · ESCRITO — el cuy cruza tirando del ovillo y deja el nombre detrás
+   =========================================================================== */
+
+/* Hueco justo para que el viajero circule por debajo sin tocar las letras. */
+.nombre--escrito .nombre__pista {
+  padding-block-end: var(--_viajero);
+  --_viajero: clamp(2.6rem, 7.5vw, 4rem);
+}
+
+.nombre--escrito .nombre__l {
+  opacity: 0;
+  translate: 0 0.12em;
+  animation: nombre-posarse 260ms ease-out forwards;
+  /* Cada letra aparece justo cuando el cuy pasa por encima. */
+  animation-delay: calc(var(--i) * 150ms + 420ms);
+}
+
+@keyframes nombre-posarse {
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.nombre--escrito .nombre__hilo--rastro path {
+  animation: nombre-tender 1.5s cubic-bezier(0.45, 0.05, 0.25, 1) 300ms forwards;
+}
+
+.nombre__viajero {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.15em;
+  block-size: var(--_viajero);
+  animation: nombre-avanzar 1.5s cubic-bezier(0.45, 0.05, 0.25, 1) 300ms both;
+}
+
+/* El ovillo va detrás, remolcado; el cuy delante, tirando. */
+.nombre__viajero .nombre__ovillo {
+  block-size: 62%;
+  inline-size: auto;
+}
+
+.nombre__cuy--tira {
+  block-size: 100%;
+  inline-size: auto;
+}
+
+/* `cqw` es el ancho de .nombre__pista; el 55 % es medio viajero, para que acabe
+   centrado sobre el final de la palabra y no colgando fuera. */
+@keyframes nombre-avanzar {
+  from {
+    translate: -75% 0;
+  }
+  to {
+    translate: calc(100cqw - 55%) 0;
+  }
+}
+
+/* Trotecito mientras cruza. */
+.nombre__cuy--tira {
+  animation: nombre-trotar 300ms ease-in-out 300ms 5;
+}
+
+@keyframes nombre-trotar {
+  50% {
+    translate: 0 -12%;
+  }
+}
+
+/* ===========================================================================
+   MODO 3 · TRAZO — el nombre dibujado a contorno que se entinta de oro
+   =========================================================================== */
+
+.nombre--trazo .nombre__palabra {
+  display: block;
+  white-space: nowrap;
+}
+
+.nombre__palabra--contorno {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-marca-marron);
+  /* Chrome, Safari y Firefox lo soportan con el prefijo; donde no, la copia
+     entintada de encima deja el nombre legible igual. */
+}
+
+.nombre__palabra--tinta {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  color: var(--color-adorno-oro);
+  clip-path: inset(0 100% 0 0);
+  animation: nombre-entintar 1.5s cubic-bezier(0.45, 0.05, 0.25, 1) 350ms forwards;
+}
+
+@keyframes nombre-entintar {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* El ovillo rueda por encima de las letras, no por debajo. */
+.nombre__viajero--alto {
+  inset-block: 0 auto;
+  block-size: 1em;
+  align-items: center;
+  font-size: clamp(2.6rem, 1rem + 8vw, 6.5rem); /* el mismo que la palabra */
+  animation-duration: 1.5s;
+  animation-delay: 350ms;
+}
+
+.nombre__viajero--alto .nombre__ovillo {
+  block-size: 62%;
+  inline-size: auto;
+}
+
+.nombre__cuy--asoma {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 4%;
+  inline-size: clamp(3rem, 9vw, 4.5rem);
+  opacity: 0;
+  translate: 0 85%;
+  animation: nombre-asomar 440ms cubic-bezier(0.2, 1.5, 0.4, 1) 1.75s forwards;
+}
+
+@keyframes nombre-asomar {
+  to {
+    opacity: 1;
+    translate: 0 14%;
+  }
+}
+
+/* ===========================================================================
+   Sin movimiento: todo en su estado final, legible y quieto.
+   =========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .nombre *,
+  .nombre *::after {
+    animation: none !important;
+  }
+
+  .nombre__l {
+    opacity: 1;
+    translate: none;
+  }
+
+  .nombre__hilo path {
+    stroke-dashoffset: 0;
+  }
+
+  .nombre__palabra--tinta {
+    clip-path: none;
+  }
+
+  .nombre__viajero {
+    display: none;
+  }
+
+  .nombre__cuy--asoma {
+    opacity: 1;
+    translate: 0 14%;
+  }
+}

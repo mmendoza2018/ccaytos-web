@@ -4,7 +4,7 @@
  *
  *     http://localhost:4321/preloader/
  *
- * Las cuatro variantes corren a la vez y en bucle (van y vienen), para poder
+ * Todas las variantes corren a la vez y en bucle (van y vienen), para poder
  * compararlas sin recargar nada. Cada una tiene su enlace para verla a pantalla
  * completa tal y como aparece de verdad.
  *
@@ -13,8 +13,24 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PreloaderPiezas from '../components/ui/PreloaderPiezas.astro';
 import PreloaderLogo from '../components/ui/PreloaderLogo.astro';
+import PreloaderNombre from '../components/ui/PreloaderNombre.astro';
 
 const variantes = [
+  {
+    id: 'tecleo',
+    nombre: 'Tecleo',
+    desc: 'El nombre se escribe letra a letra con su cursor, y el cuy mueve las orejas a cada tecla. Debajo crece el hilo. Sin librería: cada letra lleva su propio cursor, que es lo único que acierta con tipografía proporcional.',
+  },
+  {
+    id: 'escrito',
+    nombre: 'El cuy escribe',
+    desc: 'El cuy cruza trotando y tirando del ovillo; las letras se van posando a su paso, como si el hilo que arrastra las dejara escritas.',
+  },
+  {
+    id: 'trazo',
+    nombre: 'Trazo entintado',
+    desc: 'El nombre está dibujado a contorno, vacío. El ovillo rueda por encima entintándolo de oro, y al final el cuy asoma por abajo.',
+  },
   {
     id: 'logo',
     nombre: 'El logo real',
@@ -45,14 +61,14 @@ const variantes = [
 
 <BaseLayout
   title="Banco de pruebas del preloader · Ccaytos AQP"
-  description="Las cuatro variantes del preloader corriendo en bucle para compararlas."
+  description="Las ocho variantes del preloader corriendo en bucle para compararlas."
   noindex={true}
   sinBarraCta={true}
 >
   <div class="contenedor seccion">
     <h1>Preloader</h1>
     <p class="prosa">
-      Las cuatro variantes, corriendo en bucle. Van y vienen para que puedas mirarlas
+      Las ocho variantes, corriendo en bucle. Van y vienen para que puedas mirarlas
       sin recargar. Cada una tiene abajo su enlace para verla a pantalla completa,
       tal y como aparece de verdad al entrar en la home.
     </p>
@@ -63,6 +79,12 @@ const variantes = [
       variantes.map((v) => (
         <section class="banco__caja" aria-labelledby={`h-${v.id}`}>
           <div class="banco__escena" data-variante={v.id}>
+            {v.id === 'tecleo' && <PreloaderNombre modo="tecleo" />}
+
+            {v.id === 'escrito' && <PreloaderNombre modo="escrito" />}
+
+            {v.id === 'trazo' && <PreloaderNombre modo="trazo" />}
+
             {v.id === 'logo' && <PreloaderLogo />}
 
             {v.id === 'piezas' && <PreloaderPiezas />}

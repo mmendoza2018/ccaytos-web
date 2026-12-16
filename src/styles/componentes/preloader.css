@@ -212,3 +212,18 @@ html[data-cargando] { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .marca-pieza { animation: none; clip-path: var(--final); opacity: 1; }
 }
+
+
+/* En el banco de pruebas las escenas son cajas pequeñas: el nombre se ajusta al
+   ancho de su caja, no al de la ventana. */
+.banco__escena .nombre {
+  inline-size: min(100%, 26rem);
+}
+
+.banco__escena .nombre__palabra {
+  font-size: clamp(1.5rem, 0.6rem + 2.2vw, 2.6rem);
+}
+
+.banco__escena .nombre__viajero--alto {
+  font-size: clamp(1.5rem, 0.6rem + 2.2vw, 2.6rem);
+}

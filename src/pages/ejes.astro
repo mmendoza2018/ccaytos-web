@@ -42,7 +42,7 @@ const porEje = (eje) => proyectos.filter((p) => p.data.eje === eje);
           <div class="contenedor eje-bloque__cabeza">
             <div>
               <ChipEje eje={eje.slug} />
-              <TituloLineas como="h2" id={`h-${eje.slug}`} lineas={[`Eje ${eje.nombre.toLowerCase()}`]} />
+              <TituloLineas como="h2" id={`h-${eje.slug}`} lineas={[`Eje ${eje.nombre.toLowerCase()}`]} barrido={true} />
               <p class="prosa">{eje.descripcion}</p>
             </div>
             <Boton href={`/ejes/${eje.slug}/`} variante="secundario">
@@ -73,7 +73,7 @@ const porEje = (eje) => proyectos.filter((p) => p.data.eje === eje);
 
   <section class="seccion seccion--alt" aria-labelledby="h-cta">
     <div class="contenedor nosotros__cta">
-      <TituloLineas como="h2" id="h-cta" lineas={['¿Te sumas a', 'alguno de ellos?']} />
+      <TituloLineas como="h2" id="h-cta" lineas={['¿Te sumas a', 'alguno de ellos?']} barrido={true} />
       <p class="prosa">
         Puedes participar como voluntario en cualquiera de los tres, o proponer una
         alianza si representas a una institución.

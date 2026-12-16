@@ -85,7 +85,7 @@ const razones = [
   <!-- ===== El formulario, lo primero ===== -->
   <section class="seccion seccion--alt" aria-labelledby="h-form">
     <div class="contenedor">
-      <TituloLineas como="h2" id="h-form" lineas={['Escríbenos y armamos', 'la propuesta']} />
+      <TituloLineas como="h2" id="h-form" lineas={['Escríbenos y armamos', 'la propuesta']} barrido={true} />
       <p class="prosa">
         Cuéntanos qué tienen en mente. Respondemos en días hábiles.
       </p>
@@ -110,7 +110,7 @@ const razones = [
 
   <!-- ===== Modalidades ===== -->
   <section class="contenedor seccion" aria-labelledby="h-modalidades">
-    <TituloLineas como="h2" id="h-modalidades" lineas={['Cómo pueden', 'colaborar']} />
+    <TituloLineas como="h2" id="h-modalidades" lineas={['Cómo pueden', 'colaborar']} barrido={true} />
     <p class="prosa">Proponemos seis modalidades de cooperación.</p>
     <ul class="valores revelar-grupo" role="list">
       {
@@ -127,7 +127,7 @@ const razones = [
   <!-- ===== Por qué ===== -->
   <section class="seccion seccion--alt" aria-labelledby="h-porque">
     <div class="contenedor">
-      <TituloLineas como="h2" id="h-porque" lineas={['Por qué ser', 'nuestro aliado']} />
+      <TituloLineas como="h2" id="h-porque" lineas={['Por qué ser', 'nuestro aliado']} barrido={true} />
       <ul class="lista-marcada prosa" role="list">
         {razones.map((r) => <li>{r}</li>)}
       </ul>
@@ -136,7 +136,7 @@ const razones = [
 
   <!-- ===== Quiénes ya tejen con nosotros ===== -->
   <section class="contenedor seccion" aria-labelledby="h-aliados">
-    <TituloLineas como="h2" id="h-aliados" lineas={['Quienes ya tejen', 'con nosotros']} />
+    <TituloLineas como="h2" id="h-aliados" lineas={['Quienes ya tejen', 'con nosotros']} barrido={true} />
     {/* PENDIENTE(Miguel, 2027-01-15): logos en vector y permiso de uso por escrito
         de cada entidad. Mientras tanto van como texto. */}
     <Marquee

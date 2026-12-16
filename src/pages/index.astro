@@ -220,7 +220,7 @@ const mosaico = [
 
   <!-- ========== 5 · MOSAICO IRREGULAR ========== -->
   <section class="contenedor seccion" aria-labelledby="h-mosaico">
-    <TituloLineas como="h2" id="h-mosaico" lineas={['Así se ve', 'el tejido']} />
+    <TituloLineas como="h2" id="h-mosaico" lineas={['Así se ve', 'el tejido']} barrido={true} />
     <div class="mosaico">
       {
         mosaico.map((f) => (
@@ -249,7 +249,7 @@ const mosaico = [
   <!-- ========== 6 · FORMAS DE COLABORAR ========== -->
   <section class="seccion seccion--alt" aria-labelledby="h-colaborar">
     <div class="contenedor">
-      <TituloLineas como="h2" id="h-colaborar" lineas={['Seis formas', 'de sumarte']} />
+      <TituloLineas como="h2" id="h-colaborar" lineas={['Seis formas', 'de sumarte']} barrido={true} />
       <ul class="valores revelar-grupo" role="list">
         {
           colaborar.map((c) => (
@@ -280,7 +280,7 @@ const mosaico = [
   {
     noticias.length > 0 ? (
       <section class="contenedor seccion" aria-labelledby="h-noticias">
-        <TituloLineas como="h2" id="h-noticias" lineas={['Lo último']} />
+        <TituloLineas como="h2" id="h-noticias" lineas={['Lo último']} barrido={true} />
         <div class="rejilla">
           {noticias.map((n) => (
             <Tarjeta titulo={n.data.titulo} href={`/noticias/${n.id}/`} resumen={n.data.resumen} />
@@ -304,7 +304,7 @@ const mosaico = [
   <!-- ========== 8 · ALIADOS ========== -->
   <section class="seccion" aria-labelledby="h-aliados">
     <div class="contenedor">
-      <TituloLineas como="h2" id="h-aliados" lineas={['Quienes tejen', 'con nosotros']} />
+      <TituloLineas como="h2" id="h-aliados" lineas={['Quienes tejen', 'con nosotros']} barrido={true} />
     </div>
     {/* PENDIENTE(Miguel, 2027-01-15): logos en vector y permiso de uso por escrito */}
     <Marquee
@@ -336,7 +336,7 @@ const mosaico = [
     <div class="sangre__velo"></div>
 
     <div class="contenedor sangre__contenido">
-      <TituloLineas como="h2" id="h-form" lineas={['¿Hablamos de', 'una alianza?']} />
+      <TituloLineas como="h2" id="h-form" lineas={['¿Hablamos de', 'una alianza?']} barrido={true} />
       <p class="prosa">
         Déjanos lo básico y te escribimos. Si prefieres contarlo con detalle,{' '}
         <a href="/aliados/">usa el formulario completo</a>.

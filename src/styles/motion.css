@@ -134,13 +134,17 @@
 /* ---------- Degradado que barre el titular con el scroll ---------- */
 
 .barrido {
+  /* De tinta a oro y vuelta. El tramo dorado es ancho para que el barrido se
+     lea como un reflejo recorriendo la frase, no como un destello. */
   background-image: linear-gradient(
     100deg,
-    var(--color-base-texto) 0 33%,
-    var(--color-adorno-oro) 50%,
-    var(--color-base-texto) 67% 100%
+    var(--color-base-texto) 0 28%,
+    var(--color-marca-marron) 42%,
+    var(--color-adorno-oro) 52%,
+    var(--color-marca-marron) 62%,
+    var(--color-base-texto) 76% 100%
   );
-  background-size: 300% 100%;
+  background-size: 280% 100%;
   background-position: 100% 0;
   -webkit-background-clip: text;
   background-clip: text;
@@ -151,6 +155,17 @@
 }
 
 @keyframes barrido-pasar { to { background-position: 0 0; } }
+
+/* Sobre fondo oscuro el barrido va de blanco a oro: la tinta desaparecería. */
+.sangre .barrido,
+.pila__pantalla .barrido {
+  background-image: linear-gradient(
+    100deg,
+    #FFF 0 28%,
+    var(--color-adorno-oro) 52%,
+    #FFF 76% 100%
+  );
+}
 
 /* Sin soporte: texto normal, nunca transparente. */
 @supports not (animation-timeline: view()) {

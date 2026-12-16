@@ -10,6 +10,7 @@
 @import url('./componentes/cabecera.css') layer(componentes);
 @import url('./componentes/hilo.css') layer(componentes);
 @import url('./componentes/preloader.css') layer(componentes);
+@import url('./componentes/preloader-nombre.css') layer(componentes);
 @import url('./componentes/hilo-interacciones.css') layer(componentes);
 @import url('./componentes/marquee.css') layer(componentes);
 @import url('./componentes/carril.css') layer(componentes);

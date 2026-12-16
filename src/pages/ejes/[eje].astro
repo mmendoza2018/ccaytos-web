@@ -79,7 +79,7 @@ const otrosEjes = site.ejes.filter((e) => e.slug !== eje);
   <!-- ===== Proyectos, en carril horizontal ===== -->
   <section class="seccion seccion--alt" aria-labelledby="h-proyectos">
     <div class="contenedor">
-      <TituloLineas como="h2" id="h-proyectos" lineas={['Proyectos y actividades']} />
+      <TituloLineas como="h2" id="h-proyectos" lineas={['Proyectos y actividades']} barrido={true} />
     </div>
 
     <div class="contenedor">
@@ -124,7 +124,7 @@ const otrosEjes = site.ejes.filter((e) => e.slug !== eje);
   {
     detalle.otras.length > 0 && (
       <section class="contenedor seccion" aria-labelledby="h-otras">
-        <TituloLineas como="h2" id="h-otras" lineas={[detalle.tituloOtras]} />
+        <TituloLineas como="h2" id="h-otras" lineas={[detalle.tituloOtras]} barrido={true} />
         <ul class="lista-marcada prosa" role="list">
           {detalle.otras.map((o) => (
             <li>{o}</li>
@@ -136,7 +136,7 @@ const otrosEjes = site.ejes.filter((e) => e.slug !== eje);
 
   <!-- ===== Los otros ejes ===== -->
   <section class="contenedor seccion" aria-labelledby="h-otros-ejes">
-    <TituloLineas como="h2" id="h-otros-ejes" lineas={['Los otros ejes']} />
+    <TituloLineas como="h2" id="h-otros-ejes" lineas={['Los otros ejes']} barrido={true} />
     <div class="rejilla">
       {
         otrosEjes.map((e) => (
@@ -154,7 +154,7 @@ const otrosEjes = site.ejes.filter((e) => e.slug !== eje);
   <!-- ===== CTA ===== -->
   <section class="seccion seccion--alt" aria-labelledby="h-cta">
     <div class="contenedor nosotros__cta">
-      <TituloLineas como="h2" id="h-cta" lineas={['Súmate a este eje']} />
+      <TituloLineas como="h2" id="h-cta" lineas={['Súmate a este eje']} barrido={true} />
       <p class="prosa">
         Puedes participar como voluntario o, si representas a una institución,
         construir una alianza para impulsar estos proyectos.

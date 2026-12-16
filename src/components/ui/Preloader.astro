@@ -34,10 +34,11 @@
 
 import PreloaderPiezas from './PreloaderPiezas.astro';
 import PreloaderLogo from './PreloaderLogo.astro';
+import PreloaderNombre from './PreloaderNombre.astro';
 
 interface Props {
   /** Variante en producción. */
-  variante?: 'logo' | 'telar' | 'ovillo' | 'misti' | 'piezas';
+  variante?: 'logo' | 'telar' | 'ovillo' | 'misti' | 'piezas' | 'tecleo' | 'escrito' | 'trazo';
 }
 
 const { variante: porDefecto = 'logo' } = Astro.props;
@@ -45,7 +46,9 @@ const { variante: porDefecto = 'logo' } = Astro.props;
 // En desarrollo se renderizan las tres para poder compararlas en vivo; el script
 // deja visible la que pida la URL. En producción solo va la elegida.
 const dev = import.meta.env.DEV;
-const variantes = dev ? ['logo', 'telar', 'ovillo', 'misti', 'piezas'] : [porDefecto];
+const variantes = dev
+  ? ['logo', 'telar', 'ovillo', 'misti', 'piezas', 'tecleo', 'escrito', 'trazo']
+  : [porDefecto];
 ---
 
 <div
@@ -97,6 +100,11 @@ const variantes = dev ? ['logo', 'telar', 'ovillo', 'misti', 'piezas'] : [porDef
     {variantes.includes('logo') && <PreloaderLogo />}
 
     {variantes.includes('piezas') && <PreloaderPiezas />}
+
+    {/* Las tres con el nombre: el cuy, la lana y «Ccaytos» escribiéndose. */}
+    {variantes.includes('tecleo') && <PreloaderNombre modo="tecleo" />}
+    {variantes.includes('escrito') && <PreloaderNombre modo="escrito" />}
+    {variantes.includes('trazo') && <PreloaderNombre modo="trazo" />}
 
     {/* Sin texto visible: solo la marca. El aviso queda para lectores de pantalla,
         que no ven la animación. */}
@@ -157,11 +165,10 @@ const variantes = dev ? ['logo', 'telar', 'ovillo', 'misti', 'piezas'] : [porDef
     const reiniciar = () => {
       p.removeAttribute('data-saliendo');
       document.documentElement.setAttribute('data-cargando', '');
-      p.querySelectorAll('.preloader__hilo, .preloader__cola, .preloader__ovillo').forEach((e) => {
-        e.style.animation = 'none';
-        void e.getBoundingClientRect(); // forzar reflujo para rearrancar
-        e.style.animation = '';
-      });
+      // Reemplazar la figura por un clon rearranca TODAS sus animaciones CSS.
+      // Enumerar selectores se quedaba corto cada vez que se añadía una variante.
+      const fig = p.querySelector('[data-fig]');
+      if (fig) fig.replaceWith(fig.cloneNode(true));
       salido = false;
       setTimeout(salir, espera);
     };
