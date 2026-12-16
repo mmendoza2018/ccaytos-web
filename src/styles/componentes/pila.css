@@ -17,6 +17,7 @@
   padding-block: var(--space-16);
   /* Fondo opaco obligatorio: si no, se transparenta la pantalla de debajo. */
   background-color: var(--_fondo, var(--color-base-fondo));
+  isolation: isolate;
   color: var(--_texto, var(--color-base-texto));
   overflow: hidden;
 }
@@ -27,6 +28,30 @@
 
 /* Sobre fondo de color, el anillo de foco es el blanco. */
 .pila__pantalla :focus-visible { outline-color: var(--color-foco-inverso); }
+
+/* La foto va detrás, teñida con el color del eje: deja de ser una diapositiva
+   de color plano y pasa a ser una escena real. */
+.pila__foto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.pila__foto img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.pila__tinte {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    96deg,
+    var(--_fondo) 0 42%,
+    color-mix(in srgb, var(--_fondo) 72%, transparent) 68%,
+    color-mix(in srgb, var(--_fondo) 38%, transparent) 100%
+  );
+}
 
 .pila__numero {
   font-family: var(--font-family-titulo);

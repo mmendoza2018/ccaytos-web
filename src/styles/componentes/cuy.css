@@ -1,0 +1,68 @@
+/* El cuy de Ccaytos. Mascota original, no la de ninguna otra marca.
+   Todas las piezas se animan por separado. Cero colores escritos a mano. */
+
+.cuy { inline-size: 6rem; block-size: auto; overflow: visible; }
+
+.cuy__cuerpo  { fill: var(--color-adorno-oro); }
+.cuy__mancha  { fill: var(--color-marca-marron); opacity: 0.9; }
+.cuy__oreja   { fill: var(--color-marca-marron); }
+.cuy__ojo     { fill: var(--color-base-texto); }
+.cuy__brillo  { fill: #FFF; }
+.cuy__nariz   { fill: var(--color-accion-fondo); }
+.cuy__patas   { fill: var(--color-marca-marron); }
+
+.cuy__boca,
+.cuy__bigotes path {
+  fill: none;
+  stroke: var(--color-base-texto);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.cuy__bigotes path { opacity: 0.45; stroke-width: 1.5; }
+
+/* En la pose «asomando» el cuy aparece tras un borde: sin patas. */
+.cuy--asomando .cuy__patas { display: none; }
+
+/* ---- Vida propia: respira y parpadea ---- */
+
+.cuy__cuerpo {
+  transform-origin: 60px 96px;
+  animation: cuy-respirar 3.4s ease-in-out infinite;
+}
+@keyframes cuy-respirar {
+  0%, 100% { scale: 1 1; }
+  50%      { scale: 1.02 0.985; }
+}
+
+.cuy__ojos {
+  transform-origin: 60px 54px;
+  animation: cuy-parpadear 5.5s infinite;
+}
+@keyframes cuy-parpadear {
+  0%, 92%, 100% { scale: 1 1; }
+  95%           { scale: 1 0.08; }
+}
+
+.cuy__orejas {
+  transform-origin: 60px 30px;
+  animation: cuy-orejear 4.8s ease-in-out infinite;
+}
+@keyframes cuy-orejear {
+  0%, 70%, 100% { rotate: 0deg; }
+  76%           { rotate: -5deg; }
+  84%           { rotate: 4deg; }
+}
+
+/* ---- Reacciona al cursor ---- */
+
+.cuy-zona:hover .cuy__orejas,
+.cuy-zona:focus-within .cuy__orejas { animation-duration: 1.1s; }
+
+.cuy-zona:hover .cuy,
+.cuy-zona:focus-within .cuy { translate: 0 -0.4rem; }
+.cuy { transition: translate var(--motion-duracion-media) var(--motion-easing-salida); }
+
+@media (prefers-reduced-motion: reduce) {
+  .cuy__cuerpo, .cuy__ojos, .cuy__orejas { animation: none; }
+  .cuy { transition: none; }
+}

@@ -1,10 +1,18 @@
 ---
+/**
+ * Home. Rehecha para romper el ritmo: el problema no era la falta de animaciones,
+ * eran doce secciones con la misma forma (título → párrafo → rejilla).
+ *
+ * Ahora alternan tipos de sección distintos:
+ *   a sangre → declaración tipográfica → cifras enormes → apilado con foto →
+ *   mosaico irregular → rejilla rota → cierre a sangre
+ */
 import { getCollection } from 'astro:content';
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Boton from '../components/ui/Boton.astro';
 import Campo from '../components/ui/Campo.astro';
-import Dato from '../components/ui/Dato.astro';
+import Cuy from '../components/ui/Cuy.astro';
 import Formulario from '../components/ui/Formulario.astro';
 import Marquee from '../components/ui/Marquee.astro';
 import Pendiente from '../components/ui/Pendiente.astro';
@@ -13,7 +21,16 @@ import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas } from '../data/rutas.js';
 import { organizacion, paginaWeb } from '../data/jsonld.js';
 import site from '../data/site.json';
-import fotoHero from '../assets/fotos/limpieza-voluntarios.jpg';
+
+import fCorso from '../assets/fotos/corso.jpg';
+import fBotellas from '../assets/fotos/recoleccion-de-botellas-corso.jpg';
+import fRecreativas from '../assets/fotos/actividades-recreativas.jpg';
+import fUnsa from '../assets/fotos/ccaytos-unsa.jpg';
+import fGrupal from '../assets/fotos/foto-grupal.jpg';
+import fLimpieza from '../assets/fotos/limpieza-voluntarios.jpg';
+import fBandas from '../assets/fotos/bandas.jpg';
+import fPaseo from '../assets/fotos/paseo.jpg';
+import fPaka from '../assets/fotos/ccaytos-paka.jpg';
 
 const ruta = '/';
 const d = rutas[ruta];
@@ -26,17 +43,35 @@ const noticias = (
 ).sort((a, b) => b.data.fecha - a.data.fecha).slice(0, 3);
 
 const anios = new Date().getFullYear() - 2021;
-
 const manifiesto = 'Un hilo es frágil. Muchos hilos son fuerza.';
 
-// Documento guía §6.2, en resumen: las vías por las que se puede colaborar.
+// Foto de fondo de cada pantalla apilada. Solo fotos cuya escena he mirado.
+const fotoEje = { social: fRecreativas, educativo: fUnsa, ambiental: fBotellas };
+const altEje = {
+  social: 'Voluntarios corriendo por un sendero en una actividad recreativa, con la cordillera nevada al fondo.',
+  educativo: 'Un voluntario presenta ante un auditorio sosteniendo el logo de Ccaytos, junto a una bandera del Perú.',
+  ambiental: 'Voluntarias y voluntarios con polos de Ccaytos sujetando bolsas de botellas recogidas, con el Misti al fondo.',
+};
+
+// Documento guía §6.2.
 const colaborar = [
   { nombre: 'Alianza institucional', texto: 'Proyectos y campañas en conjunto.', ruta: '/aliados/' },
   { nombre: 'Patrocinio', texto: 'Apoyo económico a proyectos y eventos.', ruta: '/aliados/' },
-  { nombre: 'Donación en especie', texto: 'Juguetes, útiles, ropa, alimentos, materiales.', ruta: '/dona/' },
+  { nombre: 'Donación en especie', texto: 'Juguetes, útiles, ropa, alimentos.', ruta: '/dona/' },
   { nombre: 'Apoyo profesional', texto: 'Talleres, capacitaciones y asesorías.', ruta: '/aliados/' },
-  { nombre: 'Apoyo logístico', texto: 'Espacios, transporte, equipos y materiales.', ruta: '/aliados/' },
+  { nombre: 'Apoyo logístico', texto: 'Espacios, transporte y equipos.', ruta: '/aliados/' },
   { nombre: 'Voluntariado corporativo', texto: 'Tu equipo, en jornadas con nosotros.', ruta: '/aliados/' },
+];
+
+const mosaico = [
+  { src: fGrupal, alt: 'Una veintena de voluntarios posando bajo los árboles de un parque de Arequipa.' },
+  { src: fLimpieza, alt: 'Voluntaria repartiendo bolsas durante una jornada de limpieza en el Corso.' },
+  { src: fBandas, alt: 'Grupo de jóvenes músicos sosteniendo donaciones de aceite y alimentos.' },
+  { src: fPaseo, alt: 'Voluntarios en una salida de integración al aire libre.' },
+  { src: fUnsa, alt: 'Presentación de Ccaytos ante un auditorio universitario.' },
+  { src: fPaka, alt: 'Actividad de Ccaytos en el proyecto PAKA.' },
+  { src: fRecreativas, alt: 'Juego al aire libre con la cordillera de Arequipa detrás.' },
+  { src: fBotellas, alt: 'Voluntarios mostrando las bolsas de botellas recogidas, con el Misti al fondo.' },
 ];
 ---
 
@@ -46,15 +81,15 @@ const colaborar = [
   jsonLd={[organizacion, paginaWeb(d.h1, ruta)]}
   preloader={true}
 >
-  <!-- ===== 1 · Hero ===== -->
-  <section class="hero" data-hilo-cursor aria-labelledby="h-hero">
-    <div class="hero__media zoom-lento">
+  <!-- ========== 1 · HERO A SANGRE ========== -->
+  <section class="sangre cuy-zona" data-hilo-cursor aria-labelledby="h-hero">
+    <div class="sangre__media zoom-lento">
       <Picture
-        src={fotoHero}
-        alt="Voluntarios de Ccaytos recogiendo botellas durante el Corso, con el volcán Misti al fondo."
-        widths={[720, 1440, 1920]}
-        width={1920}
-        height={1440}
+        src={fCorso}
+        alt="Voluntarios de Ccaytos con trajes típicos de Arequipa y máscaras de carnaval sosteniendo el logo de la organización durante el Corso."
+        widths={[720, 1440, 2048]}
+        width={2048}
+        height={1536}
         sizes="100vw"
         formats={['avif']}
         fallbackFormat="webp"
@@ -62,18 +97,16 @@ const colaborar = [
         fetchpriority="high"
       />
     </div>
+    <div class="sangre__velo"></div>
 
-    <div class="contenedor hero__contenido">
+    <div class="contenedor sangre__contenido">
       <p class="hero__sobre">Voluntariado juvenil · Arequipa, desde 2021</p>
       <TituloLineas
         como="h1"
         id="h-hero"
         class="hero__titulo"
-        lineas={['Un hilo es frágil.', 'Muchos hilos', 'son fuerza.']}
+        lineas={['Un hilo', 'es frágil.', 'Muchos hilos', 'son fuerza.']}
       />
-      <p class="hero__bajada">
-        Cada voluntario es un hilo. Juntos formamos un tejido que aguanta.
-      </p>
       <div class="grupo hero__acciones">
         <Boton href={site.ctaPrimario.ruta}>{site.ctaPrimario.texto}</Boton>
         <Boton href={site.ctaSecundario.ruta} variante="secundario">
@@ -81,53 +114,83 @@ const colaborar = [
         </Boton>
       </div>
     </div>
+
+    <Cuy pose="asomando" class="cuy-asoma" />
   </section>
 
-  <!-- ===== 2 · Qué significa el nombre ===== -->
-  <section class="seccion seccion--alt" aria-labelledby="h-nombre">
-    <div class="contenedor nosotros__nombre revelar">
-      <div class="prosa">
-        <TituloLineas como="h2" id="h-nombre" lineas={['Qué significa', 'Ccaytos']} />
-        <p>
-          <strong><i>Ccaito</i></strong>{' '}o{' '}<strong><i>gaytu</i></strong> quiere decir{' '}
-          <strong>hilo</strong> en el habla <i>loncca</i> arequipeña, y evoca la idea
-          de fuerza y unión.
-        </p>
-        <p><a href="/nosotros/">Conoce nuestra historia</a></p>
-      </div>
-      <blockquote class="nosotros__lema">
-        <p>
-          {manifiesto.split(' ').map((palabra, i) => (
+  <!-- ========== 2 · DECLARACIÓN: solo tipografía, enorme ========== -->
+  <section class="declaracion" aria-labelledby="h-nombre">
+    <div class="contenedor">
+      <p class="declaracion__texto" id="h-nombre">
+        {
+          manifiesto.split(' ').map((palabra, i) => (
             <>
-              <span class="manifiesto__palabra" style={`animation-delay:${i * 14}ms`}>
+              <span class="manifiesto__palabra" style={`animation-delay:${i * 16}ms`}>
                 {palabra}
               </span>{' '}
             </>
-          ))}
-        </p>
-      </blockquote>
+          ))
+        }
+      </p>
+      <p class="declaracion__pie">
+        <strong><i>Ccaito</i></strong>{' '}o{' '}<strong><i>gaytu</i></strong> quiere decir{' '}
+        <strong>hilo</strong> en el habla <i>loncca</i> arequipeña. Cada voluntario es
+        un hilo; juntos formamos un tejido que aguanta.{' '}
+        <a href="/nosotros/">Conoce nuestra historia</a>
+      </p>
     </div>
   </section>
 
-  <!-- ===== 3 · En cuatro datos ===== -->
+  <!-- ========== 3 · CIFRAS A ESCALA BESTIA ========== -->
   <section class="contenedor seccion" aria-labelledby="h-datos">
-    <TituloLineas como="h2" id="h-datos" lineas={['Ccaytos en', 'cuatro datos']} />
-    <div class="rejilla revelar-grupo">
-      <Dato valor={anios} etiqueta="Años tejiendo" periodo="desde diciembre de 2021" />
-      <Dato valor={3} etiqueta="Ejes de acción" periodo="social, educativo y ambiental" />
-      <Dato valor={proyectos.length} etiqueta="Proyectos y campañas" periodo="publicados en el sitio" />
-      {/* PENDIENTE(Miguel, 2027-01-15): nº de voluntarios activos, con respaldo */}
-      <Dato etiqueta="Voluntarios activos" />
+    <h2 id="h-datos" class="solo-lectores">Ccaytos en cifras</h2>
+    <div class="cifras">
+      <p class="cifra-grande">
+        <span class="cifra-grande__valor">{anios}</span>
+        <span class="cifra-grande__etiqueta">Años tejiendo</span>
+        <span class="cifra-grande__periodo">desde diciembre de 2021</span>
+      </p>
+      <p class="cifra-grande">
+        <span class="cifra-grande__valor">3</span>
+        <span class="cifra-grande__etiqueta">Ejes de acción</span>
+        <span class="cifra-grande__periodo">social, educativo y ambiental</span>
+      </p>
+      <p class="cifra-grande">
+        <span class="cifra-grande__valor">{proyectos.length}</span>
+        <span class="cifra-grande__etiqueta">Proyectos y campañas</span>
+        <span class="cifra-grande__periodo">publicados en el sitio</span>
+      </p>
+      <p class="cifra-grande">
+        <span class="cifra-grande__valor cifra-grande__valor--texto">Arequipa</span>
+        <span class="cifra-grande__etiqueta">Dónde trabajamos</span>
+        <span class="cifra-grande__periodo">Perú</span>
+      </p>
     </div>
+    {/* PENDIENTE(Miguel, 2027-01-15): nº de voluntarios activos, con respaldo */}
   </section>
 
-  <!-- ===== 4 · Los tres ejes, apilados (efecto 5) ===== -->
+  <!-- ========== 4 · LOS TRES EJES, APILADOS CON FOTO DETRÁS ========== -->
   <div class="pila">
     {
       site.ejes.map((eje, i) => {
         const lista = porEje(eje.slug);
         return (
           <section class="pila__pantalla" data-eje={eje.slug} aria-labelledby={`h-eje-${eje.slug}`}>
+            <div class="pila__foto">
+              <Picture
+                src={fotoEje[eje.slug]}
+                alt=""
+                widths={[720, 1440]}
+                width={1440}
+                height={1080}
+                sizes="100vw"
+                formats={['avif']}
+                fallbackFormat="webp"
+                loading="lazy"
+              />
+            </div>
+            <div class="pila__tinte"></div>
+
             <div class="contenedor">
               <p class="pila__numero">0{i + 1}</p>
               <h2 class="pila__titulo" id={`h-eje-${eje.slug}`}>
@@ -138,9 +201,7 @@ const colaborar = [
               {lista.length > 0 && (
                 <ul class="pila__proyectos" role="list">
                   {lista.map((p) => (
-                    <li>
-                      <a href={`/proyectos/${p.id}/`}>{p.data.nombre}</a>
-                    </li>
+                    <li><a href={`/proyectos/${p.id}/`}>{p.data.nombre}</a></li>
                   ))}
                 </ul>
               )}
@@ -157,33 +218,58 @@ const colaborar = [
     }
   </div>
 
-  <!-- ===== 5 · Formas de colaborar ===== -->
-  <section class="contenedor seccion" aria-labelledby="h-colaborar">
-    <TituloLineas como="h2" id="h-colaborar" lineas={['Formas de', 'colaborar']} />
-    <p class="prosa">
-      Seis maneras de sumarse, según lo que puedas aportar.
-    </p>
-    <ul class="valores revelar-grupo" role="list">
+  <!-- ========== 5 · MOSAICO IRREGULAR ========== -->
+  <section class="contenedor seccion" aria-labelledby="h-mosaico">
+    <TituloLineas como="h2" id="h-mosaico" lineas={['Así se ve', 'el tejido']} />
+    <div class="mosaico">
       {
-        colaborar.map((c) => (
-          <li class="valor">
-            <h3 class="valor__nombre">
-              <a href={c.ruta}>{c.nombre}</a>
-            </h3>
-            <p class="valor__texto">{c.texto}</p>
-          </li>
+        mosaico.map((f) => (
+          <figure class="zoom-lento">
+            <Picture
+              src={f.src}
+              alt={f.alt}
+              widths={[400, 800]}
+              width={800}
+              height={600}
+              sizes="(min-width: 48rem) 33vw, 50vw"
+              formats={['avif']}
+              fallbackFormat="webp"
+              loading="lazy"
+            />
+          </figure>
         ))
       }
-    </ul>
+    </div>
+    <p class="texto-nota texto-suave" style="margin-block-start: var(--space-4)">
+      {/* PENDIENTE(Miguel, 2027-01-15): autorizaciones de las personas retratadas */}
+      Actividades de Ccaytos AQP, 2022–2026.
+    </p>
   </section>
 
-  <!-- ===== 6 · Impacto: sin cifras respaldadas todavía ===== -->
+  <!-- ========== 6 · FORMAS DE COLABORAR ========== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-colaborar">
+    <div class="contenedor">
+      <TituloLineas como="h2" id="h-colaborar" lineas={['Seis formas', 'de sumarte']} />
+      <ul class="valores revelar-grupo" role="list">
+        {
+          colaborar.map((c) => (
+            <li class="valor">
+              <h3 class="valor__nombre"><a href={c.ruta}>{c.nombre}</a></h3>
+              <p class="valor__texto">{c.texto}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 7 · Impacto y noticias: solo en desarrollo ========== -->
   {
     import.meta.env.DEV && (
       <section class="contenedor seccion" aria-labelledby="h-impacto">
         <h2 id="h-impacto">Nuestro impacto</h2>
         <Pendiente
-          que="Los indicadores de impacto: voluntarios, beneficiarios, campañas, aliados, donaciones y comunidades. El propio documento guía (§5) dice que deben sustentarse en registros institucionales. Sin dato no hay contador que mostrar."
+          que="Los indicadores de impacto: voluntarios, beneficiarios, campañas, aliados y comunidades. El documento guía (§5) dice que deben sustentarse en registros institucionales."
           dueno="Miguel"
           fecha="2027-01-15"
         />
@@ -191,18 +277,13 @@ const colaborar = [
     )
   }
 
-  <!-- ===== 7 · Últimas noticias ===== -->
   {
     noticias.length > 0 ? (
       <section class="contenedor seccion" aria-labelledby="h-noticias">
         <TituloLineas como="h2" id="h-noticias" lineas={['Lo último']} />
         <div class="rejilla">
           {noticias.map((n) => (
-            <Tarjeta
-              titulo={n.data.titulo}
-              href={`/noticias/${n.id}/`}
-              resumen={n.data.resumen}
-            />
+            <Tarjeta titulo={n.data.titulo} href={`/noticias/${n.id}/`} resumen={n.data.resumen} />
           ))}
         </div>
       </section>
@@ -211,7 +292,7 @@ const colaborar = [
         <section class="contenedor seccion" aria-labelledby="h-noticias">
           <h2 id="h-noticias">Lo último</h2>
           <Pendiente
-            que="La primera noticia. La sección existe y funciona; en cuanto haya un .md en src/content/noticias/ aparece sola, aquí y en /noticias/."
+            que="La primera noticia. La sección funciona: en cuanto haya un .md en src/content/noticias/ aparece sola."
             dueno="Miguel"
             fecha="2027-01-15"
           />
@@ -220,35 +301,52 @@ const colaborar = [
     )
   }
 
-  <!-- ===== 8 · Aliados ===== -->
-  <section class="seccion seccion--alt" aria-labelledby="h-aliados">
+  <!-- ========== 8 · ALIADOS ========== -->
+  <section class="seccion" aria-labelledby="h-aliados">
     <div class="contenedor">
       <TituloLineas como="h2" id="h-aliados" lineas={['Quienes tejen', 'con nosotros']} />
-      {/* PENDIENTE(Miguel, 2027-01-15): logos en vector y permiso de uso por escrito */}
-      <Marquee
-        items={[
-          { nombre: 'Municipalidad de Yanahuara' },
-          { nombre: 'I.E. de Cerro Colorado' },
-          { nombre: 'Comisaría de Casimiro Cuadros' },
-          { nombre: 'IYF' },
-          { nombre: 'SENAJU' },
-        ]}
-      />
     </div>
+    {/* PENDIENTE(Miguel, 2027-01-15): logos en vector y permiso de uso por escrito */}
+    <Marquee
+      items={[
+        { nombre: 'Municipalidad de Yanahuara' },
+        { nombre: 'I.E. de Cerro Colorado' },
+        { nombre: 'Comisaría de Casimiro Cuadros' },
+        { nombre: 'IYF' },
+        { nombre: 'SENAJU' },
+      ]}
+    />
   </section>
 
-  <!-- ===== 9 · Formulario corto de alianza ===== -->
-  <section class="contenedor seccion" aria-labelledby="h-form">
-    <TituloLineas como="h2" id="h-form" lineas={['¿Hablamos de', 'una alianza?']} />
-    <p class="prosa">
-      Déjanos lo básico y te escribimos. Si prefieres contarlo con detalle,{' '}
-      <a href="/aliados/">usa el formulario completo</a>.
-    </p>
-    <Formulario tipo="alianza-corta" etiqueta="Contacto rápido para alianzas">
-      <Campo id="institucion" etiqueta="Institución o empresa" requerido autocomplete="organization" />
-      <Campo id="correo" etiqueta="Correo electrónico" tipo="email" requerido autocomplete="email" inputmode="email" />
-      <Campo id="mensaje" etiqueta="¿Qué tienen en mente?" textarea requerido />
-    </Formulario>
+  <!-- ========== 9 · CIERRE A SANGRE CON FORMULARIO ========== -->
+  <section class="sangre sangre--cierre cuy-zona" aria-labelledby="h-form">
+    <div class="sangre__media">
+      <Picture
+        src={fGrupal}
+        alt=""
+        widths={[720, 1440]}
+        width={1440}
+        height={1440}
+        sizes="100vw"
+        formats={['avif']}
+        fallbackFormat="webp"
+        loading="lazy"
+      />
+    </div>
+    <div class="sangre__velo"></div>
+
+    <div class="contenedor sangre__contenido">
+      <TituloLineas como="h2" id="h-form" lineas={['¿Hablamos de', 'una alianza?']} />
+      <p class="prosa">
+        Déjanos lo básico y te escribimos. Si prefieres contarlo con detalle,{' '}
+        <a href="/aliados/">usa el formulario completo</a>.
+      </p>
+      <Formulario tipo="alianza-corta" etiqueta="Contacto rápido para alianzas">
+        <Campo id="institucion" etiqueta="Institución o empresa" requerido autocomplete="organization" />
+        <Campo id="correo" etiqueta="Correo electrónico" tipo="email" requerido autocomplete="email" inputmode="email" />
+        <Campo id="mensaje" etiqueta="¿Qué tienen en mente?" textarea requerido />
+      </Formulario>
+    </div>
   </section>
 
   <script>
