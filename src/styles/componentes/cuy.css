@@ -1,66 +1,52 @@
-/* El cuy de Ccaytos: la cara. Mascota original de la organización.
-   Todas las piezas se animan por separado. Cero colores escritos a mano.
+/* El cuy de Ccaytos — propuesta B: volumen por degradados, sin contorno.
 
-   El CONTORNO marrón es lo que lo convierte en ilustración y, de paso, lo que
-   hace que la franja clara se vea sobre el fondo crudo y sobre una foto. */
+   Cero colores escritos a mano: los matices salen de `color-mix` entre tokens.
+   Sin contorno el borde lo marca la parada oscura del degradado, que es lo que
+   lo separa del fondo crudo sin convertirlo en una pegatina. */
 
 .cuy {
+  display: block;
   inline-size: 6rem;
   block-size: auto;
   overflow: visible;
-  stroke: var(--color-marca-marron);
-  stroke-width: 3;
-  stroke-linejoin: round;
-  stroke-linecap: round;
+
+  --_oro-luz: color-mix(in srgb, var(--color-adorno-oro) 62%, var(--color-adorno-claro));
+  --_oro-sombra: color-mix(in srgb, var(--color-adorno-oro) 62%, var(--color-marca-marron));
+  --_claro-sombra: color-mix(in srgb, var(--color-adorno-claro) 86%, var(--color-marca-marron));
+  --_rosa: color-mix(in srgb, var(--color-accion-fondo) 24%, var(--color-adorno-claro));
+  --_rosa-fuerte: color-mix(in srgb, var(--color-accion-fondo) 34%, var(--color-adorno-claro));
 }
 
-.cuy__cuerpo { fill: var(--color-adorno-oro); }
-.cuy__oreja  { fill: var(--color-marca-marron); }
+/* Paradas de los degradados */
+.cuy__piel-0 { stop-color: var(--_oro-luz); }
+.cuy__piel-1 { stop-color: var(--color-adorno-oro); }
+.cuy__piel-2 { stop-color: var(--_oro-sombra); }
+.cuy__claro-0 { stop-color: var(--color-adorno-claro); }
+.cuy__claro-1 { stop-color: var(--_claro-sombra); }
 
-/* Interior de la oreja y cachetes: el rosa es lo que remata la ternura. */
-.cuy__oreja-dentro {
-  fill: color-mix(in srgb, var(--color-accion-fondo) 22%, var(--color-adorno-claro));
-  stroke: none;
-}
-.cuy__cachetes ellipse {
-  fill: color-mix(in srgb, var(--color-accion-fondo) 30%, transparent);
-  stroke: none;
-}
-/* Las manitas son rosadas; las patas traseras, oscuras. Como en la referencia. */
-.cuy__pata {
-  fill: color-mix(in srgb, var(--color-accion-fondo) 24%, var(--color-adorno-claro));
-}
-.cuy__pies path {
-  fill: color-mix(in srgb, var(--color-marca-marron) 72%, var(--color-adorno-oro));
-}
-
-/* Manchas internas: sin contorno, para que el dibujo no se vuelva un mapa. */
-.cuy__blaze  { fill: var(--color-adorno-claro); stroke: none; }
-.cuy__ojo    { fill: var(--color-base-texto); stroke: none; }
-.cuy__brillo { fill: var(--color-adorno-claro); stroke: none; }
+.cuy__oreja  { fill: var(--_oro-sombra); }
+.cuy__dentro { fill: var(--_rosa); }
+.cuy__ojo    { fill: var(--color-base-texto); }
+.cuy__brillo { fill: var(--color-adorno-claro); }
 .cuy__brillo--chico { opacity: 0.8; }
-.cuy__nariz  { fill: color-mix(in srgb, var(--color-accion-fondo) 48%, var(--color-adorno-claro)); stroke-width: 2; }
-
-.cuy__diente {
-  fill: var(--color-adorno-claro);
-  stroke-width: 2;
-}
-
+.cuy__nariz  { fill: var(--_rosa-fuerte); }
+.cuy__pata   { fill: var(--_rosa-fuerte); }
+.cuy__diente { fill: var(--color-adorno-claro); }
+.cuy__pies path { fill: color-mix(in srgb, var(--color-marca-marron) 72%, var(--color-adorno-oro)); }
 
 .cuy__labio,
-.cuy__surco,
-.cuy__dedos {
+.cuy__surco {
   fill: none;
   stroke: var(--color-marca-marron);
   stroke-width: 2.4;
+  stroke-linecap: round;
   stroke-linejoin: round;
 }
-.cuy__dedos { stroke-width: 2; opacity: 0.7; }
-
 
 /* ---- Vida propia: respira, parpadea y mueve las orejas ---- */
 
 .cuy__cuerpo {
+  transform-box: view-box;
   transform-origin: 110px 278px;
   animation: cuy-respirar 3.4s ease-in-out infinite;
 }
@@ -70,6 +56,7 @@
 }
 
 .cuy__ojos {
+  transform-box: view-box;
   transform-origin: 110px 88px;
   animation: cuy-parpadear 5.5s infinite;
 }
@@ -79,6 +66,7 @@
 }
 
 .cuy__orejas {
+  transform-box: view-box;
   transform-origin: 110px 55px;
   animation: cuy-orejear 4.8s ease-in-out infinite;
 }
@@ -88,16 +76,42 @@
   84%           { rotate: 4deg; }
 }
 
+/* ---- El saludo ----
+   No corre por defecto: lo enciende quien lo necesite (hoy, el preloader).
+   El origen va en el hombro de la manita, no en su centro, para que el gesto
+   sea un brazo que se levanta y no una pieza que gira sobre sí misma. */
+.cuy__pata--saluda {
+  transform-box: view-box;
+  transform-origin: 117px 183px;
+}
+
+/* La mano sube hasta la altura del morro: a media altura el gesto no se leía,
+   se quedaba en un temblor sobre el pecho. */
+@keyframes cuy-saludar {
+  0%   { rotate: 0deg; translate: 0 0; }
+  16%  { rotate: -38deg; translate: 9px -34px; }
+  36%  { rotate: 4deg; translate: 11px -38px; }
+  56%  { rotate: -34deg; translate: 9px -34px; }
+  76%  { rotate: 4deg; translate: 11px -38px; }
+  100% { rotate: 0deg; translate: 0 0; }
+}
+
 /* ---- Reacciona al cursor ---- */
 
 .cuy-zona:hover .cuy__orejas,
 .cuy-zona:focus-within .cuy__orejas { animation-duration: 1.1s; }
+
+.cuy-zona:hover .cuy__pata--saluda,
+.cuy-zona:focus-within .cuy__pata--saluda { animation: cuy-saludar 1.1s ease-in-out; }
 
 .cuy-zona:hover .cuy,
 .cuy-zona:focus-within .cuy { translate: 0 -0.4rem; }
 .cuy { transition: translate var(--motion-duracion-media) var(--motion-easing-salida); }
 
 @media (prefers-reduced-motion: reduce) {
-  .cuy__cuerpo, .cuy__ojos, .cuy__orejas { animation: none; }
+  .cuy__cuerpo,
+  .cuy__ojos,
+  .cuy__orejas,
+  .cuy__pata--saluda { animation: none !important; }
   .cuy { transition: none; }
 }

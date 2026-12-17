@@ -342,7 +342,13 @@
   opacity: 0;
   translate: 0 30%;
   scale: 0.8;
-  animation: nombre-asomar 520ms cubic-bezier(0.2, 1.6, 0.4, 1) 1.85s forwards;
+  animation: nombre-asomar 520ms cubic-bezier(0.2, 1.6, 0.4, 1) 1.8s forwards;
+}
+
+/* El cuy saluda cuando ya ha terminado de subir. La animación vive en cuy.css;
+   aquí solo se enciende, con su retardo. */
+.nombre__cuy--asoma .cuy__pata--saluda {
+  animation: cuy-saludar 900ms ease-in-out 2.3s both;
 }
 
 @keyframes nombre-asomar {

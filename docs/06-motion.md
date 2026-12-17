@@ -69,7 +69,7 @@ cada uno entrando en su tramo con `animation-range` sobre el mismo
 | 7 | **Scroll horizontal de proyectos** | `/ejes/` y sus 3 hijas | gesto / rueda / teclado | — | — | `overflow-x: auto` + `scroll-snap-type: inline mandatory` nativo | **0** | Lista horizontal con scroll nativo | Igual; `scroll-behavior: auto` |
 | 8 | **Reveal por `clip-path`** | home (bloque de ejes) | scroll | ligado | `linear` | `clip-path: polygon()` + `view()` | **0** | Imagen completa sin recortar | Imagen completa |
 | 9 | **Barra de progreso de lectura** | `pagina-contenido`, `ficha` | scroll | ligado | `linear` | `scale` + `scroll(root block)` | **0** | Barra oculta | Barra fija al 100% o oculta |
-| 10 | **Preloader: el nombre entintándose** | **solo `/`** | primera visita de la sesión | **2,4 s fijos** | salida | CSS + JS con `sessionStorage` y salida por tiempo | **0,4** | **No se muestra** (se inyecta por JS) | No se muestra |
+| 10 | **Preloader: el nombre entintándose** | **solo `/`** | primera visita de la sesión | **4 s fijos** | salida | CSS + JS con `sessionStorage` y salida por tiempo | **0,4** | **No se muestra** (se inyecta por JS) | No se muestra |
 | 11 | **Contadores de impacto** | home, `/impacto/` | entra en viewport | 900ms | `easeOutCubic` | `IntersectionObserver` | **0,6** | **El número final, ya en el HTML** | El número final, sin contar |
 | 12 | **Formularios** | `/aliados/`, `/voluntariado/`, `/contacto/` | envío | — | — | `fetch` + estados + `aria-live` | **0,8** | `<form>` nativo con `action` | Igual |
 | 13 | **Cerrar menú móvil con Escape** | todas | tecla Escape | — | — | listener sobre `<details>` | **0,15** | El menú abre y cierra con el `<summary>` | Igual |
@@ -304,4 +304,6 @@ Decisiones de diseño tomadas al construirlo, que no estaban en la tabla:
 | Definición del hilo | ✅ 2026-12-10 · se trenza | CLI |
 | **Preloader: sí o no** | ✅ 2026-12-10 · **sí** | CLI |
 | Variante del preloader | ✅ 2026-12-15 · **trazo entintado** (el nombre a contorno que el ovillo entinta, y el cuy) | CLI |
+| Dibujo de la mascota | ✅ 2026-12-17 · **propuesta B** del banco: cuerpo entero con volumen por degradados, sin contorno | CLI |
+| Duración del preloader | ✅ 2026-12-17 · **4 s**: el cuy saluda y la pantalla se queda casi un segundo más | CLI |
 | Aplazar 3D, galería Unwoven y contadores de hilos | ⬜ | CLI |

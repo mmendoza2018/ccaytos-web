@@ -9,7 +9,7 @@
  * Reglas de producción:
  *   · Solo en la home, nunca en rutas internas.
  *   · Solo en la PRIMERA visita de la sesión.
- *   · Duración FIJA de 2,4 s: la animación se ve entera aunque la página ya esté
+ *   · Duración FIJA de 4 s: la animación se ve entera aunque la página ya esté
  *     cargada, y sale igual aunque algo tarde. Decisión del cliente.
  *   · El contenido de debajo ya está renderizado; el preloader solo lo cubre.
  *   · Nace con `hidden` y lo destapa el script: SIN JavaScript no aparece nunca.
@@ -133,8 +133,10 @@ const variantes = dev
     // DURACIÓN FIJA, decidida por el cliente: la animación se ve entera aunque la
     // página ya esté cargada. No se corta con `load`. El coste en espera percibida
     // es deliberado (docs/06-motion.md §El preloader).
-    // 2,4 s: el cuy asoma a los 1,75 s y necesita terminar de entrar.
-    const DURACION = 2400;
+    // 4 s, repartidos: el nombre se entinta hasta 1,85 s, el cuy sube a 1,8 s,
+    // saluda de 2,3 a 3,2 s y la pantalla se queda casi un segundo más antes de
+    // salir. Esa pausa es lo que evita que el saludo se corte a media mano.
+    const DURACION = 4000;
     const espera = Number(q.get('ms')) || DURACION;
 
     // En dev vienen las tres figuras: dejar solo la pedida.
