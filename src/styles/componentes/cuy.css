@@ -30,14 +30,12 @@
 }
 
 .cuy__boca,
-.cuy__dedos,
-.cuy__bigotes path {
+.cuy__dedos {
   fill: none;
   stroke: var(--color-marca-marron);
   stroke-width: 2.4;
 }
 .cuy__dedos { stroke-width: 2; opacity: 0.7; }
-.cuy__bigotes path { opacity: 0.35; stroke-width: 1.6; }
 
 /* La pose «cara» es solo la cabeza: sin manitas. */
 .cuy--cara .cuy__patas { display: none; }
@@ -45,7 +43,7 @@
 /* ---- Vida propia: respira, parpadea y mueve las orejas ---- */
 
 .cuy__cuerpo {
-  transform-origin: 70px 105px;
+  transform-origin: 70px 110px;
   animation: cuy-respirar 3.4s ease-in-out infinite;
 }
 @keyframes cuy-respirar {
@@ -54,7 +52,7 @@
 }
 
 .cuy__ojos {
-  transform-origin: 70px 55px;
+  transform-origin: 70px 54px;
   animation: cuy-parpadear 5.5s infinite;
 }
 @keyframes cuy-parpadear {
@@ -63,7 +61,7 @@
 }
 
 .cuy__orejas {
-  transform-origin: 70px 50px;
+  transform-origin: 70px 52px;
   animation: cuy-orejear 4.8s ease-in-out infinite;
 }
 @keyframes cuy-orejear {

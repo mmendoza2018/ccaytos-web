@@ -65,3 +65,48 @@
   font-weight: var(--font-weight-fuerte);
   box-shadow: inset 0 -2px 0 var(--color-accion-fondo);
 }
+
+
+/* ===========================================================================
+   LA CABECERA SOBRE EL HERO
+
+   En la home el hero tiene que ganar la pantalla entera: la cabecera deja de
+   ocupar sitio en el flujo (pasa a `fixed`) y no aparece hasta que se empieza a
+   hacer scroll. Scroll-driven animation pura, 0 KB de JavaScript.
+   =========================================================================== */
+
+[data-cabecera-hero] .cabecera {
+  position: fixed;
+  inset-inline: 0;
+}
+
+@supports (animation-timeline: scroll()) {
+  [data-cabecera-hero] .cabecera {
+    animation: cabecera-entrar linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 16svb;
+  }
+}
+
+@keyframes cabecera-entrar {
+  from { translate: 0 -100%; opacity: 0; }
+  to   { translate: 0 0; opacity: 1; }
+}
+
+/* Con el teclado la navegación tiene que ser alcanzable aunque no se haya hecho
+   scroll: al entrar el foco, la cabecera baja. */
+[data-cabecera-hero] .cabecera:focus-within {
+  animation: none;
+  translate: 0 0;
+  opacity: 1;
+}
+
+/* Sin movimiento, visible siempre: vale más una cabecera de sobra que una
+   navegación escondida. */
+@media (prefers-reduced-motion: reduce) {
+  [data-cabecera-hero] .cabecera {
+    animation: none !important;
+    translate: none;
+    opacity: 1;
+  }
+}

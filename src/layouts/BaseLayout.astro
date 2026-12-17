@@ -19,10 +19,21 @@ interface Props {
   sinBarraCta?: boolean;
   /** Preloader: SOLO la home. Ver docs/06-motion.md, efecto 10. */
   preloader?: boolean;
+  /** La cabecera flota sobre el hero y no aparece hasta que se hace scroll.
+   *  Solo donde hay un hero a sangre que deba ganar la pantalla entera. */
+  cabeceraSobreHero?: boolean;
 }
 
-const { title, description, ogImage, jsonLd, noindex, sinBarraCta = false, preloader = false } =
-  Astro.props;
+const {
+  title,
+  description,
+  ogImage,
+  jsonLd,
+  noindex,
+  sinBarraCta = false,
+  preloader = false,
+  cabeceraSobreHero = false,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -48,7 +59,7 @@ const { title, description, ogImage, jsonLd, noindex, sinBarraCta = false, prelo
     <Seo {title} {description} {ogImage} {jsonLd} {noindex} />
   </head>
 
-  <body>
+  <body data-cabecera-hero={cabeceraSobreHero ? '' : undefined}>
     {preloader && <Preloader />}
 
     <a class="saltar" href="#contenido">Saltar al contenido</a>

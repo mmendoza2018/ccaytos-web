@@ -170,10 +170,9 @@
 }
 @media (width < 48rem) { .cuy-asoma { inline-size: 4.5rem; inset-inline-end: 1rem; } }
 
-/* En la foto del hero los voluntarios sostienen un cartel redondo de la
-   organización que cae justo detrás del titular. Subiendo el encuadre manda a
-   las caras y a las máscaras, que es lo que vale, y deja el cartel abajo. */
-.sangre--hero .sangre__media img { object-position: 50% 26%; }
+/* El hero encuadra la parte ALTA de la foto: ahí están las caras. Centrado se
+   iba al cartel redondo que sostienen y cortaba a la gente por arriba. */
+.sangre--hero .sangre__media img { object-position: 50% 0%; }
 
 /* El cierre a sangre lleva formulario: el velo tiene que cubrir más. */
 .sangre--cierre .sangre__velo {
