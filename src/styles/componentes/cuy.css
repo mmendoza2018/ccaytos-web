@@ -1,32 +1,51 @@
-/* El cuy de Ccaytos. Mascota original, no la de ninguna otra marca.
-   Todas las piezas se animan por separado. Cero colores escritos a mano. */
+/* El cuy de Ccaytos: la cara. Mascota original de la organización.
+   Todas las piezas se animan por separado. Cero colores escritos a mano.
 
-.cuy { inline-size: 6rem; block-size: auto; overflow: visible; }
+   El CONTORNO marrón es lo que lo convierte en ilustración y, de paso, lo que
+   hace que la franja clara se vea sobre el fondo crudo y sobre una foto. */
 
-.cuy__cuerpo  { fill: var(--color-adorno-oro); }
-.cuy__mancha  { fill: var(--color-marca-marron); opacity: 0.9; }
-.cuy__oreja   { fill: var(--color-marca-marron); }
-.cuy__ojo     { fill: var(--color-base-texto); }
-.cuy__brillo  { fill: #FFF; }
-.cuy__nariz   { fill: var(--color-accion-fondo); }
-.cuy__patas   { fill: var(--color-marca-marron); }
-
-.cuy__boca,
-.cuy__bigotes path {
-  fill: none;
-  stroke: var(--color-base-texto);
-  stroke-width: 2;
+.cuy {
+  inline-size: 6rem;
+  block-size: auto;
+  overflow: visible;
+  stroke: var(--color-marca-marron);
+  stroke-width: 3;
+  stroke-linejoin: round;
   stroke-linecap: round;
 }
-.cuy__bigotes path { opacity: 0.45; stroke-width: 1.5; }
 
-/* En la pose «asomando» el cuy aparece tras un borde: sin patas. */
-.cuy--asomando .cuy__patas { display: none; }
+.cuy__cuerpo { fill: var(--color-adorno-oro); }
+.cuy__oreja  { fill: var(--color-marca-marron); }
+.cuy__pata   { fill: var(--color-adorno-oro); }
 
-/* ---- Vida propia: respira y parpadea ---- */
+/* Manchas internas: sin contorno, para que el dibujo no se vuelva un mapa. */
+.cuy__blaze  { fill: var(--color-adorno-claro); stroke: none; }
+.cuy__ojo    { fill: var(--color-base-texto); stroke: none; }
+.cuy__brillo { fill: var(--color-adorno-claro); stroke: none; }
+.cuy__nariz  { fill: color-mix(in srgb, var(--color-accion-fondo) 48%, var(--color-adorno-claro)); stroke-width: 2; }
+
+.cuy__dientes rect {
+  fill: var(--color-adorno-claro);
+  stroke-width: 2;
+}
+
+.cuy__boca,
+.cuy__dedos,
+.cuy__bigotes path {
+  fill: none;
+  stroke: var(--color-marca-marron);
+  stroke-width: 2.4;
+}
+.cuy__dedos { stroke-width: 2; opacity: 0.7; }
+.cuy__bigotes path { opacity: 0.35; stroke-width: 1.6; }
+
+/* La pose «cara» es solo la cabeza: sin manitas. */
+.cuy--cara .cuy__patas { display: none; }
+
+/* ---- Vida propia: respira, parpadea y mueve las orejas ---- */
 
 .cuy__cuerpo {
-  transform-origin: 60px 96px;
+  transform-origin: 70px 105px;
   animation: cuy-respirar 3.4s ease-in-out infinite;
 }
 @keyframes cuy-respirar {
@@ -35,7 +54,7 @@
 }
 
 .cuy__ojos {
-  transform-origin: 60px 54px;
+  transform-origin: 70px 55px;
   animation: cuy-parpadear 5.5s infinite;
 }
 @keyframes cuy-parpadear {
@@ -44,7 +63,7 @@
 }
 
 .cuy__orejas {
-  transform-origin: 60px 30px;
+  transform-origin: 70px 50px;
   animation: cuy-orejear 4.8s ease-in-out infinite;
 }
 @keyframes cuy-orejear {

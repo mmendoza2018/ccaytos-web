@@ -137,7 +137,7 @@
   grid-auto-rows: 10rem;
   margin-block-start: var(--space-8);
 }
-.mosaico figure { margin: 0; overflow: hidden; border-radius: var(--radius-md); }
+.mosaico figure { margin: 0; overflow: hidden; border-radius: var(--radius-md); block-size: 100%; }
 .mosaico img { inline-size: 100%; block-size: 100%; object-fit: cover; }
 
 /* Ninguna pieza igual a la anterior: ahí está la irregularidad. */
@@ -149,6 +149,7 @@
 .mosaico > :nth-child(6) { grid-column: span 3; }
 .mosaico > :nth-child(7) { grid-column: span 3; grid-row: span 2; }
 .mosaico > :nth-child(8) { grid-column: span 3; }
+.mosaico > :nth-child(9) { grid-column: span 3; }
 
 @media (width < 48rem) {
   .mosaico { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 8rem; }
@@ -169,6 +170,11 @@
 }
 @media (width < 48rem) { .cuy-asoma { inline-size: 4.5rem; inset-inline-end: 1rem; } }
 
+/* En la foto del hero los voluntarios sostienen un cartel redondo de la
+   organización que cae justo detrás del titular. Subiendo el encuadre manda a
+   las caras y a las máscaras, que es lo que vale, y deja el cartel abajo. */
+.sangre--hero .sangre__media img { object-position: 50% 26%; }
+
 /* El cierre a sangre lleva formulario: el velo tiene que cubrir más. */
 .sangre--cierre .sangre__velo {
   background: linear-gradient(
@@ -178,6 +184,11 @@
   );
 }
 .sangre--cierre .sangre__contenido { align-self: center; }
+
+/* La foto del cierre es cuadrada y el grupo está en su mitad baja. Sin esto el
+   recorte se queda en la copa del árbol y los voluntarios salen cortados por el
+   borde de abajo. */
+.sangre--cierre .sangre__media img { object-position: 50% 62%; }
 .sangre--cierre .campo__etiqueta,
 .sangre--cierre .prosa { color: #FFF; }
 .sangre--cierre .prosa a,

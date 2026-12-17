@@ -1,71 +1,88 @@
 ---
 /**
- * El cuy de Ccaytos — mascota ORIGINAL.
+ * El cuy de Ccaytos — la cara. Mascota original de la organización.
  *
- * No es el cuy del BCP: ese es un personaje publicitario de otra empresa y usarlo
- * le crearía un problema legal a la organización. Este está dibujado desde cero con
- * la paleta de la marca (docs/04-design-system.md).
+ * Dibujado a partir de una referencia fotográfica de cuy: pelaje a dos tonos,
+ * orejas caídas, hocico grande y ojos redondos. Los trazos son propios.
  *
- * Construido por piezas separadas para poder animarlo: orejas, ojos, nariz, patas y
- * bigotes van en grupos propios. Todo con tokens, ningún color escrito a mano.
+ * Lo que hace que lea como CUY y no como gato —que era el problema del dibujo
+ * anterior—:
+ *   · cabeza ancha y baja, no un círculo
+ *   · orejas pequeñas CAÍDAS a los lados, no redondas y hacia arriba
+ *   · hocico grande ocupando el tercio inferior
+ *   · los dos incisivos: es el rasgo que lo identifica al instante
+ *
+ * Construido por piezas separadas para poder animarlo: orejas, ojos, hocico y
+ * patas van en grupos propios. Todo con tokens, ningún color escrito a mano.
  *
  * Decorativo: aria-hidden. Nunca comunica nada que no esté en texto.
  */
 interface Props {
-  /** `asomando` recorta las patas: el cuy aparece tras un borde. */
-  pose?: 'completo' | 'asomando';
+  /** `asomado` añade las manitas agarradas a un borde. */
+  pose?: 'cara' | 'asomado';
   class?: string;
 }
-const { pose = 'completo', class: clase = '' } = Astro.props;
+const { pose = 'cara', class: clase = '' } = Astro.props;
 ---
 
 <svg
   class:list={['cuy', `cuy--${pose}`, clase]}
-  viewBox="0 0 120 100"
+  viewBox="0 0 140 120"
   aria-hidden="true"
   focusable="false"
 >
-  {/* Orejas: se mueven por separado */}
+  {/* Orejas: pétalos grandes que CUELGAN por fuera de la silueta, por debajo del
+      punto más ancho de la cabeza. Si quedan dentro no se ven, y si van redondas
+      y arriba el dibujo se vuelve un oso. Son lo que más delata al cuy después
+      de los dientes. */}
   <g class="cuy__orejas">
-    <ellipse class="cuy__oreja cuy__oreja--izq" cx="34" cy="26" rx="11" ry="9" transform="rotate(-18 34 26)" />
-    <ellipse class="cuy__oreja cuy__oreja--der" cx="86" cy="26" rx="11" ry="9" transform="rotate(18 86 26)" />
+    <path class="cuy__oreja" d="M38,46 C24,43 8,52 4,68 C1,81 12,91 24,86 C34,82 40,66 38,46 Z" />
+    <path class="cuy__oreja" d="M102,46 C116,43 132,52 136,68 C139,81 128,91 116,86 C106,82 100,66 102,46 Z" />
   </g>
 
-  {/* Cuerpo: un cuy es casi todo cuerpo, sin cuello */}
+  {/* La cabeza: ancha a la altura de los ojos y afilándose a un mentón romo. */}
   <path
     class="cuy__cuerpo"
-    d="M60,14 C86,14 104,32 104,58 C104,82 86,96 60,96 C34,96 16,82 16,58 C16,32 34,14 60,14 Z"
+    d="M70,14 C101,14 122,33 122,56 C122,72 114,84 101,93 C92,99 81,105 70,105 C59,105 48,99 39,93 C26,84 18,72 18,56 C18,33 39,14 70,14 Z"
   />
 
-  {/* Mancha del lomo: el guiño a los colores de la marca */}
+  {/* La franja clara: redondeada arriba y ENSANCHÁNDOSE hasta cubrir el morro,
+      como el pelaje de la referencia. No es un parche pegado ni un pico. */}
   <path
-    class="cuy__mancha"
-    d="M60,14 C74,14 86,20 94,31 C84,38 72,41 60,41 C48,41 36,38 26,31 C34,20 46,14 60,14 Z"
+    class="cuy__blaze"
+    d="M64,38 C66,32 74,32 76,38 C84,54 90,70 91,83 C92,94 82,104 70,104 C58,104 48,94 49,83 C50,70 56,54 64,38 Z"
   />
 
-  {/* Ojos */}
+  {/* Ojos: grandes, redondos y muy separados. */}
   <g class="cuy__ojos">
-    <circle class="cuy__ojo" cx="45" cy="54" r="6" />
-    <circle class="cuy__ojo" cx="75" cy="54" r="6" />
-    <circle class="cuy__brillo" cx="47" cy="52" r="2" />
-    <circle class="cuy__brillo" cx="77" cy="52" r="2" />
+    <circle class="cuy__ojo" cx="44" cy="55" r="11" />
+    <circle class="cuy__ojo" cx="96" cy="55" r="11" />
+    <circle class="cuy__brillo" cx="47.5" cy="51" r="3.8" />
+    <circle class="cuy__brillo" cx="99.5" cy="51" r="3.8" />
   </g>
 
-  {/* Nariz y boca */}
+  {/* Nariz y boca: pequeñas, en la punta del morro */}
   <g class="cuy__hocico">
-    <path class="cuy__nariz" d="M60,66 L55,72 L65,72 Z" />
-    <path class="cuy__boca" d="M60,72 L60,76 M60,76 C56,80 52,79 50,76 M60,76 C64,80 68,79 70,76" />
+    <path class="cuy__nariz" d="M70,80 C73.5,80 76,82.5 76,85 C76,87.5 73.5,89 70,90.5 C66.5,89 64,87.5 64,85 C64,82.5 66.5,80 70,80 Z" />
+    <path class="cuy__boca" d="M70,90.5 L70,94 M70,94 C67,97.5 63.5,96.5 62,94 M70,94 C73,97.5 76.5,96.5 78,94" />
   </g>
 
-  {/* Bigotes */}
+  {/* Los dos incisivos */}
+  <g class="cuy__dientes">
+    <rect x="66.1" y="94.5" width="3.6" height="7.5" rx="1.3" />
+    <rect x="70.3" y="94.5" width="3.6" height="7.5" rx="1.3" />
+  </g>
+
+  {/* Bigotes: apenas insinuados, como en la referencia */}
   <g class="cuy__bigotes">
-    <path d="M44,70 L26,66 M44,74 L26,76" />
-    <path d="M76,70 L94,66 M76,74 L94,76" />
+    <path d="M50,84 L27,79 M50,90 L29,94" />
+    <path d="M90,84 L113,79 M90,90 L111,94" />
   </g>
 
-  {/* Patas delanteras: se recortan en la pose «asomando» */}
+  {/* Manitas agarradas al borde: solo en la pose «asomado». */}
   <g class="cuy__patas">
-    <ellipse cx="41" cy="94" rx="9" ry="6" />
-    <ellipse cx="79" cy="94" rx="9" ry="6" />
+    <path class="cuy__pata" d="M42,120 C39,109 43,99 52,99 C60,99 63,106 62,120 Z" />
+    <path class="cuy__pata" d="M98,120 C101,109 97,99 88,99 C80,99 77,106 78,120 Z" />
+    <path class="cuy__dedos" d="M49,103 L48,114 M56,102 L56,114 M91,103 L92,114 M84,102 L84,114" />
   </g>
 </svg>

@@ -6,7 +6,15 @@ html { -webkit-text-size-adjust: 100%; }
 
 body { min-block-size: 100svb; -webkit-font-smoothing: antialiased; }
 
-img, picture, video, canvas, svg { display: block; max-inline-size: 100%; }
+img, video, canvas, svg { display: block; max-inline-size: 100%; }
+
+/* Astro `<Picture>` intercala un `<picture>` entre el contenedor y el `<img>`, y
+   esa caja no tiene altura. Sin esto, cualquier `block-size: 100%` del img se
+   resuelve contra una caja automática, cae a la proporción original de la foto y
+   `object-fit: cover` queda INERTE: la foto no llena su recuadro y el recorte se
+   ancla arriba. `contents` quita la caja del layout sin tocar el DOM, así que los
+   selectores `… > picture > img` siguen funcionando. */
+picture { display: contents; }
 
 input, button, textarea, select { font: inherit; color: inherit; }
 

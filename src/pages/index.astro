@@ -31,6 +31,8 @@ import fLimpieza from '../assets/fotos/limpieza-voluntarios.jpg';
 import fBandas from '../assets/fotos/bandas.jpg';
 import fPaseo from '../assets/fotos/paseo.jpg';
 import fPaka from '../assets/fotos/ccaytos-paka.jpg';
+import fGrupal2 from '../assets/fotos/foto-grupal-2.jpg';
+import fMesa from '../assets/fotos/momentos-inolvidables.jpg';
 
 const ruta = '/';
 const d = rutas[ruta];
@@ -63,15 +65,20 @@ const colaborar = [
   { nombre: 'Voluntariado corporativo', texto: 'Tu equipo, en jornadas con nosotros.', ruta: '/aliados/' },
 ];
 
+// `cols` es el ancho de cada pieza en la rejilla de 6 columnas. Sirve para dos
+// cosas: el `sizes` de cada foto —antes todas pedían 33vw ocuparan lo que
+// ocuparan— y para comprobar que las nueve embaldosan un rectángulo cerrado.
+// Nueve piezas: 3+3 · 2+1 · 2+3 · 3+3 · 3 = 5 filas completas, sin huecos.
 const mosaico = [
-  { src: fGrupal, alt: 'Una veintena de voluntarios posando bajo los árboles de un parque de Arequipa.' },
-  { src: fLimpieza, alt: 'Voluntaria repartiendo bolsas durante una jornada de limpieza en el Corso.' },
-  { src: fBandas, alt: 'Grupo de jóvenes músicos sosteniendo donaciones de aceite y alimentos.' },
-  { src: fPaseo, alt: 'Voluntarios en una salida de integración al aire libre.' },
-  { src: fUnsa, alt: 'Presentación de Ccaytos ante un auditorio universitario.' },
-  { src: fPaka, alt: 'Actividad de Ccaytos en el proyecto PAKA.' },
-  { src: fRecreativas, alt: 'Juego al aire libre con la cordillera de Arequipa detrás.' },
-  { src: fBotellas, alt: 'Voluntarios mostrando las bolsas de botellas recogidas, con el Misti al fondo.' },
+  { src: fGrupal2, cols: 3, alt: 'Una veintena de voluntarios posando en un mirador de tierra, con los cerros secos de Arequipa y el cielo despejado detrás.' },
+  { src: fLimpieza, cols: 3, alt: 'Voluntaria repartiendo bolsas durante una jornada de limpieza en el Corso.' },
+  { src: fBandas, cols: 2, alt: 'Grupo de jóvenes músicos sosteniendo donaciones de aceite y alimentos.' },
+  { src: fPaseo, cols: 1, alt: 'Voluntarios en una salida de integración al aire libre.' },
+  { src: fUnsa, cols: 2, alt: 'Presentación de Ccaytos ante un auditorio universitario.' },
+  { src: fPaka, cols: 3, alt: 'Actividad de Ccaytos en el proyecto PAKA.' },
+  { src: fRecreativas, cols: 3, alt: 'Juego al aire libre con la cordillera de Arequipa detrás.' },
+  { src: fBotellas, cols: 3, alt: 'Voluntarios mostrando las bolsas de botellas recogidas, con el Misti al fondo.' },
+  { src: fMesa, cols: 3, alt: 'Voluntarios compartiendo el almuerzo en una mesa larga bajo un toldo azul.' },
 ];
 ---
 
@@ -82,7 +89,7 @@ const mosaico = [
   preloader={true}
 >
   <!-- ========== 1 · HERO A SANGRE ========== -->
-  <section class="sangre cuy-zona" data-hilo-cursor aria-labelledby="h-hero">
+  <section class="sangre sangre--hero cuy-zona" data-hilo-cursor aria-labelledby="h-hero">
     <div class="sangre__media zoom-lento">
       <Picture
         src={fCorso}
@@ -115,7 +122,7 @@ const mosaico = [
       </div>
     </div>
 
-    <Cuy pose="asomando" class="cuy-asoma" />
+    <Cuy pose="asomado" class="cuy-asoma" />
   </section>
 
   <!-- ========== 2 · DECLARACIÓN: solo tipografía, enorme ========== -->
@@ -228,10 +235,10 @@ const mosaico = [
             <Picture
               src={f.src}
               alt={f.alt}
-              widths={[400, 800]}
-              width={800}
-              height={600}
-              sizes="(min-width: 48rem) 33vw, 50vw"
+              widths={f.cols >= 3 ? [480, 960] : [320, 640]}
+              width={f.cols >= 3 ? 960 : 640}
+              height={f.cols >= 3 ? 640 : 480}
+              sizes={`(min-width: 48rem) ${Math.round((f.cols / 6) * 100)}vw, 50vw`}
               formats={['avif']}
               fallbackFormat="webp"
               loading="lazy"

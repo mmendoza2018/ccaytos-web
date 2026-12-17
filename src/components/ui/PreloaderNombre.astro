@@ -89,27 +89,32 @@ const letras = [...PALABRA];
   {/* ===== TRAZO ===== */}
   {
     modo === 'trazo' && (
-      <div class="nombre__pista nombre__pista--viaje">
-        {/* Dos copias exactas: la de abajo es el contorno vacío, la de arriba va
-            entintada y se descubre de izquierda a derecha. */}
-        <p class="nombre__palabra nombre__palabra--contorno">{PALABRA}</p>
-        <p class="nombre__palabra nombre__palabra--tinta">{PALABRA}</p>
+      <div class="nombre__escena">
+        {/* La pista mide EXACTAMENTE la palabra: el recorrido del ovillo se
+            calcula sobre su ancho, así que nada más puede vivir dentro. */}
+        <div class="nombre__pista">
+          {/* Dos copias exactas: la de abajo es el contorno vacío, la de arriba
+              va entintada y se descubre de izquierda a derecha. */}
+          <p class="nombre__palabra nombre__palabra--contorno">{PALABRA}</p>
+          <p class="nombre__palabra nombre__palabra--tinta">{PALABRA}</p>
 
-        <div class="nombre__carril">
-          <div class="nombre__viajero nombre__viajero--alto">
-          <svg class="nombre__ovillo" viewBox="0 0 60 60" focusable="false">
-            <g class="nombre__ovillo-g">
-              <circle class="nombre__vuelta" cx="30" cy="30" r="22" />
-              <ellipse class="nombre__vuelta" cx="30" cy="30" rx="22" ry="10" />
-              <ellipse class="nombre__vuelta" cx="30" cy="30" rx="10" ry="22" />
-              <ellipse class="nombre__vuelta" cx="30" cy="30" rx="19" ry="19" transform="rotate(35 30 30)" />
-            </g>
-          </svg>
-        </div>
+          <div class="nombre__carril">
+            <div class="nombre__viajero nombre__viajero--alto">
+              <svg class="nombre__ovillo" viewBox="0 0 60 60" focusable="false">
+                <g class="nombre__ovillo-g">
+                  <circle class="nombre__vuelta" cx="30" cy="30" r="22" />
+                  <ellipse class="nombre__vuelta" cx="30" cy="30" rx="22" ry="10" />
+                  <ellipse class="nombre__vuelta" cx="30" cy="30" rx="10" ry="22" />
+                  <ellipse class="nombre__vuelta" cx="30" cy="30" rx="19" ry="19" transform="rotate(35 30 30)" />
+                </g>
+              </svg>
+            </div>
+          </div>
         </div>
 
-        {/* El cuy asoma por debajo cuando el nombre ya está entintado. */}
-        <Cuy class="nombre__cuy nombre__cuy--asoma" pose="asomando" />
+        {/* El cuy asoma al final, FUERA de la pista: se mete un poco por detrás
+            de la última letra, nunca por delante. */}
+        <Cuy class="nombre__cuy nombre__cuy--asoma" pose="asomado" />
       </div>
     )
   }
