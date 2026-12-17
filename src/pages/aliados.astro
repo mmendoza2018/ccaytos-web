@@ -1,16 +1,25 @@
 ---
-import { Picture } from 'astro:assets';
+/**
+ * `/aliados/` — página de CONVERSIÓN para empresas e instituciones.
+ *
+ * Forma propia: dos columnas. El formulario se queda fijo a la izquierda
+ * mientras los argumentos —modalidades, razones, con quién ya trabajamos— pasan
+ * por la derecha. Es el patrón de una página que tiene que convencer y recoger
+ * datos a la vez, y cumple sola la regla nº 1: la empresa ve el formulario
+ * desde el primer momento, sin buscarlo.
+ *
+ * En el marcado los argumentos van ANTES que el formulario: en móvil, donde las
+ * dos columnas se apilan, se lee primero por qué y luego se rellena. En
+ * escritorio la rejilla los recoloca.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Cuy from '../components/ui/Cuy.astro';
-import Boton from '../components/ui/Boton.astro';
 import Campo from '../components/ui/Campo.astro';
+import Cuy from '../components/ui/Cuy.astro';
 import Formulario from '../components/ui/Formulario.astro';
 import Marquee from '../components/ui/Marquee.astro';
 import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas, migasDe } from '../data/rutas.js';
 import { paginaWeb, migas } from '../data/jsonld.js';
-import fotoHero from '../assets/fotos/limpieza-con-ism.jpg';
-import fotoCierre from '../assets/fotos/bienvenida-3.jpg';
 
 const ruta = '/aliados/';
 const d = rutas[ruta];
@@ -63,152 +72,90 @@ const razones = [
   title={d.title}
   description={d.description}
   jsonLd={[paginaWeb(d.h1, ruta), migas(migasDe(ruta))]}
-  cabeceraSobreHero={true}
 >
-  <!-- ========== 1 · HERO A SANGRE ========== -->
-  <section class="sangre sangre--hero cuy-zona" style="--_encuadre: 50% 42%" aria-labelledby="h-hero">
-    <div class="sangre__media zoom-lento">
-      <Picture
-        src={fotoHero}
-        alt="Voluntarios con chalecos verdes durante una jornada de limpieza en la calle, junto al cartel de Ccaytos AQP."
-        widths={[720, 1440]}
-        width={1440}
-        height={1080}
-        sizes="100vw"
-        formats={['avif']}
-        fallbackFormat="webp"
-        loading="eager"
-      />
-    </div>
-    <div class="sangre__velo"></div>
-
-    <div class="contenedor sangre__contenido">
-      <p class="hero__sobre">Alianzas · Arequipa</p>
-      <TituloLineas
-        como="h1"
-        id="h-hero"
-        class="hero__titulo"
-        lineas={['Construyamos', 'alianzas que', 'transformen']}
-      />
-      <p class="prosa">
-        El trabajo articulado permite alcanzar mayores resultados y generar un
-        impacto positivo en nuestra comunidad.
-      </p>
-      <div class="grupo hero__acciones">
-        <Boton href="#h-form">Escríbenos</Boton>
-      </div>
-    </div>
-
-    <Cuy pose="asomado" class="cuy-asoma" />
-  </section>
-
-  <!-- ========== 2 · DECLARACIÓN ========== -->
-  <section class="declaracion" aria-labelledby="h-buscamos">
-    <div class="contenedor">
-      <p class="declaracion__texto declaracion__texto--medio" id="h-buscamos">
-        {
-          'Un hilo solo no aguanta. Una alianza, sí.'
-            .split(' ')
-            .map((palabra, i) => (
-              <>
-                <span class="manifiesto__palabra" style={`animation-delay:${i * 18}ms`}>
-                  {palabra}
-                </span>{' '}
-              </>
-            ))
-        }
-      </p>
-      <p class="declaracion__pie">
-        Buscamos alianzas estratégicas con instituciones, empresas y organizaciones
-        comprometidas con el desarrollo social, educativo y ambiental: relaciones de
-        cooperación que impulsen proyectos, fortalezcan capacidades y generen nuevas
-        oportunidades para las poblaciones con las que trabajamos.
-      </p>
-    </div>
-  </section>
-
-  <!-- ========== 3 · MODALIDADES ========== -->
-  <section class="contenedor seccion" aria-labelledby="h-modalidades">
-    <TituloLineas como="h2" id="h-modalidades" lineas={['Cómo pueden', 'colaborar']} barrido={true} />
-    <p class="prosa">Proponemos seis modalidades de cooperación.</p>
-    <ul class="valores revelar-grupo" role="list">
-      {
-        modalidades.map((m) => (
-          <li class="valor">
-            <h3 class="valor__nombre">{m.nombre}</h3>
-            <p class="valor__texto">{m.texto}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <!-- ========== 4 · POR QUÉ ========== -->
-  <section class="seccion seccion--alt" aria-labelledby="h-porque">
-    <div class="contenedor">
-      <TituloLineas como="h2" id="h-porque" lineas={['Por qué ser', 'nuestro aliado']} barrido={true} />
-      <ul class="lista-marcada prosa" role="list">
-        {razones.map((r) => <li>{r}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <!-- ========== 5 · ALIADOS ========== -->
-  <section class="contenedor seccion" aria-labelledby="h-aliados">
-    <TituloLineas como="h2" id="h-aliados" lineas={['Quienes ya tejen', 'con nosotros']} barrido={true} />
-    {/* PENDIENTE(Miguel, 2027-01-15): logos en vector y permiso de uso por escrito
-        de cada entidad. Mientras tanto van como texto. */}
-    <Marquee
-      items={[
-        { nombre: 'Municipalidad de Yanahuara' },
-        { nombre: 'I.E. de Cerro Colorado' },
-        { nombre: 'Comisaría de Casimiro Cuadros' },
-        { nombre: 'IYF' },
-        { nombre: 'SENAJU' },
-      ]}
+  <!-- ===== Entradilla: aquí no hay foto, el protagonista es el formulario ===== -->
+  <div class="contenedor aliados-entrada">
+    <TituloLineas
+      como="h1"
+      lineas={['Construyamos alianzas', 'que transformen realidades']}
+      barrido={true}
     />
-  </section>
+    <p class="prosa">
+      Buscamos alianzas estratégicas con instituciones, empresas y organizaciones
+      comprometidas con el desarrollo social, educativo y ambiental: relaciones de
+      cooperación que impulsen proyectos, fortalezcan capacidades y generen nuevas
+      oportunidades para las poblaciones con las que trabajamos.
+    </p>
+  </div>
 
-  <!-- ========== 6 · CIERRE A SANGRE CON EL FORMULARIO ========== -->
-  <section class="sangre sangre--cierre cuy-zona" style="--_encuadre: 50% 48%" aria-labelledby="h-form">
-    <div class="sangre__media">
-      <Picture
-        src={fotoCierre}
-        alt=""
-        widths={[720, 1440]}
-        width={1440}
-        height={1080}
-        sizes="100vw"
-        formats={['avif']}
-        fallbackFormat="webp"
-        loading="lazy"
-      />
-    </div>
-    <div class="sangre__velo"></div>
+  <!-- ===== Dos columnas: el formulario se queda, los argumentos pasan ===== -->
+  <div class="contenedor pareja">
+    <div class="pareja__argumentos">
+      <section aria-labelledby="h-modalidades">
+        <h2 class="pareja__titulo" id="h-modalidades">Seis formas de colaborar</h2>
+        <ol class="modalidades" role="list">
+          {
+            modalidades.map((m, i) => (
+              <li class="modalidad">
+                <p class="modalidad__numero">{String(i + 1).padStart(2, '0')}</p>
+                <div>
+                  <h3 class="modalidad__nombre">{m.nombre}</h3>
+                  <p class="modalidad__texto">{m.texto}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
 
-    <div class="contenedor sangre__contenido">
-      <TituloLineas como="h2" id="h-form" lineas={['Escríbenos y', 'armamos la propuesta']} barrido={true} />
-      <p class="prosa">
-        Cuéntanos qué tienen en mente. Respondemos en días hábiles.
-      </p>
+      <section aria-labelledby="h-porque">
+        <h2 class="pareja__titulo" id="h-porque">Por qué ser nuestro aliado</h2>
+        <ul class="lista-marcada prosa" role="list">
+          {razones.map((r) => <li>{r}</li>)}
+        </ul>
+      </section>
 
-      <Formulario tipo="alianza" etiqueta="Formulario de alianzas">
-        <Campo id="institucion" etiqueta="Nombre de la institución o empresa" requerido autocomplete="organization" />
-        <Campo id="contacto" etiqueta="Nombre de la persona de contacto" requerido autocomplete="name" />
-        <Campo id="cargo" etiqueta="Cargo" autocomplete="organization-title" />
-        <Campo id="correo" etiqueta="Correo electrónico" tipo="email" requerido autocomplete="email" inputmode="email" />
-        <Campo id="telefono" etiqueta="Número de contacto" tipo="tel" autocomplete="tel" inputmode="tel" />
-        <Campo
-          id="modalidad"
-          etiqueta="Tipo de colaboración que proponen"
-          requerido
-          opciones={modalidades.map((m) => m.nombre)}
+      <section aria-labelledby="h-aliados">
+        <h2 class="pareja__titulo" id="h-aliados">Quienes ya tejen con nosotros</h2>
+        {/* PENDIENTE(Miguel, 2027-01-15): logos en vector y permiso de uso por escrito
+            de cada entidad. Mientras tanto van como texto. */}
+        <Marquee
+          items={[
+            { nombre: 'Municipalidad de Yanahuara' },
+            { nombre: 'I.E. de Cerro Colorado' },
+            { nombre: 'Comisaría de Casimiro Cuadros' },
+            { nombre: 'IYF' },
+            { nombre: 'SENAJU' },
+          ]}
         />
-        <Campo id="propuesta" etiqueta="Descripción de la propuesta" textarea requerido />
-        <Campo id="mensaje" etiqueta="Mensaje adicional" textarea />
-      </Formulario>
+      </section>
     </div>
-  </section>
+
+    <aside class="pareja__panel cuy-zona" aria-labelledby="h-form">
+      <div class="pareja__fijo">
+        <Cuy class="pareja__cuy" />
+        <h2 class="pareja__form-titulo" id="h-form">Escríbenos y armamos la propuesta</h2>
+        <p class="pareja__form-texto">
+          Cuéntanos qué tienen en mente. Respondemos en días hábiles.
+        </p>
+
+        <Formulario tipo="alianza" etiqueta="Formulario de alianzas">
+          <Campo id="institucion" etiqueta="Institución o empresa" requerido autocomplete="organization" />
+          <Campo id="contacto" etiqueta="Persona de contacto" requerido autocomplete="name" />
+          <Campo id="cargo" etiqueta="Cargo" autocomplete="organization-title" />
+          <Campo id="correo" etiqueta="Correo electrónico" tipo="email" requerido autocomplete="email" inputmode="email" />
+          <Campo id="telefono" etiqueta="Número de contacto" tipo="tel" autocomplete="tel" inputmode="tel" />
+          <Campo
+            id="modalidad"
+            etiqueta="Tipo de colaboración"
+            requerido
+            opciones={modalidades.map((m) => m.nombre)}
+          />
+          <Campo id="propuesta" etiqueta="Descripción de la propuesta" textarea requerido />
+        </Formulario>
+      </div>
+    </aside>
+  </div>
 
   <script>
     import '../scripts/form.js';

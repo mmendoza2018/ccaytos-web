@@ -1,0 +1,98 @@
+/* `/aliados/` — página de CONVERSIÓN para empresas.
+
+   Forma propia: el formulario se queda fijo a un lado y los argumentos pasan
+   por el otro. No reutiliza los bloques de la home; comparte el lenguaje. */
+
+.aliados-entrada {
+  padding-block: var(--space-16) var(--space-8);
+}
+.aliados-entrada .prosa { margin-block-start: var(--space-6); }
+
+.pareja {
+  display: grid;
+  gap: var(--space-12);
+  padding-block-end: var(--space-24);
+}
+
+.pareja__argumentos {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.pareja__titulo {
+  font-size: var(--font-size-titulo-m);
+  margin-block-end: var(--space-6);
+  padding-block-end: var(--space-3);
+  border-block-end: 1px solid var(--color-base-borde);
+}
+
+/* ---------- Las seis modalidades, numeradas ---------- */
+
+.modalidades {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-8);
+}
+
+.modalidad {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.modalidad__numero {
+  font-family: var(--font-family-titulo);
+  font-size: var(--font-size-titulo-s);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-adorno-oro);
+}
+
+.modalidad__nombre {
+  font-size: var(--font-size-titulo-s);
+  margin-block-end: var(--space-2);
+}
+.modalidad__texto { color: var(--color-base-texto-suave); }
+
+/* ---------- El panel del formulario ---------- */
+
+.pareja__panel {
+  background-color: var(--color-base-fondo-alt);
+  border-radius: var(--radius-lg);
+  padding: var(--space-8);
+}
+
+.pareja__cuy {
+  inline-size: 4rem;
+  margin-block-end: var(--space-4);
+}
+
+.pareja__form-titulo {
+  font-size: var(--font-size-titulo-m);
+  line-height: var(--font-leading-titulo-m);
+  margin-block-end: var(--space-3);
+}
+.pareja__form-texto {
+  color: var(--color-base-texto-suave);
+  margin-block-end: var(--space-6);
+}
+
+@media (width >= 64rem) {
+  /* En el marcado los argumentos van primero —en móvil se lee por qué y luego
+     se rellena—; aquí la rejilla pone el formulario a la izquierda, donde se ve
+     desde el primer momento. */
+  .pareja {
+    grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+    gap: var(--space-16);
+    align-items: start;
+  }
+  .pareja__panel { grid-column: 1; grid-row: 1; }
+  .pareja__argumentos { grid-column: 2; grid-row: 1; }
+
+  /* Se queda a la vista mientras los argumentos pasan de largo. */
+  .pareja__fijo {
+    position: sticky;
+    inset-block-start: calc(var(--layout-altura-cabecera) + var(--space-6));
+  }
+}

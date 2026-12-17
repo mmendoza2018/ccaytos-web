@@ -1,0 +1,105 @@
+/* `/voluntariado/` — página de CONVERSIÓN para jóvenes.
+
+   Forma propia: un proceso de tres pasos. El formulario es el paso 2, no una
+   sección suelta. Comparte el lenguaje del sitio, no sus bloques. */
+
+.volun-entrada {
+  position: relative;
+  padding-block: var(--space-24) var(--space-16);
+}
+
+.volun-entrada__texto {
+  margin-block-start: var(--space-6);
+  font-size: var(--font-size-titulo-s);
+  line-height: var(--font-leading-titulo-s);
+  color: var(--color-base-texto-suave);
+  max-inline-size: 34ch;
+}
+
+.volun-entrada__cuy {
+  inline-size: clamp(4.5rem, 10vw, 7rem);
+  margin-block-start: var(--space-8);
+}
+@media (width >= 60rem) {
+  .volun-entrada__cuy {
+    position: absolute;
+    inset-block-end: var(--space-16);
+    inset-inline-end: var(--layout-gutter);
+    margin: 0;
+  }
+}
+
+/* ---------- Los pasos ---------- */
+
+.paso { padding-block: var(--space-16); }
+
+/* El paso del formulario cambia de fondo: es donde pasa la acción. */
+.paso--forma { background-color: var(--color-base-fondo-alt); }
+
+.paso__cabeza {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: baseline;
+}
+
+/* El número es la pieza grande: marca el avance sin barras de progreso. */
+.paso__numero {
+  font-family: var(--font-family-titulo);
+  font-size: clamp(3rem, 1.5rem + 5vw, 7rem);
+  line-height: 0.85;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-adorno-oro);
+}
+
+.paso__titulo {
+  font-size: var(--font-size-titulo-l);
+  line-height: var(--font-leading-titulo-l);
+  margin-block-end: var(--space-3);
+}
+
+.paso__texto {
+  color: var(--color-base-texto-suave);
+  max-inline-size: 46ch;
+}
+
+/* El formulario se alinea con el texto de la cabeza, no con el número. */
+.paso__forma { margin-block-start: var(--space-8); }
+@media (width >= 48rem) {
+  .paso__forma {
+    padding-inline-start: calc(clamp(3rem, 1.5rem + 5vw, 7rem) * 1.25);
+    max-inline-size: 46rem;
+  }
+}
+
+/* ---------- Y además: foto a un lado, lista al otro ---------- */
+
+.ademas {
+  display: grid;
+  align-items: center;
+}
+
+.ademas__foto img {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 20rem;
+  object-fit: cover;
+  object-position: 50% 72%;
+}
+
+.ademas__texto {
+  padding-block: var(--space-16);
+  padding-inline: var(--layout-gutter);
+}
+.ademas__texto .lista-marcada { margin-block-start: var(--space-6); }
+
+@media (width >= 60rem) {
+  .ademas { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ademas__texto {
+    padding-inline-end: max(
+      var(--layout-gutter),
+      calc((100vw - var(--layout-ancho-contenido)) / 2)
+    );
+    padding-inline-start: var(--space-12);
+  }
+}

@@ -171,3 +171,220 @@
   margin-block-end: var(--space-2);
 }
 .datos-contacto dd { margin: 0; font-size: var(--font-size-titulo-s); }
+
+/* ===========================================================================
+   `/nosotros/` — formas propias de esta página.
+
+   No reutiliza los bloques de la home a propósito: comparte paleta, Fraunces,
+   el barrido y el cuy, pero presenta la información de otra manera.
+   =========================================================================== */
+
+/* ---------- Apertura partida: tipografía a un lado, foto al otro ---------- */
+
+.partida {
+  display: grid;
+  align-items: center;
+}
+
+.partida__texto {
+  position: relative;
+  padding-block: var(--space-16);
+  padding-inline: var(--layout-gutter);
+}
+
+.partida__sobre {
+  font-size: var(--font-size-nota);
+  letter-spacing: var(--font-tracking-amplio);
+  text-transform: uppercase;
+  color: var(--color-marca-marron);
+  margin-block-end: var(--space-4);
+}
+
+.partida__entrada {
+  margin-block: var(--space-6) var(--space-4);
+  font-size: var(--font-size-titulo-s);
+  line-height: var(--font-leading-titulo-s);
+  color: var(--color-base-texto-suave);
+  max-inline-size: 34ch;
+}
+
+.partida__cuy {
+  inline-size: 5rem;
+  margin-block-start: var(--space-8);
+}
+
+.partida__foto { block-size: 100%; }
+.partida__foto img {
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 24rem;
+  object-fit: cover;
+  object-position: 50% 58%;
+}
+
+@media (width >= 60rem) {
+  .partida {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-block-size: 92svb;
+  }
+  /* El texto se alinea con el contenedor del resto del sitio, no con el borde. */
+  .partida__texto {
+    padding-inline-start: max(
+      var(--layout-gutter),
+      calc((100vw - var(--layout-ancho-contenido)) / 2)
+    );
+    padding-inline-end: var(--space-12);
+  }
+}
+
+/* ---------- Misión, visión y propósito: la etiqueta vive en el margen ------- */
+
+.credo {
+  display: grid;
+  gap: var(--space-12);
+  margin-block-start: var(--space-8);
+}
+
+.credo__item {
+  display: grid;
+  gap: var(--space-3);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-base-borde);
+}
+
+.credo__etiqueta {
+  font-size: var(--font-size-nota);
+  letter-spacing: var(--font-tracking-amplio);
+  text-transform: uppercase;
+  color: var(--color-marca-marron);
+}
+
+/* Párrafo grande: estos tres textos son la voz de la organización, no notas. */
+.credo__texto {
+  font-size: clamp(1.15rem, 0.9rem + 0.9vw, 1.7rem);
+  line-height: 1.45;
+  max-inline-size: 48ch;
+}
+
+@media (width >= 60rem) {
+  .credo__item {
+    grid-template-columns: 10rem minmax(0, 1fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+}
+
+/* ---------- Historia: tres hitos en horizontal, con los años enormes ------- */
+
+.hitos {
+  list-style: none;
+  padding: 0;
+  margin-block-start: var(--space-12);
+  display: grid;
+  gap: var(--space-12);
+}
+
+.hito {
+  position: relative;
+  padding-block-start: var(--space-8);
+  border-block-start: 2px solid var(--color-adorno-oro);
+}
+
+/* El nudo del hilo sobre la línea */
+.hito::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(var(--space-2) * -0.5 - 1px);
+  inset-inline-start: 0;
+  inline-size: var(--space-2);
+  block-size: var(--space-2);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accion-fondo);
+}
+
+.hito__anio {
+  font-family: var(--font-family-titulo);
+  font-size: clamp(2.6rem, 1.2rem + 4vw, 5rem);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--font-tracking-apretado);
+  color: var(--color-marca-marron);
+  margin-block-end: var(--space-4);
+}
+
+.hito__titulo { font-size: var(--font-size-titulo-s); margin-block-end: var(--space-2); }
+.hito__texto { color: var(--color-base-texto-suave); }
+
+@media (width >= 60rem) {
+  .hitos { grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
+}
+
+/* ---------- Valores: glosario, no tarjetas ---------- */
+
+.glosario {
+  margin-block-start: var(--space-8);
+  border-block-start: 1px solid var(--color-base-borde);
+}
+
+.glosario__fila {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-block-end: 1px solid var(--color-base-borde);
+}
+
+.glosario__palabra {
+  font-family: var(--font-family-titulo);
+  font-size: clamp(1.4rem, 1rem + 1.4vw, 2.4rem);
+  line-height: 1.05;
+  color: var(--color-base-texto);
+}
+
+.glosario__def {
+  margin: 0;
+  color: var(--color-base-texto-suave);
+  max-inline-size: 52ch;
+}
+
+@media (width >= 48rem) {
+  .glosario__fila {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: var(--space-8);
+    align-items: baseline;
+  }
+}
+
+/* ---------- Qué hacemos: tres enlaces en fila, sin tarjetas ---------- */
+
+.ejes-enlaces {
+  list-style: none;
+  padding: 0;
+  margin-block-start: var(--space-8);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.ejes-enlaces a {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  padding-inline-start: var(--space-6);
+  border-inline-start: 4px solid var(--_eje);
+  color: inherit;
+  text-decoration: none;
+}
+.ejes-enlaces [data-eje='social']    { --_eje: var(--color-eje-social); }
+.ejes-enlaces [data-eje='educativo'] { --_eje: var(--color-eje-educativo); }
+.ejes-enlaces [data-eje='ambiental'] { --_eje: var(--color-eje-ambiental); }
+
+.ejes-enlaces__nombre {
+  font-family: var(--font-family-titulo);
+  font-size: var(--font-size-titulo-m);
+  color: var(--color-base-texto);
+}
+.ejes-enlaces a:hover .ejes-enlaces__nombre { color: var(--_eje); }
+.ejes-enlaces__texto { color: var(--color-base-texto-suave); }
+
+@media (width >= 60rem) {
+  .ejes-enlaces { grid-template-columns: repeat(3, 1fr); gap: var(--space-8); }
+}
