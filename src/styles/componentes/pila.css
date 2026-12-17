@@ -13,8 +13,11 @@
   inset-block-start: 0;
   min-block-size: 100svb;
   display: grid;
-  align-content: center;
-  padding-block: var(--space-16);
+  /* El contenido va en la BANDA ALTA, no centrado. En un apilado la pantalla
+     siguiente cubre a la anterior desde abajo, así que lo centrado se come por
+     la mitad en cuanto empieza la transición. Arriba sobrevive hasta el final. */
+  align-content: start;
+  padding-block: clamp(var(--space-16), 20svb, 14rem) var(--space-16);
   /* Fondo opaco obligatorio: si no, se transparenta la pantalla de debajo. */
   background-color: var(--_fondo, var(--color-base-fondo));
   isolation: isolate;
@@ -25,6 +28,12 @@
 .pila__pantalla[data-eje='social']    { --_fondo: var(--color-eje-social);    --_texto: var(--color-eje-social-texto); }
 .pila__pantalla[data-eje='educativo'] { --_fondo: var(--color-eje-educativo); --_texto: var(--color-eje-educativo-texto); }
 .pila__pantalla[data-eje='ambiental'] { --_fondo: var(--color-eje-ambiental); --_texto: var(--color-eje-ambiental-texto); }
+
+/* Misión, visión y propósito en `/nosotros/`: los tres colores de marca, no los
+   de los ejes, para que no se confundan con ellos. */
+.pila__pantalla[data-mv='mision']    { --_fondo: var(--color-marca-marron);  --_texto: var(--color-accion-texto); }
+.pila__pantalla[data-mv='vision']    { --_fondo: var(--color-accion-fondo);  --_texto: var(--color-accion-texto); }
+.pila__pantalla[data-mv='proposito'] { --_fondo: var(--color-eje-educativo); --_texto: var(--color-accion-texto); }
 
 /* Sobre fondo de color, el anillo de foco es el blanco. */
 .pila__pantalla :focus-visible { outline-color: var(--color-foco-inverso); }
@@ -40,6 +49,7 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
+  object-position: var(--_encuadre, 50% 50%);
 }
 .pila__tinte {
   position: absolute;

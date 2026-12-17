@@ -17,6 +17,9 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
+  /* Cada sección fija el suyo con `--_encuadre`: en una foto la gente está
+     arriba y en otra en la mitad baja. Un valor único corta cabezas. */
+  object-position: var(--_encuadre, 50% 50%);
 }
 /* El velo GARANTIZA el contraste, no lo insinúa: la foto de debajo es
    impredecible y el texto va en blanco. Dos capas:
@@ -80,6 +83,11 @@
   text-wrap: balance;
   max-inline-size: 14ch;
 }
+.declaracion__texto--medio {
+  font-size: clamp(2.1rem, 0.9rem + 4.8vw, 5.4rem);
+  max-inline-size: 20ch;
+}
+
 .declaracion__pie {
   margin-block-start: var(--space-12);
   max-inline-size: var(--layout-ancho-texto);
@@ -227,10 +235,6 @@
 }
 @media (width < 48rem) { .cuy-asoma { inline-size: 4.5rem; inset-inline-end: 1rem; } }
 
-/* El hero encuadra la parte ALTA de la foto: ahí están las caras. Centrado se
-   iba al cartel redondo que sostienen y cortaba a la gente por arriba. */
-.sangre--hero .sangre__media img { object-position: 50% 0%; }
-
 /* El cierre a sangre lleva formulario: el velo tiene que cubrir más. */
 .sangre--cierre .sangre__velo {
   background: linear-gradient(
@@ -241,10 +245,6 @@
 }
 .sangre--cierre .sangre__contenido { align-self: center; }
 
-/* La foto del cierre es cuadrada y el grupo está en su mitad baja. Sin esto el
-   recorte se queda en la copa del árbol y los voluntarios salen cortados por el
-   borde de abajo. */
-.sangre--cierre .sangre__media img { object-position: 50% 62%; }
 .sangre--cierre .campo__etiqueta,
 .sangre--cierre .prosa { color: #FFF; }
 .sangre--cierre .prosa a,

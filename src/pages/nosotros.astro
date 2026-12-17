@@ -1,15 +1,19 @@
 ---
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Boton from '../components/ui/Boton.astro';
-import Dato from '../components/ui/Dato.astro';
+import Cuy from '../components/ui/Cuy.astro';
 import Tarjeta from '../components/ui/Tarjeta.astro';
 import TituloLineas from '../components/ui/TituloLineas.astro';
 import Marquee from '../components/ui/Marquee.astro';
 import { rutas, migasDe } from '../data/rutas.js';
 import { migas } from '../data/jsonld.js';
 import site from '../data/site.json';
-import { Picture } from 'astro:assets';
 import fotoEquipo from '../assets/fotos/foto-grupal.jpg';
+import fotoMision from '../assets/fotos/area-de-proyects.jpg';
+import fotoVision from '../assets/fotos/solidaridad-estrategica.jpg';
+import fotoProposito from '../assets/fotos/recursos-humanos.jpg';
+import fotoCierre from '../assets/fotos/salidas-ccaytos-1.jpg';
 
 const ruta = '/nosotros/';
 const d = rutas[ruta];
@@ -24,6 +28,41 @@ const sobreNosotros = {
 };
 
 const anios = new Date().getFullYear() - 2021;
+const lema = 'Un solo hilo puede ser frágil, pero muchos hilos unidos pueden convertirse en una gran fuerza.';
+
+// Misión, visión y propósito pasan a pantallas apiladas: son tres bloques de
+// texto largo y seguidos se leían como un muro. Contenido literal de la guía §1.
+const mv = [
+  {
+    id: 'mision',
+    nombre: 'Misión',
+    texto:
+      'Promover el voluntariado como un espacio de formación, servicio y transformación, desarrollando campañas solidarias, proyectos educativos y actividades ambientales y culturales que fortalezcan los valores de empatía, responsabilidad y cooperación entre los jóvenes y la comunidad.',
+    src: fotoMision,
+    alt: 'Voluntarios en un parque sosteniendo un cartel pintado a mano con el nombre de Ccaytos AQP y huellas de pintura amarilla.',
+    encuadre: '50% 45%',
+  },
+  {
+    id: 'vision',
+    nombre: 'Visión',
+    texto:
+      'Ser una organización juvenil reconocida a nivel regional y nacional por su impacto social, educativo y humano, consolidando una red de jóvenes líderes comprometidos con la construcción de un Perú más solidario, equitativo y participativo.',
+    src: fotoVision,
+    // PENDIENTE(Miguel, 2027-01-15): esta foto lleva la marca de agua del móvil
+    // en la esquina inferior izquierda. Conseguir el original sin ella.
+    alt: 'Un auditorio lleno de jóvenes escuchando con atención durante una charla.',
+    encuadre: '62% 40%',
+  },
+  {
+    id: 'proposito',
+    nombre: 'Propósito',
+    texto:
+      'Construir una comunidad más justa y solidaria, impulsando el voluntariado juvenil y la educación como herramientas de cambio, generando oportunidades de desarrollo integral en niños, adolescentes y familias.',
+    src: fotoProposito,
+    alt: 'Voluntarios sentados en el césped de un parque, bajo los árboles, junto a un cartel de la organización.',
+    encuadre: '50% 45%',
+  },
+];
 
 // Contenido literal del documento guía de la organización, §1.2 y §1.6.
 const hitos = [
@@ -62,136 +101,121 @@ const valores = [
   title={d.title}
   description={d.description}
   jsonLd={[sobreNosotros, migas(migasDe(ruta))]}
+  cabeceraSobreHero={true}
 >
-  <div class="contenedor seccion">
-    <TituloLineas como="h1" lineas={['Quiénes', 'somos']} barrido={true} />
-    <div class="prosa nosotros__entrada">
-      <p>
-        Ccaytos AQP es una organización juvenil de voluntariado comprometida con la
-        participación activa de los jóvenes y la transformación social de nuestra
-        comunidad.
+  <!-- ========== 1 · HERO A SANGRE ========== -->
+  <section class="sangre sangre--hero cuy-zona" style="--_encuadre: 50% 58%" data-hilo-cursor aria-labelledby="h-hero">
+    <div class="sangre__media zoom-lento">
+      <Picture
+        src={fotoEquipo}
+        alt="Una veintena de voluntarios de Ccaytos AQP posando bajo los árboles de un parque de Arequipa, varios sosteniendo flores."
+        widths={[720, 1440]}
+        width={1440}
+        height={1440}
+        sizes="100vw"
+        formats={['avif']}
+        fallbackFormat="webp"
+        loading="eager"
+      />
+    </div>
+    <div class="sangre__velo"></div>
+
+    <div class="contenedor sangre__contenido">
+      <p class="hero__sobre">Organización juvenil · Arequipa, desde 2021</p>
+      <TituloLineas como="h1" id="h-hero" class="hero__titulo" lineas={['Quiénes', 'somos']} />
+      <p class="prosa">
+        Una organización juvenil de voluntariado comprometida con la participación
+        activa de los jóvenes y la transformación social de nuestra comunidad.
       </p>
     </div>
-    <div class="prosa">
-      <p>
-        A través de iniciativas sociales, educativas y ambientales promovemos espacios
-        de participación, aprendizaje y servicio, donde los voluntarios pueden
-        desarrollar sus capacidades, fortalecer sus valores y contribuir al bienestar
-        de diferentes poblaciones.
+
+    <Cuy pose="asomado" class="cuy-asoma" />
+  </section>
+
+  <!-- ========== 2 · DECLARACIÓN: el lema, solo tipografía ========== -->
+  <section class="declaracion" aria-labelledby="h-nombre">
+    <div class="contenedor">
+      <p class="declaracion__texto declaracion__texto--medio" id="h-nombre">
+        {
+          lema.split(' ').map((palabra, i) => (
+            <>
+              <span class="manifiesto__palabra" style={`animation-delay:${i * 14}ms`}>
+                {palabra}
+              </span>{' '}
+            </>
+          ))
+        }
       </p>
-      <p>
-        Trabajamos de manera autónoma y en articulación con instituciones públicas,
-        privadas y organizaciones aliadas. Creemos en el potencial de los jóvenes como
-        agentes de cambio y en el voluntariado como una herramienta para construir una
-        sociedad más solidaria, participativa y equitativa.
+      <p class="declaracion__pie">
+        El nombre viene de <strong><i>ccaito</i></strong>{' '}o{' '}
+        <strong><i>gaytu</i></strong>: <strong>hilo</strong> o cordón de lana en el
+        habla <i>loncca</i> arequipeña. Cada voluntario es un hilo que, al unirse con
+        otros, forma una estructura más fuerte. Y como el cuy, que es de esta tierra y
+        nunca anda solo, nos movemos en grupo.
       </p>
     </div>
+  </section>
+
+  <!-- ========== 3 · CIFRAS A ESCALA BESTIA ========== -->
+  <section class="contenedor seccion" aria-labelledby="h-datos">
+    <h2 id="h-datos" class="solo-lectores">Ccaytos en cifras</h2>
+    <div class="cifras">
+      <p class="cifra-grande">
+        <span class="cifra-grande__valor">2021</span>
+        <span class="cifra-grande__etiqueta">Desde</span>
+        <span class="cifra-grande__periodo">21 de diciembre</span>
+      </p>
+      <p class="cifra-grande">
+        <span class="cifra-grande__valor">{anios}</span>
+        <span class="cifra-grande__etiqueta">Años en manada</span>
+        <span class="cifra-grande__periodo">y contando</span>
+      </p>
+      <p class="cifra-grande">
+        <span class="cifra-grande__valor">{valores.length}</span>
+        <span class="cifra-grande__etiqueta">Valores que nos guían</span>
+        <span class="cifra-grande__periodo">de la solidaridad al liderazgo</span>
+      </p>
+      <p class="cifra-grande">
+        <span class="cifra-grande__valor cifra-grande__valor--texto">Arequipa</span>
+        <span class="cifra-grande__etiqueta">Dónde trabajamos</span>
+        <span class="cifra-grande__periodo">Perú</span>
+      </p>
+    </div>
+    {/* PENDIENTE(Miguel, 2027-01-15): nº de voluntarios activos, con respaldo en registros institucionales */}
+  </section>
+
+  <!-- ========== 4 · MISIÓN, VISIÓN Y PROPÓSITO, APILADOS ========== -->
+  <h2 class="solo-lectores" id="h-mv">Misión, visión y propósito</h2>
+  <div class="pila" aria-labelledby="h-mv">
+    {
+      mv.map((m, i) => (
+        <section class="pila__pantalla" data-mv={m.id} style={`--_encuadre: ${m.encuadre}`} aria-labelledby={`h-${m.id}`}>
+          <div class="pila__foto">
+            <Picture
+              src={m.src}
+              alt=""
+              widths={[720, 1440]}
+              width={1440}
+              height={1080}
+              sizes="100vw"
+              formats={['avif']}
+              fallbackFormat="webp"
+              loading="lazy"
+            />
+          </div>
+          <div class="pila__tinte" />
+
+          <div class="contenedor">
+            <p class="pila__numero">{String(i + 1).padStart(2, '0')}</p>
+            <h3 class="pila__titulo" id={`h-${m.id}`}>{m.nombre}</h3>
+            <p class="pila__texto">{m.texto}</p>
+          </div>
+        </section>
+      ))
+    }
   </div>
 
-  <!-- ===== Foto del equipo ===== -->
-  <section class="contenedor seccion nosotros__foto zoom-lento revelar-forma" data-hilo-cursor aria-label="El equipo de Ccaytos AQP">
-    <Picture
-      src={fotoEquipo}
-      alt="Una veintena de voluntarios de Ccaytos AQP posando bajo los árboles de un parque de Arequipa, varios sosteniendo flores."
-      widths={[640, 1088]}
-      width={1088}
-      height={1088}
-      sizes="(min-width: 68rem) 68rem, 100vw"
-      formats={['avif']}
-      fallbackFormat="webp"
-      loading="lazy"
-    />
-    <p class="texto-nota texto-suave">
-      {/* PENDIENTE(Miguel, 2027-01-15): confirmar autorización de las personas retratadas */}
-      Equipo de voluntarios, 2026.
-    </p>
-  </section>
-
-  <!-- ===== El nombre ===== -->
-  <section class="seccion seccion--alt" aria-labelledby="h-nombre">
-    <div class="contenedor nosotros__nombre revelar">
-      <div class="prosa">
-        <h2 id="h-nombre">Qué significa Ccaytos</h2>
-        <p>
-          El nombre está vinculado al término <strong><i>ccaito</i></strong>{' '}o{' '}
-          <strong><i>gaytu</i></strong>, asociado al <strong>hilo</strong> o cordón de
-          lana en el habla <i>loncca</i> arequipeña, y a la idea de fuerza y unión.
-        </p>
-        <p>
-          Cada voluntario es como un hilo que, al unirse con otros, forma una
-          estructura más fuerte y resistente. Cada persona aporta algo único y, cuando
-          trabajamos juntos, nuestras capacidades se complementan y nos permiten
-          alcanzar objetivos mucho mayores.
-        </p>
-      </div>
-      <blockquote class="nosotros__lema">
-        <p>
-          {'Un solo hilo puede ser frágil, pero muchos hilos unidos pueden convertirse en una gran fuerza.'
-            .split(' ')
-            .map((palabra, i) => (
-              <>
-                <span class="manifiesto__palabra" style={`animation-delay:${i * 12}ms`}>
-                  {palabra}
-                </span>{' '}
-              </>
-            ))}
-        </p>
-      </blockquote>
-    </div>
-  </section>
-
-  <!-- ===== En cuatro datos ===== -->
-  <section class="contenedor seccion" aria-labelledby="h-datos">
-    <h2 id="h-datos">En cuatro datos</h2>
-    <div class="rejilla revelar-grupo">
-      <Dato valor={anios} etiqueta="Años tejiendo" periodo="desde diciembre de 2021" />
-      <Dato valor={3} etiqueta="Ejes de acción" periodo="social, educativo y ambiental" />
-      {/* PENDIENTE(Miguel, 2027-01-15): nº de voluntarios activos, con respaldo en registros institucionales */}
-      <Dato etiqueta="Voluntarios activos" />
-      <div class="dato">
-        <span class="dato__valor">Arequipa</span>
-        <span class="dato__etiqueta">Dónde trabajamos</span>
-        <span class="dato__periodo">Perú</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Misión, visión y propósito ===== -->
-  <section class="seccion seccion--alt" aria-labelledby="h-mv">
-    <div class="contenedor">
-      <TituloLineas como="h2" id="h-mv" lineas={['Misión, visión', 'y propósito']} barrido={true} />
-      <div class="nosotros__mv revelar-grupo">
-        <article>
-          <h3>Misión</h3>
-          <p>
-            Promover el voluntariado como un espacio de formación, servicio y
-            transformación, desarrollando campañas solidarias, proyectos educativos y
-            actividades ambientales y culturales que fortalezcan los valores de
-            empatía, responsabilidad y cooperación entre los jóvenes y la comunidad.
-          </p>
-        </article>
-        <article>
-          <h3>Visión</h3>
-          <p>
-            Ser una organización juvenil reconocida a nivel regional y nacional por su
-            impacto social, educativo y humano, consolidando una red de jóvenes
-            líderes comprometidos con la construcción de un Perú más solidario,
-            equitativo y participativo.
-          </p>
-        </article>
-        <article>
-          <h3>Propósito</h3>
-          <p>
-            Construir una comunidad más justa y solidaria, impulsando el voluntariado
-            juvenil y la educación como herramientas de cambio, generando
-            oportunidades de desarrollo integral en niños, adolescentes y familias.
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Historia ===== -->
+  <!-- ========== 5 · HISTORIA ========== -->
   <section class="contenedor seccion" aria-labelledby="h-historia">
     <TituloLineas como="h2" id="h-historia" lineas={['Nuestra historia']} barrido={true} />
     <ol class="linea-tiempo revelar-grupo" role="list">
@@ -209,7 +233,7 @@ const valores = [
     </ol>
   </section>
 
-  <!-- ===== Valores ===== -->
+  <!-- ========== 6 · VALORES ========== -->
   <section class="seccion seccion--alt" aria-labelledby="h-valores">
     <div class="contenedor">
       <TituloLineas como="h2" id="h-valores" lineas={['Nuestros valores']} barrido={true} />
@@ -226,13 +250,12 @@ const valores = [
     </div>
   </section>
 
-  <!-- ===== Qué hacemos ===== -->
+  <!-- ========== 7 · QUÉ HACEMOS ========== -->
   <section class="contenedor seccion" aria-labelledby="h-ejes">
-    <h2 id="h-ejes">Qué hacemos</h2>
+    <TituloLineas como="h2" id="h-ejes" lineas={['Qué hacemos']} barrido={true} />
     <p class="prosa">
-      Desarrollamos nuestras actividades a través de tres ejes, y cada uno comprende
-      proyectos, campañas e iniciativas que responden a distintas necesidades de la
-      comunidad.
+      Trabajamos en tres ejes, y cada uno comprende proyectos, campañas e iniciativas
+      que responden a distintas necesidades de la comunidad.
     </p>
     <div class="rejilla">
       {
@@ -248,13 +271,9 @@ const valores = [
     </div>
   </section>
 
-  <!-- ===== Aliados ===== -->
+  <!-- ========== 8 · ALIADOS ========== -->
   <section class="contenedor seccion" aria-labelledby="h-aliados">
     <TituloLineas como="h2" id="h-aliados" lineas={['Quienes tejen', 'con nosotros']} barrido={true} />
-    <p class="prosa">
-      Trabajamos en articulación con instituciones públicas, privadas y otras
-      organizaciones juveniles.
-    </p>
     {/* PENDIENTE(Miguel, 2027-01-15): logos en vector y permiso de uso por escrito */}
     <Marquee
       items={[
@@ -267,13 +286,28 @@ const valores = [
     />
   </section>
 
-  <!-- ===== CTA ===== -->
-  <section class="seccion seccion--alt" aria-labelledby="h-cta">
-    <div class="contenedor nosotros__cta revelar">
-      <h2 id="h-cta">Súmate al tejido</h2>
+  <!-- ========== 9 · CIERRE A SANGRE ========== -->
+  <section class="sangre sangre--cierre cuy-zona" aria-labelledby="h-cta">
+    <div class="sangre__media">
+      <Picture
+        src={fotoCierre}
+        alt=""
+        widths={[720, 1440]}
+        width={1440}
+        height={1080}
+        sizes="100vw"
+        formats={['avif']}
+        fallbackFormat="webp"
+        loading="lazy"
+      />
+    </div>
+    <div class="sangre__velo"></div>
+
+    <div class="contenedor sangre__contenido">
+      <TituloLineas como="h2" id="h-cta" lineas={['Súmate', 'al tejido']} barrido={true} />
       <p class="prosa">
         Puedes sumarte como voluntario o, si representas a una empresa o institución,
-        podemos construir una alianza que transforme realidades.
+        construir una alianza que transforme realidades.
       </p>
       <div class="grupo">
         <Boton href={site.ctaPrimario.ruta}>{site.ctaPrimario.texto}</Boton>
