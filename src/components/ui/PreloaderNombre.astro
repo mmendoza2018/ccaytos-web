@@ -90,6 +90,10 @@ const letras = [...PALABRA];
   {
     modo === 'trazo' && (
       <div class="nombre__escena">
+        {/* El cuy va arriba y centrado; antes colgaba del final de la palabra y
+            la composición quedaba descentrada. */}
+        <Cuy class="nombre__cuy nombre__cuy--asoma" />
+
         {/* La pista mide EXACTAMENTE la palabra: el recorrido del ovillo se
             calcula sobre su ancho, así que nada más puede vivir dentro. */}
         <div class="nombre__pista">
@@ -111,10 +115,6 @@ const letras = [...PALABRA];
             </div>
           </div>
         </div>
-
-        {/* El cuy asoma al final, FUERA de la pista: se mete un poco por detrás
-            de la última letra, nunca por delante. */}
-        <Cuy class="nombre__cuy nombre__cuy--asoma" pose="asomado" />
       </div>
     )
   }

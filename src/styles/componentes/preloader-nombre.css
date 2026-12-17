@@ -265,10 +265,11 @@
    MODO 3 · TRAZO — el nombre dibujado a contorno que se entinta de oro
    =========================================================================== */
 
-/* La palabra y el cuy, uno al lado del otro. La pista queda ceñida al texto. */
+/* El cuy arriba y el nombre debajo, los dos centrados sobre el mismo eje. */
 .nombre__escena {
-  display: flex;
-  align-items: flex-end;
+  display: grid;
+  justify-items: center;
+  gap: 0.1em;
   font-size: var(--_palabra);
 }
 
@@ -334,22 +335,21 @@
   inline-size: auto;
 }
 
-/* Hermano de la pista, no hijo: así no puede caer encima del nombre. El margen
-   negativo lo mete un poco por detrás de la «s». */
+/* Hermano de la pista, no hijo: así no puede caer encima del nombre. */
 .nombre__cuy--asoma {
-  flex: none;
-  inline-size: 0.78em;
-  margin-inline-start: -0.2em;
-  margin-block-end: -0.06em;
+  block-size: 1.45em;
+  inline-size: auto;
   opacity: 0;
-  translate: 0 45%;
-  animation: nombre-asomar 460ms cubic-bezier(0.2, 1.5, 0.4, 1) 1.85s forwards;
+  translate: 0 30%;
+  scale: 0.8;
+  animation: nombre-asomar 520ms cubic-bezier(0.2, 1.6, 0.4, 1) 1.85s forwards;
 }
 
 @keyframes nombre-asomar {
   to {
     opacity: 1;
     translate: 0 0;
+    scale: 1;
   }
 }
 
@@ -383,5 +383,6 @@
   .nombre__cuy--asoma {
     opacity: 1;
     translate: 0 0;
+    scale: 1;
   }
 }

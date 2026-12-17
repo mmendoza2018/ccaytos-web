@@ -16,6 +16,16 @@
 
 .cuy__cuerpo { fill: var(--color-adorno-oro); }
 .cuy__oreja  { fill: var(--color-marca-marron); }
+
+/* Interior de la oreja y cachetes: el rosa es lo que remata la ternura. */
+.cuy__oreja-dentro {
+  fill: color-mix(in srgb, var(--color-accion-fondo) 22%, var(--color-adorno-claro));
+  stroke: none;
+}
+.cuy__cachetes ellipse {
+  fill: color-mix(in srgb, var(--color-accion-fondo) 30%, transparent);
+  stroke: none;
+}
 /* Las manitas son rosadas; las patas traseras, oscuras. Como en la referencia. */
 .cuy__pata {
   fill: color-mix(in srgb, var(--color-accion-fondo) 24%, var(--color-adorno-claro));
@@ -28,6 +38,7 @@
 .cuy__blaze  { fill: var(--color-adorno-claro); stroke: none; }
 .cuy__ojo    { fill: var(--color-base-texto); stroke: none; }
 .cuy__brillo { fill: var(--color-adorno-claro); stroke: none; }
+.cuy__brillo--chico { opacity: 0.8; }
 .cuy__nariz  { fill: color-mix(in srgb, var(--color-accion-fondo) 48%, var(--color-adorno-claro)); stroke-width: 2; }
 
 .cuy__dientes rect {
@@ -47,7 +58,7 @@
 /* ---- Vida propia: respira, parpadea y mueve las orejas ---- */
 
 .cuy__cuerpo {
-  transform-origin: 110px 292px;
+  transform-origin: 110px 278px;
   animation: cuy-respirar 3.4s ease-in-out infinite;
 }
 @keyframes cuy-respirar {
@@ -56,7 +67,7 @@
 }
 
 .cuy__ojos {
-  transform-origin: 110px 66px;
+  transform-origin: 110px 88px;
   animation: cuy-parpadear 5.5s infinite;
 }
 @keyframes cuy-parpadear {
@@ -65,7 +76,7 @@
 }
 
 .cuy__orejas {
-  transform-origin: 110px 50px;
+  transform-origin: 110px 55px;
   animation: cuy-orejear 4.8s ease-in-out infinite;
 }
 @keyframes cuy-orejear {
