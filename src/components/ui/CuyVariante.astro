@@ -35,11 +35,10 @@ const DENTRO_I = 'M54,44 C45,39 32,45 30,56 C28,66 37,72 46,67 C53,63 56,51 54,4
 const DENTRO_D = 'M166,44 C175,39 188,45 190,56 C192,66 183,72 174,67 C167,63 164,51 166,44 Z';
 const NARIZ =
   'M110,116 C117,116 122,120 122,124.5 C122,129 117,132 110,134 C103,132 98,129 98,124.5 C98,120 103,116 110,116 Z';
-// Sonrisa: el surco bajo la nariz, la cavidad y el labio superior en «w».
-const SURCO = 'M110,134 L110,139';
-const SONRISA =
-  'M94,138 C99,144 105,144 110,139 C115,144 121,144 126,138 C126,152 118,160 110,160 C102,160 94,152 94,138 Z';
-const LABIO = 'M94,138 C99,144 105,144 110,139 C115,144 121,144 126,138';
+// Sonrisa: la «w» del labio con las PUNTAS más altas que el centro. Abierta
+// quedaba exagerada; así sonríe sin desencajar la cara.
+const SURCO = 'M110,133 L110,137';
+const LABIO = 'M96,134 C99,142 105,142 110,137 C115,142 121,142 124,134';
 const PATA_I = 'M100,180 C93,186 90,199 94,208 C98,215 105,215 107,208 C110,199 106,186 100,180 Z';
 const PATA_D = 'M120,180 C127,186 130,199 126,208 C122,215 115,215 113,208 C110,199 114,186 120,180 Z';
 const DEDOS = 'M98,190 L96,204 M104,188 L104,204 M122,190 L124,204 M116,188 L116,204';
@@ -100,9 +99,8 @@ const caja = v === 'd' ? '0 0 220 258' : '0 0 220 295';
         <circle class="cv__brillo cv__brillo--chico" cx="143" cy="96" r="3.2" />
         <path class="cv__nariz" d={NARIZ} />
         <path class="cv__surco" d={SURCO} />
-        <path class="cv__boca" d={SONRISA} />
-        <rect class="cv__diente" x="105.4" y="139" width="4.4" height="8" rx="1.5" />
-        <rect class="cv__diente" x="110.2" y="139" width="4.4" height="8" rx="1.5" />
+        <rect class="cv__diente" x="105.9" y="137" width="3.7" height="6.5" rx="1.5" />
+        <rect class="cv__diente" x="110.4" y="137" width="3.7" height="6.5" rx="1.5" />
         <path class="cv__labio" d={LABIO} />
       </>
     )
@@ -142,9 +140,8 @@ const caja = v === 'd' ? '0 0 220 258' : '0 0 220 295';
         <circle class="cv__brillo cv__brillo--chico" cx="143" cy="96" r="3.4" />
         <path class="cv__nariz" d={NARIZ} />
         <path class="cv__surco" d={SURCO} />
-        <path class="cv__boca" d={SONRISA} />
-        <rect class="cv__diente" x="105.4" y="139" width="4.4" height="8" rx="1.5" />
-        <rect class="cv__diente" x="110.2" y="139" width="4.4" height="8" rx="1.5" />
+        <rect class="cv__diente" x="105.9" y="137" width="3.7" height="6.5" rx="1.5" />
+        <rect class="cv__diente" x="110.4" y="137" width="3.7" height="6.5" rx="1.5" />
         <path class="cv__labio" d={LABIO} />
       </>
     )
@@ -170,9 +167,8 @@ const caja = v === 'd' ? '0 0 220 258' : '0 0 220 295';
         <circle class="cv__brillo cv__brillo--chico" cx="143" cy="96" r="3.4" />
         <path class="cv__nariz" d={NARIZ} />
         <path class="cv__surco" d={SURCO} />
-        <path class="cv__boca" d={SONRISA} />
-        <rect class="cv__diente" x="105.4" y="139" width="4.4" height="8" rx="1.5" />
-        <rect class="cv__diente" x="110.2" y="139" width="4.4" height="8" rx="1.5" />
+        <rect class="cv__diente" x="105.9" y="137" width="3.7" height="6.5" rx="1.5" />
+        <rect class="cv__diente" x="110.4" y="137" width="3.7" height="6.5" rx="1.5" />
         <path class="cv__labio" d={LABIO} />
         <path class="cv__pata" d={PATA_I} />
         <path class="cv__pata" d={PATA_D} />
@@ -200,11 +196,10 @@ const caja = v === 'd' ? '0 0 220 258' : '0 0 220 295';
         <circle class="cv__brillo" cx="157" cy="86" r="9" />
         <circle class="cv__brillo cv__brillo--chico" cx="140" cy="106" r="4.4" />
         <path class="cv__nariz" d="M110,128 C117,128 122,132 122,136.5 C122,141 117,144 110,146 C103,144 98,141 98,136.5 C98,132 103,128 110,128 Z" />
-        <path class="cv__surco" d="M110,146 L110,151" />
-        <path class="cv__boca" d="M94,150 C99,156 105,156 110,151 C115,156 121,156 126,150 C126,165 118,173 110,173 C102,173 94,165 94,150 Z" />
-        <rect class="cv__diente" x="105.4" y="151" width="4.4" height="8" rx="1.5" />
-        <rect class="cv__diente" x="110.2" y="151" width="4.4" height="8" rx="1.5" />
-        <path class="cv__labio" d="M94,150 C99,156 105,156 110,151 C115,156 121,156 126,150" />
+        <path class="cv__surco" d="M110,145 L110,149" />
+        <rect class="cv__diente" x="105.9" y="149" width="3.7" height="6.5" rx="1.5" />
+        <rect class="cv__diente" x="110.4" y="149" width="3.7" height="6.5" rx="1.5" />
+        <path class="cv__labio" d="M96,146 C99,154 105,154 110,149 C115,154 121,154 124,146" />
         <path class="cv__pata" d="M100,188 C94,193 91,204 95,212 C99,218 105,218 107,212 C110,204 105,193 100,188 Z" />
         <path class="cv__pata" d="M120,188 C126,193 129,204 125,212 C121,218 115,218 113,212 C110,204 115,193 120,188 Z" />
         <path class="cv__pie" d="M76,234 C66,238 54,244 54,249 C54,253 62,254 71,252 C81,250 88,246 90,241 Z" />
@@ -227,9 +222,8 @@ const caja = v === 'd' ? '0 0 220 258' : '0 0 220 295';
         <circle class="cv__brillo" cx="155" cy="83" r="4" />
         <path class="cv__nariz" d={NARIZ} />
         <path class="cv__surco" d={SURCO} />
-        <path class="cv__boca" d={SONRISA} />
-        <rect class="cv__diente" x="105.4" y="139" width="4.4" height="8" rx="1.5" />
-        <rect class="cv__diente" x="110.2" y="139" width="4.4" height="8" rx="1.5" />
+        <rect class="cv__diente" x="105.9" y="137" width="3.7" height="6.5" rx="1.5" />
+        <rect class="cv__diente" x="110.4" y="137" width="3.7" height="6.5" rx="1.5" />
         <path class="cv__labio" d={LABIO} />
         <path class="cv__pata" d={PATA_I} />
         <path class="cv__pata" d={PATA_D} />

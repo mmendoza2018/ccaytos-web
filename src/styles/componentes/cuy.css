@@ -46,11 +46,6 @@
   stroke-width: 2;
 }
 
-/* La cavidad de la sonrisa: rellena y oscura, con los dientes encima. */
-.cuy__boca {
-  fill: color-mix(in srgb, var(--color-marca-marron) 66%, var(--color-accion-fondo));
-  stroke: none;
-}
 
 .cuy__labio,
 .cuy__surco,

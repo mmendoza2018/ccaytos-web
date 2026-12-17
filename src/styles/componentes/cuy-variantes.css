@@ -39,12 +39,6 @@
 .cv__pie { fill: color-mix(in srgb, var(--color-marca-marron) 72%, var(--color-adorno-oro)); }
 .cv__diente { fill: var(--_claro); }
 
-/* La sonrisa abierta: la cavidad va rellena y oscura, los dientes dentro y el
-   labio por encima. Con la boca cerrada la cara quedaba neutra. */
-.cv__boca {
-  fill: color-mix(in srgb, var(--color-marca-marron) 66%, var(--color-accion-fondo));
-  stroke: none;
-}
 .cv__labio,
 .cv__surco,
 .cv__dedos {
@@ -87,7 +81,6 @@
 .cv--c .cv__brillo { stroke: none; }
 .cv--c .cv__nariz,
 .cv--c .cv__diente { stroke-width: 2; }
-.cv--c .cv__boca { stroke: none; }
 .cv--c .cv__dedos { stroke-width: 2; opacity: 0.7; }
 
 /* ===========================================================================
@@ -107,7 +100,6 @@
 .cv--d .cv__brillo { stroke: none; }
 .cv--d .cv__nariz,
 .cv--d .cv__diente { stroke-width: 2.2; }
-.cv--d .cv__boca { stroke: none; }
 
 /* ===========================================================================
    E · SELLO — línea fina y dos planos. Lo más sobrio, a juego con la serif.
