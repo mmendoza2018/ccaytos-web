@@ -41,16 +41,24 @@
 .cuy__brillo--chico { opacity: 0.8; }
 .cuy__nariz  { fill: color-mix(in srgb, var(--color-accion-fondo) 48%, var(--color-adorno-claro)); stroke-width: 2; }
 
-.cuy__dientes rect {
+.cuy__diente {
   fill: var(--color-adorno-claro);
   stroke-width: 2;
 }
 
-.cuy__boca,
+/* La cavidad de la sonrisa: rellena y oscura, con los dientes encima. */
+.cuy__boca {
+  fill: color-mix(in srgb, var(--color-marca-marron) 66%, var(--color-accion-fondo));
+  stroke: none;
+}
+
+.cuy__labio,
+.cuy__surco,
 .cuy__dedos {
   fill: none;
   stroke: var(--color-marca-marron);
   stroke-width: 2.4;
+  stroke-linejoin: round;
 }
 .cuy__dedos { stroke-width: 2; opacity: 0.7; }
 
