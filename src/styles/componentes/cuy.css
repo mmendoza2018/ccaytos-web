@@ -16,7 +16,13 @@
 
 .cuy__cuerpo { fill: var(--color-adorno-oro); }
 .cuy__oreja  { fill: var(--color-marca-marron); }
-.cuy__pata   { fill: var(--color-adorno-oro); }
+/* Las manitas son rosadas; las patas traseras, oscuras. Como en la referencia. */
+.cuy__pata {
+  fill: color-mix(in srgb, var(--color-accion-fondo) 24%, var(--color-adorno-claro));
+}
+.cuy__pies path {
+  fill: color-mix(in srgb, var(--color-marca-marron) 72%, var(--color-adorno-oro));
+}
 
 /* Manchas internas: sin contorno, para que el dibujo no se vuelva un mapa. */
 .cuy__blaze  { fill: var(--color-adorno-claro); stroke: none; }
@@ -37,22 +43,20 @@
 }
 .cuy__dedos { stroke-width: 2; opacity: 0.7; }
 
-/* La pose «cara» es solo la cabeza: sin manitas. */
-.cuy--cara .cuy__patas { display: none; }
 
 /* ---- Vida propia: respira, parpadea y mueve las orejas ---- */
 
 .cuy__cuerpo {
-  transform-origin: 70px 110px;
+  transform-origin: 110px 292px;
   animation: cuy-respirar 3.4s ease-in-out infinite;
 }
 @keyframes cuy-respirar {
   0%, 100% { scale: 1 1; }
-  50%      { scale: 1.02 0.985; }
+  50%      { scale: 1.015 0.99; }
 }
 
 .cuy__ojos {
-  transform-origin: 70px 54px;
+  transform-origin: 110px 66px;
   animation: cuy-parpadear 5.5s infinite;
 }
 @keyframes cuy-parpadear {
@@ -61,7 +65,7 @@
 }
 
 .cuy__orejas {
-  transform-origin: 70px 52px;
+  transform-origin: 110px 50px;
   animation: cuy-orejear 4.8s ease-in-out infinite;
 }
 @keyframes cuy-orejear {

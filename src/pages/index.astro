@@ -15,7 +15,6 @@ import Campo from '../components/ui/Campo.astro';
 import Cuy from '../components/ui/Cuy.astro';
 import Formulario from '../components/ui/Formulario.astro';
 import Marquee from '../components/ui/Marquee.astro';
-import Pendiente from '../components/ui/Pendiente.astro';
 import Tarjeta from '../components/ui/Tarjeta.astro';
 import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas } from '../data/rutas.js';
@@ -27,12 +26,20 @@ import fBotellas from '../assets/fotos/recoleccion-de-botellas-corso.jpg';
 import fRecreativas from '../assets/fotos/actividades-recreativas.jpg';
 import fUnsa from '../assets/fotos/ccaytos-unsa.jpg';
 import fGrupal from '../assets/fotos/foto-grupal.jpg';
-import fLimpieza from '../assets/fotos/limpieza-voluntarios.jpg';
 import fBandas from '../assets/fotos/bandas.jpg';
-import fPaseo from '../assets/fotos/paseo.jpg';
-import fPaka from '../assets/fotos/ccaytos-paka.jpg';
 import fGrupal2 from '../assets/fotos/foto-grupal-2.jpg';
 import fMesa from '../assets/fotos/momentos-inolvidables.jpg';
+import fBienvenida from '../assets/fotos/bienvenida-1.jpg';
+import fBienvenida3 from '../assets/fotos/bienvenida-3.jpg';
+import fIsm from '../assets/fotos/limpieza-con-ism.jpg';
+import fIsmVert from '../assets/fotos/limpieza-ism.jpg';
+import fCorsoVert from '../assets/fotos/corso-ccaytos.jpg';
+import fMarketing from '../assets/fotos/marketing.jpg';
+import fLimpiezaCorso from '../assets/fotos/limpieza-corso.jpg';
+import fPaseos from '../assets/fotos/paseos.jpg';
+import fSalidas from '../assets/fotos/mas-salidas.jpg';
+import fCharla from '../assets/fotos/691521091-973459888713252-3163774449717693805-n.jpg';
+import fBailes from '../assets/fotos/fan-aqp-bailes.jpg';
 
 const ruta = '/';
 const d = rutas[ruta];
@@ -65,20 +72,46 @@ const colaborar = [
   { nombre: 'Voluntariado corporativo', texto: 'Tu equipo, en jornadas con nosotros.', ruta: '/aliados/' },
 ];
 
-// `cols` es el ancho de cada pieza en la rejilla de 6 columnas. Sirve para dos
-// cosas: el `sizes` de cada foto —antes todas pedían 33vw ocuparan lo que
-// ocuparan— y para comprobar que las nueve embaldosan un rectángulo cerrado.
-// Nueve piezas: 3+3 · 2+1 · 2+3 · 3+3 · 3 = 5 filas completas, sin huecos.
+// Cada pieza va en una celda con la MISMA orientación que su foto: las
+// panorámicas en 2x2, las verticales en 1x2 y el resto en 1x1. Antes había
+// fotos de 4:3 en celdas de 3,4:1 y el recorte cortaba cabezas.
+// `cols` (1 o 2 de 4) sirve además para el `sizes` de cada una.
+// 11 piezas: 2+1+1 · 2+1+1 · 1+1+1 · 2+1+1 = 5 filas completas, sin huecos.
 const mosaico = [
-  { src: fGrupal2, cols: 3, alt: 'Una veintena de voluntarios posando en un mirador de tierra, con los cerros secos de Arequipa y el cielo despejado detrás.' },
-  { src: fLimpieza, cols: 3, alt: 'Voluntaria repartiendo bolsas durante una jornada de limpieza en el Corso.' },
-  { src: fBandas, cols: 2, alt: 'Grupo de jóvenes músicos sosteniendo donaciones de aceite y alimentos.' },
-  { src: fPaseo, cols: 1, alt: 'Voluntarios en una salida de integración al aire libre.' },
-  { src: fUnsa, cols: 2, alt: 'Presentación de Ccaytos ante un auditorio universitario.' },
-  { src: fPaka, cols: 3, alt: 'Actividad de Ccaytos en el proyecto PAKA.' },
-  { src: fRecreativas, cols: 3, alt: 'Juego al aire libre con la cordillera de Arequipa detrás.' },
-  { src: fBotellas, cols: 3, alt: 'Voluntarios mostrando las bolsas de botellas recogidas, con el Misti al fondo.' },
-  { src: fMesa, cols: 3, alt: 'Voluntarios compartiendo el almuerzo en una mesa larga bajo un toldo azul.' },
+  { src: fGrupal2, cols: 2, alt: 'Una veintena de voluntarios posando en un mirador de tierra, con los cerros secos de Arequipa y el cielo despejado detrás.' },
+  { src: fBienvenida, cols: 1, alt: 'Voluntarios sentados en el césped de un parque junto a un cartel de campaña.' },
+  { src: fIsm, cols: 1, alt: 'Voluntarios con chalecos verdes en una jornada de limpieza en la calle, con el cartel de Ccaytos.' },
+  { src: fCorsoVert, cols: 1, alt: 'Voluntarias desfilando con traje blanco por una avenida durante el Corso.' },
+  { src: fBandas, cols: 1, alt: 'Grupo de jóvenes sosteniendo donaciones de aceite y alimentos.' },
+  { src: fMarketing, cols: 1, alt: 'Voluntarios en un parque sosteniendo un cartel pintado a mano.' },
+  { src: fLimpiezaCorso, cols: 1, alt: 'Voluntarios con gorras verdes recogiendo residuos en la calle después del Corso.' },
+  { src: fMesa, cols: 1, alt: 'Voluntarios compartiendo el almuerzo en una mesa larga bajo un toldo azul.' },
+  { src: fPaseos, cols: 2, alt: 'Grupo de voluntarios en una salida por una quebrada de Arequipa.' },
+  { src: fSalidas, cols: 1, alt: 'Voluntarios caminando por el campo en una salida de integración.' },
+  { src: fIsmVert, cols: 1, alt: 'Voluntario recogiendo residuos en la calle durante una jornada de limpieza.' },
+];
+
+// Tres momentos con foto, en lugar del bloque de indicadores que todavía no
+// tiene cifras con respaldo.
+const momentos = [
+  {
+    src: fCharla,
+    nombre: 'Charlas y talleres',
+    texto: 'Llevamos información y formación a colegios, universidades y espacios públicos.',
+    alt: 'Panel de jóvenes en el escenario de un auditorio durante una charla.',
+  },
+  {
+    src: fBailes,
+    nombre: 'Calles y corsos',
+    texto: 'Salimos a la fiesta de la ciudad, y volvemos al día siguiente a limpiar lo que deja.',
+    alt: 'Grupo de voluntarias con traje de danza posando antes de salir al Corso.',
+  },
+  {
+    src: fBienvenida3,
+    nombre: 'Encuentros y campañas',
+    texto: 'Convocamos, juntamos donaciones y las entregamos donde hacen falta.',
+    alt: 'Voluntarios reunidos bajo los árboles con carteles de bienvenida.',
+  },
 ];
 ---
 
@@ -143,19 +176,49 @@ const mosaico = [
       <p class="declaracion__pie">
         <strong><i>Ccaito</i></strong>{' '}o{' '}<strong><i>gaytu</i></strong> quiere decir{' '}
         <strong>hilo</strong> en el habla <i>loncca</i> arequipeña. Cada voluntario es
-        un hilo; juntos formamos un tejido que aguanta.{' '}
+        un hilo; juntos formamos un tejido que aguanta. Y como el cuy —que es de
+        esta tierra y nunca anda solo— nos movemos en grupo.{' '}
         <a href="/nosotros/">Conoce nuestra historia</a>
       </p>
     </div>
   </section>
 
-  <!-- ========== 3 · CIFRAS A ESCALA BESTIA ========== -->
+  <!-- ========== 3 · MOSAICO: ASÍ NOS VEMOS ========== -->
+  <section class="contenedor seccion" aria-labelledby="h-mosaico">
+    <TituloLineas como="h2" id="h-mosaico" lineas={['Así nos vemos']} barrido={true} />
+    <div class="mosaico">
+      {
+        mosaico.map((f) => (
+          <figure class="zoom-lento">
+            <Picture
+              src={f.src}
+              alt={f.alt}
+              widths={f.cols === 2 ? [480, 960] : [320, 640]}
+              width={f.cols === 2 ? 960 : 640}
+              height={f.cols === 2 ? 640 : 480}
+              sizes={`(min-width: 48rem) ${f.cols * 25}vw, 50vw`}
+              formats={['avif']}
+              fallbackFormat="webp"
+              loading="lazy"
+            />
+          </figure>
+        ))
+      }
+    </div>
+    <p class="texto-nota texto-suave" style="margin-block-start: var(--space-4)">
+      {/* PENDIENTE(Miguel, 2027-01-15): autorizaciones de las personas retratadas */}
+      Cuatro años de cuyes sueltos por Arequipa: campañas, limpiezas, charlas,
+      corsos y salidas. 2022–2026.
+    </p>
+  </section>
+
+  <!-- ========== 4 · CIFRAS A ESCALA BESTIA ========== -->
   <section class="contenedor seccion" aria-labelledby="h-datos">
     <h2 id="h-datos" class="solo-lectores">Ccaytos en cifras</h2>
     <div class="cifras">
       <p class="cifra-grande">
         <span class="cifra-grande__valor">{anios}</span>
-        <span class="cifra-grande__etiqueta">Años tejiendo</span>
+        <span class="cifra-grande__etiqueta">Años en manada</span>
         <span class="cifra-grande__periodo">desde diciembre de 2021</span>
       </p>
       <p class="cifra-grande">
@@ -177,7 +240,7 @@ const mosaico = [
     {/* PENDIENTE(Miguel, 2027-01-15): nº de voluntarios activos, con respaldo */}
   </section>
 
-  <!-- ========== 4 · LOS TRES EJES, APILADOS CON FOTO DETRÁS ========== -->
+  <!-- ========== 5 · LOS TRES EJES, APILADOS CON FOTO DETRÁS ========== -->
   <div class="pila">
     {
       site.ejes.map((eje, i) => {
@@ -226,34 +289,6 @@ const mosaico = [
     }
   </div>
 
-  <!-- ========== 5 · MOSAICO IRREGULAR ========== -->
-  <section class="contenedor seccion" aria-labelledby="h-mosaico">
-    <TituloLineas como="h2" id="h-mosaico" lineas={['Así se ve', 'el tejido']} barrido={true} />
-    <div class="mosaico">
-      {
-        mosaico.map((f) => (
-          <figure class="zoom-lento">
-            <Picture
-              src={f.src}
-              alt={f.alt}
-              widths={f.cols >= 3 ? [480, 960] : [320, 640]}
-              width={f.cols >= 3 ? 960 : 640}
-              height={f.cols >= 3 ? 640 : 480}
-              sizes={`(min-width: 48rem) ${Math.round((f.cols / 6) * 100)}vw, 50vw`}
-              formats={['avif']}
-              fallbackFormat="webp"
-              loading="lazy"
-            />
-          </figure>
-        ))
-      }
-    </div>
-    <p class="texto-nota texto-suave" style="margin-block-start: var(--space-4)">
-      {/* PENDIENTE(Miguel, 2027-01-15): autorizaciones de las personas retratadas */}
-      Actividades de Ccaytos AQP, 2022–2026.
-    </p>
-  </section>
-
   <!-- ========== 6 · FORMAS DE COLABORAR ========== -->
   <section class="seccion seccion--alt" aria-labelledby="h-colaborar">
     <div class="contenedor">
@@ -271,22 +306,79 @@ const mosaico = [
     </div>
   </section>
 
-  <!-- ========== 7 · Impacto y noticias: solo en desarrollo ========== -->
-  {
-    import.meta.env.DEV && (
-      <section class="contenedor seccion" aria-labelledby="h-impacto">
-        <h2 id="h-impacto">Nuestro impacto</h2>
-        <Pendiente
-          que="Los indicadores de impacto: voluntarios, beneficiarios, campañas, aliados y comunidades. El documento guía (§5) dice que deben sustentarse en registros institucionales."
-          dueno="Miguel"
-          fecha="2027-01-15"
-        />
-      </section>
-    )
-  }
+  <!-- ========== 7 · TRES MOMENTOS CON FOTO ========== -->
+  {/* Sustituye al bloque de indicadores: las cifras de impacto todavía no tienen
+      respaldo documental (guía §5) y una sección vacía es peor que ninguna.
+      PENDIENTE(Miguel, 2027-01-15): voluntarios, beneficiarios y campañas con
+      su fuente; cuando lleguen, van aquí como cifras. */}
+  <section class="contenedor seccion" aria-labelledby="h-momentos">
+    <TituloLineas
+      como="h2"
+      id="h-momentos"
+      lineas={[`${anios} años`, 'y muchas manos']}
+      barrido={true}
+    />
+    <div class="manos revelar-grupo">
+      {
+        momentos.map((m) => (
+          <figure>
+            <div class="manos__foto zoom-lento">
+              <Picture
+                src={m.src}
+                alt={m.alt}
+                widths={[360, 720]}
+                width={720}
+                height={480}
+                sizes="(min-width: 48rem) 30vw, 90vw"
+                formats={['avif']}
+                fallbackFormat="webp"
+                loading="lazy"
+              />
+            </div>
+            <figcaption>
+              <h3 class="manos__nombre">{m.nombre}</h3>
+              <p class="manos__texto">{m.texto}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+    <div class="grupo" style="margin-block-start: var(--space-8)">
+      <Boton href="/impacto/" variante="secundario">Ver nuestro impacto</Boton>
+    </div>
+  </section>
+
+  <!-- ========== 8 · LA MASCOTA ========== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-cuy">
+    <div class="contenedor mascota">
+      <div class="mascota__retrato cuy-zona">
+        <Cuy class="mascota__cuy" />
+      </div>
+      <div>
+        <TituloLineas como="h2" id="h-cuy" lineas={['¿Por qué', 'un cuy?']} barrido={true} />
+        <ul class="mascota__lista" role="list">
+          <li>
+            <strong>Porque es de aquí.</strong> El cuy lleva miles de años en estos
+            valles, mucho antes que cualquiera de nosotros.
+          </li>
+          <li>
+            <strong>Porque nunca anda solo.</strong> Un cuy suelto se esconde; en
+            grupo se mueve, hace ruido y ocupa el espacio.
+          </li>
+          <li>
+            <strong>Porque es pequeño y aguanta.</strong> No hace falta ser grande
+            para abrirse paso.
+          </li>
+        </ul>
+        <p class="mascota__cierre">
+          Un hilo y un cuy: la misma idea contada dos veces.
+        </p>
+      </div>
+    </div>
+  </section>
 
   {
-    noticias.length > 0 ? (
+    noticias.length > 0 && (
       <section class="contenedor seccion" aria-labelledby="h-noticias">
         <TituloLineas como="h2" id="h-noticias" lineas={['Lo último']} barrido={true} />
         <div class="rejilla">
@@ -295,17 +387,6 @@ const mosaico = [
           ))}
         </div>
       </section>
-    ) : (
-      import.meta.env.DEV && (
-        <section class="contenedor seccion" aria-labelledby="h-noticias">
-          <h2 id="h-noticias">Lo último</h2>
-          <Pendiente
-            que="La primera noticia. La sección funciona: en cuanto haya un .md en src/content/noticias/ aparece sola."
-            dueno="Miguel"
-            fecha="2027-01-15"
-          />
-        </section>
-      )
     )
   }
 

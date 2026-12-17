@@ -1,82 +1,86 @@
 ---
 /**
- * El cuy de Ccaytos — la cara. Mascota original de la organización.
+ * El cuy de Ccaytos — cuerpo entero, de frente. Mascota de la organización.
  *
- * Dibujado a partir de una referencia fotográfica de cuy: pelaje a dos tonos,
- * orejas caídas, hocico grande y ojos redondos. Los trazos son propios.
+ * Dibujado a partir de la referencia que pasó el cliente: silueta de pera —
+ * estrecha en la cabeza, ancha en las ancas—, pelaje naranja con una franja
+ * blanca continua que baja de la frente a la panza, orejas caídas, ojos grandes
+ * y muy separados, y las manitas rosadas juntas sobre el pecho.
  *
- * Lo que hace que lea como CUY y no como gato —que era el problema del dibujo
- * anterior—:
- *   · cabeza ancha y baja, no un círculo
- *   · orejas pequeñas CAÍDAS a los lados, no redondas y hacia arriba
- *   · hocico grande ocupando el tercio inferior
- *   · los dos incisivos: es el rasgo que lo identifica al instante
- *
- * Construido por piezas separadas para poder animarlo: orejas, ojos, hocico y
- * patas van en grupos propios. Todo con tokens, ningún color escrito a mano.
+ * Va en SVG y no en imagen: pesa ~3 KB, escala sin pixelarse a cualquier tamaño
+ * (del preloader a pantalla completa) y se anima por piezas. Los trazos son
+ * propios; la referencia solo marcó la pose, la proporción y los colores.
  *
  * Decorativo: aria-hidden. Nunca comunica nada que no esté en texto.
  */
 interface Props {
-  /** `asomado` añade las manitas agarradas a un borde. */
-  pose?: 'cara' | 'asomado';
+  /** `asomado` recorta el viewBox: solo el tronco, como si se asomara por un borde. */
+  pose?: 'completo' | 'asomado';
   class?: string;
 }
-const { pose = 'cara', class: clase = '' } = Astro.props;
+const { pose = 'completo', class: clase = '' } = Astro.props;
+
+// Mismo dibujo, encuadre distinto: `asomado` corta por debajo de las manitas.
+const caja = pose === 'asomado' ? '0 0 220 200' : '0 0 220 300';
 ---
 
 <svg
   class:list={['cuy', `cuy--${pose}`, clase]}
-  viewBox="0 0 140 120"
+  viewBox={caja}
   aria-hidden="true"
   focusable="false"
 >
-  {/* Orejas: pétalos grandes que CUELGAN por fuera de la silueta. */}
+  {/* Orejas: pétalos caídos en lo alto de la cabeza, más oscuros que el pelaje. */}
   <g class="cuy__orejas">
-    <path class="cuy__oreja" d="M40,44 C26,40 8,48 4,64 C0,79 13,90 26,85 C37,80 43,62 40,44 Z" />
-    <path class="cuy__oreja" d="M100,44 C114,40 132,48 136,64 C140,79 127,90 114,85 C103,80 97,62 100,44 Z" />
+    <path class="cuy__oreja" d="M66,40 C54,32 36,38 32,52 C29,65 41,75 53,69 C62,64 67,52 66,40 Z" />
+    <path class="cuy__oreja" d="M154,40 C166,32 184,38 188,52 C191,65 179,75 167,69 C158,64 153,52 154,40 Z" />
   </g>
 
-  {/* La cabeza: ANCHA y de base ROMA. Si se afila hacia abajo deja de ser un cuy
-      y se convierte en una rata: el cuy no tiene morro puntiagudo. */}
+  {/* La silueta entera, cabeza y cuerpo en un solo trazo: el cuy no tiene
+      cuello. Cabeza ANCHA arriba y ancas redondas abajo. Esa pera es lo que lo
+      hace reconocible a tamaño de icono. */}
   <path
     class="cuy__cuerpo"
-    d="M70,16 C104,16 126,36 126,60 C126,82 112,100 92,107 C85,109.5 78,110 70,110 C62,110 55,109.5 48,107 C28,100 14,82 14,60 C14,36 36,16 70,16 Z"
+    d="M110,14 C148,14 176,40 177,72 C178,90 172,104 163,114 C186,132 198,172 198,216 C198,258 172,288 136,291 C127,292 118,292 110,292 C102,292 93,292 84,291 C48,288 22,258 22,216 C22,172 34,132 57,114 C48,104 42,90 43,72 C44,40 72,14 110,14 Z"
   />
 
-  {/* La zona clara: franja estrecha en la frente que se abre en un MORRO ANCHO
-      y redondo. Es el pelaje a dos tonos de la referencia. */}
+  {/* La mancha clara: ESTRECHA en la cara y ancha en el pecho y la panza. Es
+      una sola, continua, como el pelaje de la referencia. */}
   <path
     class="cuy__blaze"
-    d="M70,34 C76,34 79,42 80,52 C88,56 94,70 94,84 C94,98 83,108 70,108 C57,108 46,98 46,84 C46,70 52,56 60,52 C61,42 64,34 70,34 Z"
+    d="M110,24 C118,38 120,58 117,76 C132,84 143,100 145,120 C150,140 152,160 150,178 C148,188 146,192 143,196 C154,218 158,252 152,270 C146,285 130,292 110,292 C90,292 74,285 68,270 C62,252 66,218 77,196 C74,192 72,188 70,178 C68,160 70,140 75,120 C77,100 88,84 103,76 C100,58 102,38 110,24 Z"
   />
 
-  {/* Ojos: grandes, redondos y muy separados. */}
+  {/* Ojos: grandes, redondos y muy separados, sobre el naranja. */}
   <g class="cuy__ojos">
-    <circle class="cuy__ojo" cx="42" cy="54" r="11.5" />
-    <circle class="cuy__ojo" cx="98" cy="54" r="11.5" />
-    <circle class="cuy__brillo" cx="45.5" cy="50" r="4" />
-    <circle class="cuy__brillo" cx="101.5" cy="50" r="4" />
+    <circle class="cuy__ojo" cx="80" cy="70" r="13.5" />
+    <circle class="cuy__ojo" cx="140" cy="70" r="13.5" />
+    <circle class="cuy__brillo" cx="85" cy="65" r="4.8" />
+    <circle class="cuy__brillo" cx="145" cy="65" r="4.8" />
   </g>
 
-  {/* Nariz ANCHA, de almohadilla, y boca. Una nariz pequeña y puntiaguda es de
-      roedor pequeño; la del cuy ocupa. Sin bigotes a propósito: son la otra cosa
-      que lo hacía leer como rata. */}
+  {/* Nariz y boca */}
   <g class="cuy__hocico">
-    <path class="cuy__nariz" d="M70,72 C77,72 82,76 82,80.5 C82,85 77,88 70,90 C63,88 58,85 58,80.5 C58,76 63,72 70,72 Z" />
-    <path class="cuy__boca" d="M70,90 L70,94 M70,94 C66,98.5 61,97.5 59,94 M70,94 C74,98.5 79,97.5 81,94" />
+    <path class="cuy__nariz" d="M110,94 C116.5,94 121,98 121,102 C121,106 116.5,108 110,110 C103.5,108 99,106 99,102 C99,98 103.5,94 110,94 Z" />
+    <path class="cuy__boca" d="M110,110 L110,115 M110,115 C105,120 99,119 96,115 M110,115 C115,120 121,119 124,115" />
   </g>
 
   {/* Los dos incisivos */}
   <g class="cuy__dientes">
-    <rect x="65.8" y="94.5" width="4" height="7" rx="1.4" />
-    <rect x="70.2" y="94.5" width="4" height="7" rx="1.4" />
+    <rect x="105.6" y="115.5" width="4" height="7" rx="1.4" />
+    <rect x="110.4" y="115.5" width="4" height="7" rx="1.4" />
   </g>
 
-  {/* Manitas agarradas al borde: solo en la pose «asomado». */}
+  {/* Manitas delanteras, pequeñas y juntas sobre el pecho */}
   <g class="cuy__patas">
-    <path class="cuy__pata" d="M44,120 C41,110 45,101 54,101 C62,101 65,108 64,120 Z" />
-    <path class="cuy__pata" d="M96,120 C99,110 95,101 86,101 C78,101 75,108 76,120 Z" />
-    <path class="cuy__dedos" d="M51,105 L50,115 M58,104 L58,115 M89,105 L90,115 M82,104 L82,115" />
+    <path class="cuy__pata" d="M99,184 C92,189 88,202 92,211 C96,218 104,218 106,211 C109,202 105,189 99,184 Z" />
+    <path class="cuy__pata" d="M121,184 C128,189 132,202 128,211 C124,218 116,218 114,211 C111,202 115,189 121,184 Z" />
+    <path class="cuy__dedos" d="M97,194 L95,208 M103,192 L103,208 M123,194 L125,208 M117,192 L117,208" />
+  </g>
+
+  {/* Patas traseras, asomando por debajo */}
+  <g class="cuy__pies">
+    <path d="M70,280 C58,284 44,291 44,296 C44,300 53,301 63,299 C74,297 82,293 84,288 Z" />
+    <path d="M150,280 C162,284 176,291 176,296 C176,300 167,301 157,299 C146,297 138,293 136,288 Z" />
   </g>
 </svg>
