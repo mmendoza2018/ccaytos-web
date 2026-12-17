@@ -3,12 +3,15 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Campo from '../components/ui/Campo.astro';
 import Formulario from '../components/ui/Formulario.astro';
+import Cuy from '../components/ui/Cuy.astro';
 import Tarjeta from '../components/ui/Tarjeta.astro';
 import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas, migasDe } from '../data/rutas.js';
 import { paginaWeb, migas } from '../data/jsonld.js';
 import site from '../data/site.json';
-import fotoEquipo from '../assets/fotos/actividades-recreativas.jpg';
+import fotoHero from '../assets/fotos/salidas-ccaytos.jpg';
+import fotoEspacios from '../assets/fotos/690639287-973460372046537-8780037832286704101-n.jpg';
+import fotoCierre from '../assets/fotos/bienvenida-2.jpg';
 
 const ruta = '/voluntariado/';
 const d = rutas[ruta];
@@ -27,40 +30,62 @@ const espacios = [
   title={d.title}
   description={d.description}
   jsonLd={[paginaWeb(d.h1, ruta), migas(migasDe(ruta))]}
+  cabeceraSobreHero={true}
 >
-  <div class="contenedor seccion">
-    <TituloLineas como="h1" lineas={['Únete como', 'voluntario']} barrido={true} />
-    <div class="prosa nosotros__entrada">
-      <p>
-        Creemos en el potencial de los jóvenes como agentes de cambio y en el
-        voluntariado como una herramienta para construir una sociedad más solidaria,
-        participativa y equitativa.
-      </p>
+  <!-- ========== 1 · HERO A SANGRE ========== -->
+  <section class="sangre sangre--hero cuy-zona" style="--_encuadre: 50% 72%" aria-labelledby="h-hero">
+    <div class="sangre__media zoom-lento">
+      <Picture
+        src={fotoHero}
+        alt="Una veintena de voluntarios posando al pie de una pared de roca con una cascada delgada, en una salida por una quebrada de Arequipa."
+        widths={[720, 1440]}
+        width={1440}
+        height={1080}
+        sizes="100vw"
+        formats={['avif']}
+        fallbackFormat="webp"
+        loading="eager"
+      />
     </div>
-    <div class="prosa">
-      <p>
-        Promovemos espacios de participación, aprendizaje y servicio donde los
-        voluntarios pueden desarrollar sus capacidades, fortalecer sus valores y
-        contribuir al bienestar de diferentes poblaciones.
-      </p>
-    </div>
-  </div>
+    <div class="sangre__velo"></div>
 
-  <section class="contenedor seccion zoom-lento revelar-forma" aria-label="Voluntarios de Ccaytos en una actividad recreativa">
-    <Picture
-      src={fotoEquipo}
-      alt="Voluntarios corriendo por un sendero de tierra en una actividad recreativa al aire libre, con la cordillera nevada de Arequipa al fondo."
-      widths={[640, 1088]}
-      width={1088}
-      height={1088}
-      sizes="(min-width: 68rem) 68rem, 100vw"
-      formats={['avif']}
-      fallbackFormat="webp"
-      loading="lazy"
-    />
+    <div class="contenedor sangre__contenido">
+      <p class="hero__sobre">Voluntariado juvenil · Arequipa</p>
+      <TituloLineas como="h1" id="h-hero" class="hero__titulo" lineas={['Únete como', 'voluntario']} />
+      <p class="prosa">
+        Promovemos espacios de participación, aprendizaje y servicio donde puedes
+        desarrollar tus capacidades y contribuir al bienestar de tu comunidad.
+      </p>
+    </div>
+
+    <Cuy pose="asomado" class="cuy-asoma" />
   </section>
 
-  <!-- ===== Dónde puedes participar ===== -->
+  <!-- ========== 2 · DECLARACIÓN ========== -->
+  <section class="declaracion" aria-labelledby="h-creemos">
+    <div class="contenedor">
+      <p class="declaracion__texto declaracion__texto--medio" id="h-creemos">
+        {
+          'Creemos en el potencial de los jóvenes como agentes de cambio.'
+            .split(' ')
+            .map((palabra, i) => (
+              <>
+                <span class="manifiesto__palabra" style={`animation-delay:${i * 16}ms`}>
+                  {palabra}
+                </span>{' '}
+              </>
+            ))
+        }
+      </p>
+      <p class="declaracion__pie">
+        Y en el voluntariado como herramienta para construir una sociedad más
+        solidaria, participativa y equitativa. Un cuy solo se esconde; en grupo se
+        mueve, hace ruido y ocupa el espacio.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== 3 · DÓNDE PUEDES PARTICIPAR ========== -->
   <section class="seccion seccion--alt" aria-labelledby="h-ejes">
     <div class="contenedor">
       <TituloLineas como="h2" id="h-ejes" lineas={['Dónde puedes', 'participar']} barrido={true} />
@@ -82,26 +107,54 @@ const espacios = [
     </div>
   </section>
 
-  <!-- ===== Otros espacios (guía §3) ===== -->
-  <section class="contenedor seccion" aria-labelledby="h-espacios">
-    <TituloLineas como="h2" id="h-espacios" lineas={['No todo son', 'proyectos']} barrido={true} />
-    <p class="prosa">
-      Además de los proyectos, promovemos espacios que contribuyen a la formación, la
-      integración y el bienestar de quienes forman parte:
-    </p>
-    <ul class="lista-marcada prosa" role="list">
-      {espacios.map((e) => <li>{e}</li>)}
-    </ul>
-    <p class="prosa">
-      Estas experiencias permiten fortalecer los vínculos entre voluntarios,
-      desarrollar habilidades sociales y fomentar un sentido de pertenencia.
-    </p>
+  <!-- ========== 4 · NO TODO SON PROYECTOS, A SANGRE ========== -->
+  <section class="sangre sangre--lista" style="--_encuadre: 50% 45%" aria-labelledby="h-espacios">
+    <div class="sangre__media">
+      <Picture
+        src={fotoEspacios}
+        alt=""
+        widths={[720, 1440]}
+        width={1440}
+        height={1080}
+        sizes="100vw"
+        formats={['avif']}
+        fallbackFormat="webp"
+        loading="lazy"
+      />
+    </div>
+    <div class="sangre__velo"></div>
+
+    <div class="contenedor sangre__contenido">
+      <TituloLineas como="h2" id="h-espacios" lineas={['No todo', 'son proyectos']} barrido={true} />
+      <p class="prosa">
+        También promovemos espacios que contribuyen a la formación, la integración y
+        el bienestar de quienes forman parte:
+      </p>
+      <ul class="lista-marcada prosa" role="list">
+        {espacios.map((e) => <li>{e}</li>)}
+      </ul>
+    </div>
   </section>
 
-  <!-- ===== Formulario ===== -->
-  <section class="seccion seccion--alt" aria-labelledby="h-form">
-    <div class="contenedor">
-      <TituloLineas como="h2" id="h-form" lineas={['Déjanos tus datos']} barrido={true} />
+  <!-- ========== 5 · CIERRE A SANGRE CON FORMULARIO ========== -->
+  <section class="sangre sangre--cierre cuy-zona" style="--_encuadre: 50% 50%" aria-labelledby="h-form">
+    <div class="sangre__media">
+      <Picture
+        src={fotoCierre}
+        alt=""
+        widths={[720, 1440]}
+        width={1440}
+        height={1080}
+        sizes="100vw"
+        formats={['avif']}
+        fallbackFormat="webp"
+        loading="lazy"
+      />
+    </div>
+    <div class="sangre__velo"></div>
+
+    <div class="contenedor sangre__contenido">
+      <TituloLineas como="h2" id="h-form" lineas={['Déjanos', 'tus datos']} barrido={true} />
       <p class="prosa">Te escribimos para contarte cómo empezar.</p>
 
       {/* PENDIENTE(Miguel, 2027-01-15): el documento guía no especifica los campos

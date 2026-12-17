@@ -1,11 +1,16 @@
 ---
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Cuy from '../components/ui/Cuy.astro';
+import Boton from '../components/ui/Boton.astro';
 import Campo from '../components/ui/Campo.astro';
 import Formulario from '../components/ui/Formulario.astro';
 import Marquee from '../components/ui/Marquee.astro';
 import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas, migasDe } from '../data/rutas.js';
 import { paginaWeb, migas } from '../data/jsonld.js';
+import fotoHero from '../assets/fotos/limpieza-con-ism.jpg';
+import fotoCierre from '../assets/fotos/bienvenida-3.jpg';
 
 const ruta = '/aliados/';
 const d = rutas[ruta];
@@ -58,34 +63,131 @@ const razones = [
   title={d.title}
   description={d.description}
   jsonLd={[paginaWeb(d.h1, ruta), migas(migasDe(ruta))]}
+  cabeceraSobreHero={true}
 >
-  <div class="contenedor seccion">
-    <TituloLineas
-      como="h1"
-      lineas={['Construyamos alianzas', 'que transformen realidades']}
-      barrido={true}
-    />
-    <div class="prosa nosotros__entrada">
-      <p>
-        En Ccaytos AQP creemos que el trabajo articulado permite alcanzar mayores
-        resultados y generar un impacto positivo en nuestra comunidad.
-      </p>
+  <!-- ========== 1 · HERO A SANGRE ========== -->
+  <section class="sangre sangre--hero cuy-zona" style="--_encuadre: 50% 42%" aria-labelledby="h-hero">
+    <div class="sangre__media zoom-lento">
+      <Picture
+        src={fotoHero}
+        alt="Voluntarios con chalecos verdes durante una jornada de limpieza en la calle, junto al cartel de Ccaytos AQP."
+        widths={[720, 1440]}
+        width={1440}
+        height={1080}
+        sizes="100vw"
+        formats={['avif']}
+        fallbackFormat="webp"
+        loading="eager"
+      />
     </div>
-    <div class="prosa">
-      <p>
-        Buscamos establecer alianzas estratégicas con instituciones, empresas y
-        organizaciones comprometidas con el desarrollo social, educativo y ambiental.
-        Queremos construir relaciones de cooperación que permitan impulsar proyectos,
-        fortalecer capacidades y generar nuevas oportunidades para las poblaciones con
-        las que trabajamos.
-      </p>
-    </div>
-  </div>
+    <div class="sangre__velo"></div>
 
-  <!-- ===== El formulario, lo primero ===== -->
-  <section class="seccion seccion--alt" aria-labelledby="h-form">
+    <div class="contenedor sangre__contenido">
+      <p class="hero__sobre">Alianzas · Arequipa</p>
+      <TituloLineas
+        como="h1"
+        id="h-hero"
+        class="hero__titulo"
+        lineas={['Construyamos', 'alianzas que', 'transformen']}
+      />
+      <p class="prosa">
+        El trabajo articulado permite alcanzar mayores resultados y generar un
+        impacto positivo en nuestra comunidad.
+      </p>
+      <div class="grupo hero__acciones">
+        <Boton href="#h-form">Escríbenos</Boton>
+      </div>
+    </div>
+
+    <Cuy pose="asomado" class="cuy-asoma" />
+  </section>
+
+  <!-- ========== 2 · DECLARACIÓN ========== -->
+  <section class="declaracion" aria-labelledby="h-buscamos">
     <div class="contenedor">
-      <TituloLineas como="h2" id="h-form" lineas={['Escríbenos y armamos', 'la propuesta']} barrido={true} />
+      <p class="declaracion__texto declaracion__texto--medio" id="h-buscamos">
+        {
+          'Un hilo solo no aguanta. Una alianza, sí.'
+            .split(' ')
+            .map((palabra, i) => (
+              <>
+                <span class="manifiesto__palabra" style={`animation-delay:${i * 18}ms`}>
+                  {palabra}
+                </span>{' '}
+              </>
+            ))
+        }
+      </p>
+      <p class="declaracion__pie">
+        Buscamos alianzas estratégicas con instituciones, empresas y organizaciones
+        comprometidas con el desarrollo social, educativo y ambiental: relaciones de
+        cooperación que impulsen proyectos, fortalezcan capacidades y generen nuevas
+        oportunidades para las poblaciones con las que trabajamos.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== 3 · MODALIDADES ========== -->
+  <section class="contenedor seccion" aria-labelledby="h-modalidades">
+    <TituloLineas como="h2" id="h-modalidades" lineas={['Cómo pueden', 'colaborar']} barrido={true} />
+    <p class="prosa">Proponemos seis modalidades de cooperación.</p>
+    <ul class="valores revelar-grupo" role="list">
+      {
+        modalidades.map((m) => (
+          <li class="valor">
+            <h3 class="valor__nombre">{m.nombre}</h3>
+            <p class="valor__texto">{m.texto}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- ========== 4 · POR QUÉ ========== -->
+  <section class="seccion seccion--alt" aria-labelledby="h-porque">
+    <div class="contenedor">
+      <TituloLineas como="h2" id="h-porque" lineas={['Por qué ser', 'nuestro aliado']} barrido={true} />
+      <ul class="lista-marcada prosa" role="list">
+        {razones.map((r) => <li>{r}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 5 · ALIADOS ========== -->
+  <section class="contenedor seccion" aria-labelledby="h-aliados">
+    <TituloLineas como="h2" id="h-aliados" lineas={['Quienes ya tejen', 'con nosotros']} barrido={true} />
+    {/* PENDIENTE(Miguel, 2027-01-15): logos en vector y permiso de uso por escrito
+        de cada entidad. Mientras tanto van como texto. */}
+    <Marquee
+      items={[
+        { nombre: 'Municipalidad de Yanahuara' },
+        { nombre: 'I.E. de Cerro Colorado' },
+        { nombre: 'Comisaría de Casimiro Cuadros' },
+        { nombre: 'IYF' },
+        { nombre: 'SENAJU' },
+      ]}
+    />
+  </section>
+
+  <!-- ========== 6 · CIERRE A SANGRE CON EL FORMULARIO ========== -->
+  <section class="sangre sangre--cierre cuy-zona" style="--_encuadre: 50% 48%" aria-labelledby="h-form">
+    <div class="sangre__media">
+      <Picture
+        src={fotoCierre}
+        alt=""
+        widths={[720, 1440]}
+        width={1440}
+        height={1080}
+        sizes="100vw"
+        formats={['avif']}
+        fallbackFormat="webp"
+        loading="lazy"
+      />
+    </div>
+    <div class="sangre__velo"></div>
+
+    <div class="contenedor sangre__contenido">
+      <TituloLineas como="h2" id="h-form" lineas={['Escríbenos y', 'armamos la propuesta']} barrido={true} />
       <p class="prosa">
         Cuéntanos qué tienen en mente. Respondemos en días hábiles.
       </p>
@@ -106,48 +208,6 @@ const razones = [
         <Campo id="mensaje" etiqueta="Mensaje adicional" textarea />
       </Formulario>
     </div>
-  </section>
-
-  <!-- ===== Modalidades ===== -->
-  <section class="contenedor seccion" aria-labelledby="h-modalidades">
-    <TituloLineas como="h2" id="h-modalidades" lineas={['Cómo pueden', 'colaborar']} barrido={true} />
-    <p class="prosa">Proponemos seis modalidades de cooperación.</p>
-    <ul class="valores revelar-grupo" role="list">
-      {
-        modalidades.map((m) => (
-          <li class="valor">
-            <h3 class="valor__nombre">{m.nombre}</h3>
-            <p class="valor__texto">{m.texto}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <!-- ===== Por qué ===== -->
-  <section class="seccion seccion--alt" aria-labelledby="h-porque">
-    <div class="contenedor">
-      <TituloLineas como="h2" id="h-porque" lineas={['Por qué ser', 'nuestro aliado']} barrido={true} />
-      <ul class="lista-marcada prosa" role="list">
-        {razones.map((r) => <li>{r}</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===== Quiénes ya tejen con nosotros ===== -->
-  <section class="contenedor seccion" aria-labelledby="h-aliados">
-    <TituloLineas como="h2" id="h-aliados" lineas={['Quienes ya tejen', 'con nosotros']} barrido={true} />
-    {/* PENDIENTE(Miguel, 2027-01-15): logos en vector y permiso de uso por escrito
-        de cada entidad. Mientras tanto van como texto. */}
-    <Marquee
-      items={[
-        { nombre: 'Municipalidad de Yanahuara' },
-        { nombre: 'I.E. de Cerro Colorado' },
-        { nombre: 'Comisaría de Casimiro Cuadros' },
-        { nombre: 'IYF' },
-        { nombre: 'SENAJU' },
-      ]}
-    />
   </section>
 
   <script>

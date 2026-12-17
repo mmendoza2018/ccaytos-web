@@ -235,6 +235,47 @@
 }
 @media (width < 48rem) { .cuy-asoma { inline-size: 4.5rem; inset-inline-end: 1rem; } }
 
+/* ---------- Banda a sangre con el color de un eje ---------- */
+
+.sangre--eje {
+  min-block-size: 72svb;
+}
+.sangre--eje[data-eje='social']    { --_tinte: var(--color-eje-social); }
+.sangre--eje[data-eje='educativo'] { --_tinte: var(--color-eje-educativo); }
+.sangre--eje[data-eje='ambiental'] { --_tinte: var(--color-eje-ambiental); }
+
+/* El velo deja de ser gris y pasa a ser el color del eje: la foto se tiñe en
+   vez de apagarse, igual que en las pantallas apiladas de la home. */
+.sangre--eje .sangre__velo {
+  background: linear-gradient(
+    94deg,
+    var(--_tinte) 0 44%,
+    color-mix(in srgb, var(--_tinte) 74%, transparent) 72%,
+    color-mix(in srgb, var(--_tinte) 38%, transparent) 100%
+  );
+}
+.sangre--eje .sangre__contenido { align-self: center; }
+.sangre--eje .chip { margin-block-end: var(--space-4); }
+.sangre--eje .prosa { margin-block: var(--space-4) var(--space-6); }
+
+/* Banda a sangre con una lista encima: el velo cubre la mitad izquierda, donde
+   vive el texto, y deja respirar la foto a la derecha. */
+.sangre--lista .sangre__velo {
+  background: linear-gradient(
+    82deg,
+    color-mix(in srgb, var(--color-base-texto) 90%, transparent) 0 48%,
+    color-mix(in srgb, var(--color-base-texto) 58%, transparent) 78%,
+    color-mix(in srgb, var(--color-base-texto) 30%, transparent) 100%
+  );
+}
+.sangre--lista .sangre__contenido { align-self: center; }
+.sangre--lista .prosa { margin-block: var(--space-5) var(--space-6); }
+.sangre--lista .lista-marcada {
+  color: #FFF;
+  display: grid;
+  gap: var(--space-3);
+}
+
 /* El cierre a sangre lleva formulario: el velo tiene que cubrir más. */
 .sangre--cierre .sangre__velo {
   background: linear-gradient(
