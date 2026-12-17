@@ -1,29 +1,21 @@
 ---
+/**
+ * `/ejes/` — página de COMPARACIÓN: su trabajo es que alguien elija uno de tres.
+ *
+ * Por eso no repite la forma de la home. Comparte el lenguaje —paleta, Fraunces,
+ * el barrido del titular, el hilo, el cuy— pero presenta la información de otra
+ * manera: tres columnas de color a pantalla completa, una por eje, que se ven de
+ * un golpe y se comparan sin hacer scroll; y debajo, todos los proyectos en un
+ * índice denso, no en tarjetas.
+ */
 import { getCollection } from 'astro:content';
-import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Cuy from '../components/ui/Cuy.astro';
 import Boton from '../components/ui/Boton.astro';
 import ChipEje from '../components/ui/ChipEje.astro';
-import Tarjeta from '../components/ui/Tarjeta.astro';
 import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas, migasDe } from '../data/rutas.js';
 import { coleccion, migas } from '../data/jsonld.js';
 import site from '../data/site.json';
-import fotoHero from '../assets/fotos/limpieza-corso.jpg';
-import fotoSocial from '../assets/fotos/bandas.jpg';
-import fotoEducativo from '../assets/fotos/ccaytos-unsa.jpg';
-import fotoAmbiental from '../assets/fotos/limpieza-ism.jpg';
-
-// Cada eje entra con una banda a sangre de su color sobre una foto, y debajo
-// sus proyectos en claro. Antes eran tres bloques idénticos seguidos.
-const fondoEje = { social: fotoSocial, educativo: fotoEducativo, ambiental: fotoAmbiental };
-const altEje = {
-  social: 'Grupo de jóvenes sosteniendo donaciones de aceite y alimentos.',
-  educativo: 'Un voluntario presenta ante un auditorio sosteniendo el logo de Ccaytos.',
-  ambiental: 'Voluntario recogiendo residuos en la calle durante una jornada de limpieza.',
-};
-const encuadreEje = { social: '50% 40%', educativo: '50% 45%', ambiental: '50% 35%' };
 
 const ruta = '/ejes/';
 const d = rutas[ruta];
@@ -32,108 +24,87 @@ const proyectos = (await getCollection('proyectos')).sort(
   (a, b) => a.data.orden - b.data.orden
 );
 const porEje = (eje) => proyectos.filter((p) => p.data.eje === eje);
+
+// Una frase por eje, de la guía §2. Va en la columna, debajo del nombre.
+const detalle = {
+  social: 'Solidaridad, participación comunitaria y apoyo a poblaciones en situación de vulnerabilidad.',
+  educativo: 'Oportunidades de aprendizaje y desarrollo de capacidades, con la educación como herramienta de cambio.',
+  ambiental: 'Conciencia ambiental y participación ciudadana en el cuidado y la conservación del entorno.',
+};
 ---
 
 <BaseLayout
   title={d.title}
   description={d.description}
   jsonLd={[coleccion(d.h1, ruta), migas(migasDe(ruta))]}
-  cabeceraSobreHero={true}
 >
-  <!-- ========== 1 · HERO A SANGRE ========== -->
-  <section class="sangre sangre--hero cuy-zona" style="--_encuadre: 50% 38%" aria-labelledby="h-hero">
-    <div class="sangre__media zoom-lento">
-      <Picture
-        src={fotoHero}
-        alt="Voluntarios con gorras verdes recogiendo residuos en la calle después del Corso."
-        widths={[720, 1440]}
-        width={1440}
-        height={1080}
-        sizes="100vw"
-        formats={['avif']}
-        fallbackFormat="webp"
-        loading="eager"
-      />
-    </div>
-    <div class="sangre__velo"></div>
+  <!-- ===== Entradilla compacta: aquí el protagonista son las columnas ===== -->
+  <div class="contenedor ejes-entrada">
+    <TituloLineas como="h1" lineas={['Nuestros', 'tres ejes']} barrido={true} />
+    <p class="prosa">
+      Cada uno comprende proyectos, campañas e iniciativas que responden a distintas
+      necesidades de la comunidad. Elige el que te mueva.
+    </p>
+  </div>
 
-    <div class="contenedor sangre__contenido">
-      <p class="hero__sobre">Qué hacemos</p>
-      <TituloLineas como="h1" id="h-hero" class="hero__titulo" lineas={['Nuestros', 'tres ejes']} />
-      <p class="prosa">
-        Social, educativo y ambiental. Cada uno comprende proyectos, campañas e
-        iniciativas que responden a distintas necesidades de nuestra comunidad.
-      </p>
-    </div>
+  <!-- ===== Las tres columnas, de color y a pantalla completa ===== -->
+  <h2 class="solo-lectores" id="h-columnas">Los tres ejes</h2>
+  <div class="ejes-columnas" aria-labelledby="h-columnas">
+    {
+      site.ejes.map((eje, i) => {
+        const lista = porEje(eje.slug);
+        return (
+          <section class="ejes-columna" data-eje={eje.slug} aria-labelledby={`h-${eje.slug}`}>
+            <p class="ejes-columna__numero">{String(i + 1).padStart(2, '0')}</p>
 
-    <Cuy pose="asomado" class="cuy-asoma" />
+            <div>
+              <h3 class="ejes-columna__nombre" id={`h-${eje.slug}`}>
+                {eje.nombre}
+              </h3>
+              <p class="ejes-columna__texto">{detalle[eje.slug]}</p>
+            </div>
+
+            <div>
+              <p class="ejes-columna__cuantos">
+                {lista.length === 1 ? '1 proyecto' : `${lista.length} proyectos`}
+              </p>
+              <ul class="ejes-columna__lista" role="list">
+                {lista.map((p) => (
+                  <li>
+                    <a href={`/proyectos/${p.id}/`}>{p.data.nombre}</a>
+                  </li>
+                ))}
+              </ul>
+              <a class="ejes-columna__ir" href={`/ejes/${eje.slug}/`}>
+                Ver el eje {eje.nombre.toLowerCase()}
+              </a>
+            </div>
+          </section>
+        );
+      })
+    }
+  </div>
+
+  <!-- ===== Todos los proyectos, en índice ===== -->
+  <section class="contenedor seccion" aria-labelledby="h-indice">
+    <TituloLineas como="h2" id="h-indice" lineas={['Todos los proyectos']} barrido={true} />
+    <ul class="indice" role="list">
+      {
+        proyectos.map((p) => (
+          <li class="indice__fila">
+            <ChipEje eje={p.data.eje} />
+            <a class="indice__nombre" href={`/proyectos/${p.id}/`}>
+              {p.data.nombre}
+            </a>
+            <p class="indice__resumen">{p.data.resumen}</p>
+            <p class="indice__estado">{p.data.estado === 'activo' ? 'En marcha' : 'Concluido'}</p>
+          </li>
+        ))
+      }
+    </ul>
   </section>
 
-  <!-- ========== 2 · LOS TRES EJES, A SANGRE Y ALTERNADOS ========== -->
-  {
-    site.ejes.map((eje) => {
-      const lista = porEje(eje.slug);
-      return (
-        <>
-          <section
-            class="sangre sangre--eje"
-            data-eje={eje.slug}
-            style={`--_encuadre: ${encuadreEje[eje.slug]}`}
-            aria-labelledby={`h-${eje.slug}`}
-          >
-            <div class="sangre__media">
-              <Picture
-                src={fondoEje[eje.slug]}
-                alt={altEje[eje.slug]}
-                widths={[720, 1440]}
-                width={1440}
-                height={1080}
-                sizes="100vw"
-                formats={['avif']}
-                fallbackFormat="webp"
-                loading="lazy"
-              />
-            </div>
-            <div class="sangre__velo" />
-
-            <div class="contenedor sangre__contenido">
-              <ChipEje eje={eje.slug} />
-              <TituloLineas
-                como="h2"
-                id={`h-${eje.slug}`}
-                lineas={[`Eje ${eje.nombre.toLowerCase()}`]}
-              />
-              <p class="prosa">{eje.descripcion}</p>
-              <div class="grupo">
-                <Boton href={`/ejes/${eje.slug}/`} variante="secundario">
-                  Ver el eje {eje.nombre.toLowerCase()}
-                </Boton>
-              </div>
-            </div>
-          </section>
-
-          <section class="contenedor seccion" aria-label={`Proyectos del eje ${eje.nombre.toLowerCase()}`}>
-            {lista.length > 0 ? (
-              <div class="rejilla">
-                {lista.map((p) => (
-                  <Tarjeta
-                    titulo={p.data.nombre}
-                    href={`/proyectos/${p.id}/`}
-                    resumen={p.data.resumen}
-                    eje={p.data.eje}
-                  />
-                ))}
-              </div>
-            ) : (
-              <p class="texto-suave">Todavía no hay proyectos publicados en este eje.</p>
-            )}
-          </section>
-        </>
-      );
-    })
-  }
-
-  <!-- ========== 3 · CTA ========== -->
+  <!-- ===== CTA ===== -->
   <section class="seccion seccion--alt" aria-labelledby="h-cta">
     <div class="contenedor nosotros__cta">
       <TituloLineas como="h2" id="h-cta" lineas={['¿Te sumas a', 'alguno de ellos?']} barrido={true} />

@@ -1,0 +1,163 @@
+/* `/ejes/` — página de COMPARACIÓN.
+
+   No reutiliza los bloques de la home a propósito: comparte la paleta, la
+   tipografía, el barrido y el cuy, pero presenta la información de otra forma.
+   Si cada página repite el mismo esquema, el sitio entero parece una plantilla. */
+
+.ejes-entrada {
+  padding-block: var(--space-16) var(--space-8);
+  max-inline-size: 46ch;
+}
+
+/* ---------- Las tres columnas ---------- */
+
+/* La rejilla vive DENTRO del contenedor, para que las tres columnas midan lo
+   mismo y el texto se alinee con el resto del sitio. El color sangra hasta el
+   borde con un pseudoelemento; si se resolvía con relleno, la primera columna
+   perdía todo ese ancho de contenido y su texto salía en un hilo. */
+.ejes-columnas {
+  inline-size: min(100% - (var(--layout-gutter) * 2), var(--layout-ancho-contenido));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  min-block-size: 78svb;
+}
+
+.ejes-columna {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-6) var(--space-12);
+  background-color: var(--_fondo);
+  color: var(--_texto);
+  /* El borde entre columnas es el propio cambio de color: nada de líneas. */
+}
+
+/* El color de las columnas de los extremos sale hasta el borde de la pantalla. */
+.ejes-columna:first-child { padding-inline-start: 0; }
+.ejes-columna:last-child { padding-inline-end: 0; }
+
+.ejes-columna:first-child::before,
+.ejes-columna:last-child::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  /* Justo lo que falta hasta el borde de la pantalla, no 100vw: con 100vw el
+     documento se ensanchaba 1600 px y aunque la raíz lo recorte, el ancho de
+     scroll quedaba mintiendo. `100%` aquí es el ancho de UNA columna, y la
+     rejilla son tres. */
+  inline-size: max(0px, calc((100vw - 100% * 3) / 2));
+  background-color: var(--_fondo);
+}
+.ejes-columna:first-child::before { inset-inline-end: 100%; }
+.ejes-columna:last-child::after { inset-inline-start: 100%; }
+
+.ejes-columna[data-eje='social']    { --_fondo: var(--color-eje-social);    --_texto: var(--color-eje-social-texto); }
+.ejes-columna[data-eje='educativo'] { --_fondo: var(--color-eje-educativo); --_texto: var(--color-eje-educativo-texto); }
+.ejes-columna[data-eje='ambiental'] { --_fondo: var(--color-eje-ambiental); --_texto: var(--color-eje-ambiental-texto); }
+
+.ejes-columna :focus-visible { outline-color: var(--color-foco-inverso); }
+
+.ejes-columna__numero {
+  font-family: var(--font-family-titulo);
+  font-size: var(--font-size-titulo-l);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--font-tracking-amplio);
+  opacity: 0.5;
+}
+
+.ejes-columna__nombre {
+  font-size: clamp(2rem, 0.8rem + 3.4vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: var(--font-tracking-apretado);
+  margin-block-end: var(--space-4);
+}
+
+.ejes-columna__texto {
+  font-size: var(--font-size-cuerpo);
+  line-height: var(--font-leading-cuerpo);
+  max-inline-size: 32ch;
+  opacity: 0.92;
+}
+
+.ejes-columna__cuantos {
+  font-size: var(--font-size-nota);
+  letter-spacing: var(--font-tracking-amplio);
+  text-transform: uppercase;
+  opacity: 0.72;
+  margin-block-end: var(--space-3);
+}
+
+.ejes-columna__lista {
+  display: grid;
+  gap: var(--space-2);
+  margin-block-end: var(--space-6);
+}
+.ejes-columna__lista a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.25em;
+}
+.ejes-columna__lista a:hover { text-decoration-color: currentColor; }
+
+.ejes-columna__ir {
+  display: inline-block;
+  color: inherit;
+  font-weight: var(--font-weight-fuerte);
+  border-block-end: 2px solid currentColor;
+  padding-block-end: 2px;
+  text-decoration: none;
+}
+
+@media (width < 60rem) {
+  .ejes-columnas { grid-template-columns: 1fr; min-block-size: 0; }
+  .ejes-columna {
+    padding-block: var(--space-8);
+    padding-inline: 0 !important;
+    gap: var(--space-6);
+  }
+}
+
+/* ---------- El índice de proyectos ---------- */
+
+/* Lista densa, no tarjetas: a estas alturas de la página el lector ya eligió un
+   eje y lo que quiere es barrer nombres. */
+.indice {
+  margin-block-start: var(--space-8);
+  border-block-start: 1px solid var(--color-base-borde);
+}
+
+.indice__fila {
+  display: grid;
+  grid-template-columns: 9rem minmax(12rem, 1fr) minmax(0, 1.6fr) 7rem;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding-block: var(--space-4);
+  border-block-end: 1px solid var(--color-base-borde);
+}
+
+.indice__nombre {
+  font-family: var(--font-family-titulo);
+  font-size: var(--font-size-titulo-s);
+  color: var(--color-base-texto);
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--motion-duracion-rapida) ease;
+}
+.indice__fila:hover .indice__nombre { text-decoration-color: var(--color-accion-enlace); }
+
+.indice__resumen { color: var(--color-base-texto-suave); }
+
+.indice__estado {
+  font-size: var(--font-size-nota);
+  color: var(--color-base-texto-suave);
+  text-align: end;
+}
+
+@media (width < 60rem) {
+  .indice__fila {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+  .indice__estado { text-align: start; }
+}

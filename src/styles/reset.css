@@ -2,7 +2,14 @@
 
 * { margin: 0; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  /* `clip` y no `hidden`: `hidden` convierte la raíz en contenedor de scroll y
+     rompe todo `position: sticky` de dentro —la cabecera y las pantallas
+     apiladas—. `clip` solo recorta. Lo necesitan los fondos que sangran más
+     allá del contenedor, como las columnas de `/ejes/`. */
+  overflow-x: clip;
+}
 
 body { min-block-size: 100svb; -webkit-font-smoothing: antialiased; }
 

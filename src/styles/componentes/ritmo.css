@@ -269,7 +269,7 @@
   );
 }
 .sangre--lista .sangre__contenido { align-self: center; }
-.sangre--lista .prosa { margin-block: var(--space-5) var(--space-6); }
+.sangre--lista .prosa { margin-block: var(--space-4) var(--space-6); }
 .sangre--lista .lista-marcada {
   color: #FFF;
   display: grid;

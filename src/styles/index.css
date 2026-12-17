@@ -20,6 +20,7 @@
 @import url('./componentes/legal.css') layer(componentes);
 @import url('./componentes/cuy.css') layer(componentes);
 @import url('./componentes/ritmo.css') layer(componentes);
+@import url('./componentes/ejes.css') layer(componentes);
 @import url('./componentes/banco.css') layer(componentes);
 @import url('./componentes/barra-cta.css') layer(componentes);
 @import url('./componentes/menu-movil.css') layer(componentes);
