@@ -1,8 +1,8 @@
 /* `/impacto/` — página de DATOS.
 
    Forma propia: una tabla de indicadores, que no existe en ninguna otra página
-   del sitio. Publicar los que faltan, y no solo los que salen bien, es lo que
-   hace creíble a los que sí tienen cifra. */
+   del sitio. Solo entran las cifras que pueden decir de dónde salen; lo que
+   todavía no se mide cabe en una línea al pie. */
 
 .impacto-entrada { padding-block: var(--space-16) var(--space-8); }
 .impacto-entrada__texto {
@@ -96,24 +96,19 @@
 }
 .tabla-ind__fuente { color: var(--color-base-texto-suave); }
 
-/* Lo que falta se marca, no se disimula. */
-.tabla-ind__falta {
-  font-family: var(--font-family-texto);
+/* Lo que aún no se mide cabe en una línea al pie. Cinco filas vacías le dicen a
+   quien llega «no medimos»; una frase dice «todavía no, y estas sí». */
+.impacto-nota {
+  margin-block-start: var(--space-6);
+  max-inline-size: 60ch;
   font-size: var(--font-size-nota);
   color: var(--color-base-texto-suave);
-  border: 1px dashed var(--color-base-borde);
-  border-radius: var(--radius-pill);
-  padding: 0.15em 0.7em;
 }
-.tabla-ind tbody tr[data-estado='pendiente'] th { color: var(--color-base-texto-suave); }
 
 @media (width < 48rem) {
   .tabla-ind thead { display: none; }
   .tabla-ind tr { display: grid; gap: var(--space-1); padding-block: var(--space-4); border-block-end: 1px solid var(--color-base-borde); }
   .tabla-ind th, .tabla-ind td { border: 0; padding-block: 0; }
-  /* Apiladas, la raya de «sin fuente» es una línea vacía más. En la tabla de
-     escritorio sí hace falta: ahí ocupa una celda de una columna. */
-  .tabla-ind td[data-vacio] { display: none; }
 }
 
 /* ---------- Cifras por proyecto ---------- */

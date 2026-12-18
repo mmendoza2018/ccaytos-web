@@ -1,8 +1,23 @@
 ---
+/**
+ * Ficha de proyecto.
+ *
+ * Forma propia: un expediente. Portada ancha, el texto en columna estrecha, y
+ * al pie los hermanos del mismo eje — que es la pregunta que sigue a leer uno
+ * («¿qué más hacen por aquí?»).
+ *
+ * `desde` es opcional en el esquema porque el documento guía no da el año de
+ * cada proyecto, así que ni la línea de meta ni el JSON-LD pueden darlo por
+ * hecho: antes se publicaba «Desde  · activo» y un `foundingDate: "undefined"`.
+ */
 import { getCollection, render } from 'astro:content';
+import { Picture } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Boton from '../../components/ui/Boton.astro';
 import ChipEje from '../../components/ui/ChipEje.astro';
 import Dato from '../../components/ui/Dato.astro';
+import Tarjeta from '../../components/ui/Tarjeta.astro';
+import TituloLineas from '../../components/ui/TituloLineas.astro';
 import { migas } from '../../data/jsonld.js';
 import site from '../../data/site.json';
 
@@ -13,45 +28,137 @@ export async function getStaticPaths() {
 
 const { entrada } = Astro.props;
 const { Content } = await render(entrada);
+const d = entrada.data;
 const ruta = `/proyectos/${entrada.id}/`;
 
+const hermanos = (await getCollection('proyectos'))
+  .filter((p) => p.data.eje === d.eje && p.id !== entrada.id)
+  .sort((a, b) => a.data.orden - b.data.orden);
+
+const nombreEje = site.ejes.find((e) => e.slug === d.eje)?.nombre ?? d.eje;
+
+const estados = { activo: 'En marcha', concluido: 'Concluido', planificado: 'Planificado' };
+
+// Un campo opcional no se escribe en el dato estructurado si no existe: publicar
+// `foundingDate: "undefined"` es peor que no publicar la propiedad.
 const proyecto = {
   '@context': 'https://schema.org',
   '@type': 'Project',
-  name: entrada.data.nombre,
-  description: entrada.data.resumen,
-  foundingDate: String(entrada.data.desde),
+  name: d.nombre,
+  description: d.resumen,
+  url: new URL(ruta, Astro.site).href,
+  ...(d.desde ? { foundingDate: String(d.desde) } : {}),
   parentOrganization: { '@type': site.tipoSchema, name: site.nombre },
 };
 
 const migasItems = [
   { nombre: 'Inicio', ruta: '/' },
   { nombre: 'Ejes', ruta: '/ejes/' },
-  { nombre: entrada.data.nombre, ruta },
+  { nombre: nombreEje, ruta: `/ejes/${d.eje}/` },
+  { nombre: d.nombre, ruta },
 ];
 ---
 
 <BaseLayout
-  title={`${entrada.data.nombre} · ${site.nombre}`}
-  description={entrada.data.resumen}
+  title={`${d.nombre} · ${site.nombre}`}
+  description={d.resumen}
   jsonLd={[proyecto, migas(migasItems)]}
 >
-  <article class="contenedor seccion">
-    <ChipEje eje={entrada.data.eje} href={`/ejes/${entrada.data.eje}/`} />
-    <h1>{entrada.data.nombre}</h1>
-    <p class="texto-suave">Desde {entrada.data.desde} · {entrada.data.estado}</p>
+  <!-- ===== Cabecera ===== -->
+  <div class="contenedor proyecto-cabeza">
+    <ChipEje eje={d.eje} href={`/ejes/${d.eje}/`} />
+    <h1 class="proyecto-titulo">{d.nombre}</h1>
+    <p class="proyecto-resumen">{d.resumen}</p>
 
+    <dl class="proyecto-meta">
+      <div>
+        <dt>Estado</dt>
+        <dd data-estado={d.estado}>{estados[d.estado]}</dd>
+      </div>
+      <div>
+        <dt>Eje</dt>
+        <dd><a href={`/ejes/${d.eje}/`}>{nombreEje}</a></dd>
+      </div>
+      {
+        d.desde && (
+          <div>
+            <dt>Desde</dt>
+            <dd>{d.desde}</dd>
+          </div>
+        )
+      }
+    </dl>
+  </div>
+
+  <!-- ===== Portada ===== -->
+  {
+    d.portada && (
+      <figure class="proyecto-portada">
+        <Picture
+          src={d.portada}
+          alt={d.portadaAlt ?? ''}
+          widths={[720, 1280, 1920]}
+          width={1920}
+          height={1080}
+          sizes="100vw"
+          formats={['avif']}
+          fallbackFormat="webp"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+    )
+  }
+
+  <!-- ===== El relato ===== -->
+  <div class="contenedor proyecto-cuerpo">
     <div class="prosa">
       <Content />
     </div>
 
-    {entrada.data.indicadores.length > 0 && (
-      <section class="rejilla" aria-labelledby="indicadores">
-        <h2 id="indicadores" class="solo-lectores">Indicadores</h2>
-        {entrada.data.indicadores.map((i) => (
-          <Dato valor={i.valor} etiqueta={i.etiqueta} periodo={i.periodo} />
-        ))}
+    {
+      d.indicadores.length > 0 && (
+        <section class="rejilla proyecto-datos" aria-labelledby="indicadores">
+          <h2 id="indicadores" class="solo-lectores">Indicadores</h2>
+          {d.indicadores.map((i) => (
+            <Dato valor={i.valor} etiqueta={i.etiqueta} periodo={i.periodo} />
+          ))}
+        </section>
+      )
+    }
+  </div>
+
+  <!-- ===== Los hermanos del mismo eje ===== -->
+  {
+    hermanos.length > 0 && (
+      <section class="seccion seccion--alt" aria-labelledby="h-hermanos">
+        <div class="contenedor">
+          <h2 class="proyecto-mas" id="h-hermanos">
+            Más del eje {nombreEje.toLowerCase()}
+          </h2>
+          <div class="rejilla">
+            {hermanos.map((p) => (
+              <Tarjeta
+                titulo={p.data.nombre}
+                href={`/proyectos/${p.id}/`}
+                resumen={p.data.resumen}
+                eje={p.data.eje}
+              />
+            ))}
+          </div>
+        </div>
       </section>
-    )}
-  </article>
+    )
+  }
+
+  <!-- ===== Cierre ===== -->
+  <section class="contenedor seccion" aria-labelledby="h-cta">
+    <div class="nosotros__cta">
+      <TituloLineas como="h2" id="h-cta" lineas={['¿Quieres estar', 'en el siguiente?']} barrido={true} />
+      <div class="grupo">
+        <Boton href={site.ctaSecundario.ruta}>{site.ctaSecundarioLargo}</Boton>
+        <Boton href="/dona/" variante="secundario">Dona</Boton>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

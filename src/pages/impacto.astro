@@ -2,12 +2,12 @@
 /**
  * `/impacto/` — página de DATOS.
  *
- * La guía §5 pide ocho indicadores. Hoy no hay ni una cifra con respaldo, así
- * que la página se monta sin inventar ninguna:
+ * La guía §5 pide ocho indicadores. Hoy tres tienen respaldo y cinco no, así que
+ * la página publica los tres y no inventa los otros:
  *
  *   1. lo que sí se puede contar, con su fuente al lado;
- *   2. la tabla de los ocho indicadores con su estado — publicar lo que todavía
- *      no se mide es más honesto que callarlo, y deja el hueco a la vista;
+ *   2. la tabla con los indicadores que tienen cifra, y una línea al pie que
+ *      dice cuántos faltan sin convertirlos en cinco huecos a la vista;
  *   3. las cifras que ya tengan los proyectos.
  *
  * Lo tercero sale solo: el esquema de la colección ya tiene `indicadores` con
@@ -45,23 +45,22 @@ const contables = [
   { valor: String(aliados.length), etiqueta: 'instituciones aliadas', fuente: 'con trabajo conjunto registrado' },
 ];
 
-// Los ocho de la guía §5, literales.
+// Los ocho de la guía §5. Solo se publican los que tienen cifra con fuente: una
+// tabla con cinco filas «sin medir» le dice a quien llega que no medimos, que no
+// es lo que pasa — es que el registro interno aún no está montado. Eso cabe en
+// una línea al pie. Al llegar la cifra, se añade aquí y la línea se ajusta sola.
+const TOTAL_GUIA = 8;
 const indicadores = [
-  { nombre: 'Voluntarios activos', estado: 'pendiente' },
-  { nombre: 'Voluntarios que han participado', estado: 'pendiente' },
-  { nombre: 'Proyectos ejecutados', estado: 'medido', valor: String(proyectos.filter((p) => p.data.estado !== 'planificado').length), fuente: 'proyectos publicados' },
-  { nombre: 'Campañas realizadas', estado: 'pendiente' },
-  { nombre: 'Personas beneficiarias', estado: 'pendiente' },
-  { nombre: 'Instituciones y organizaciones aliadas', estado: 'medido', valor: String(aliados.length), fuente: 'convenios y trabajo conjunto' },
-  { nombre: 'Donaciones recolectadas y entregadas', estado: 'pendiente' },
-  { nombre: 'Espacios y comunidades donde hemos intervenido', estado: 'medido', valor: '6', fuente: 'nombrados en los proyectos' },
+  { nombre: 'Proyectos ejecutados', valor: String(proyectos.filter((p) => p.data.estado !== 'planificado').length), fuente: 'proyectos publicados en este sitio' },
+  { nombre: 'Espacios y comunidades donde hemos intervenido', valor: '6', fuente: 'nombrados en los proyectos' },
+  { nombre: 'Instituciones y organizaciones aliadas', valor: String(aliados.length), fuente: 'convenios y trabajo conjunto' },
 ];
 
 const lugares = ['Yanahuara', 'Cerro Colorado', 'Casimiro Cuadros', 'UNSA', 'Chilina', 'Corso de Arequipa'];
 
 // Las cifras que ya tengan los proyectos. Hoy, ninguna.
 const conCifras = proyectos.filter((p) => p.data.indicadores.length > 0);
-const medidos = indicadores.filter((i) => i.estado === 'medido').length;
+const faltan = TOTAL_GUIA - indicadores.length;
 ---
 
 <BaseLayout
@@ -73,8 +72,8 @@ const medidos = indicadores.filter((i) => i.estado === 'medido').length;
   <div class="contenedor impacto-entrada">
     <TituloLineas como="h1" lineas={['Nuestro impacto']} barrido={true} />
     <p class="impacto-entrada__texto">
-      No queremos enseñar solo lo que hacemos, sino qué cambia. Esta página
-      publica lo que podemos sustentar, y deja a la vista lo que todavía no.
+      No queremos enseñar solo lo que hacemos, sino qué cambia. Cada cifra de
+      esta página dice de dónde sale.
     </p>
   </div>
 
@@ -100,12 +99,10 @@ const medidos = indicadores.filter((i) => i.estado === 'medido').length;
   <!-- ===== La tabla de indicadores ===== -->
   <section class="impacto-tabla-zona" aria-labelledby="h-tabla">
     <div class="contenedor">
-      <h2 class="impacto-titulo" id="h-tabla">Los ocho indicadores</h2>
+      <h2 class="impacto-titulo" id="h-tabla">Lo que medimos</h2>
       <p class="impacto-bloque__texto">
-        Son los que la organización se comprometió a medir. {medidos} de{' '}
-        {indicadores.length} tienen cifra; el resto espera a los registros
-        internos. Están publicados igualmente: un indicador que falta se arregla,
-        uno que se esconde no.
+        Cada indicador con su fuente. Si una cifra no se puede sustentar, no
+        aparece.
       </p>
 
       <table class="tabla-ind">
@@ -119,19 +116,21 @@ const medidos = indicadores.filter((i) => i.estado === 'medido').length;
         <tbody>
           {
             indicadores.map((i) => (
-              <tr data-estado={i.estado}>
+              <tr>
                 <th scope="row">{i.nombre}</th>
-                <td class="tabla-ind__valor">
-                  {i.estado === 'medido' ? i.valor : <span class="tabla-ind__falta">Sin medir</span>}
-                </td>
-                <td class="tabla-ind__fuente" data-vacio={i.fuente ? undefined : 'si'}>
-                  {i.fuente ?? '—'}
-                </td>
+                <td class="tabla-ind__valor">{i.valor}</td>
+                <td class="tabla-ind__fuente">{i.fuente}</td>
               </tr>
             ))
           }
         </tbody>
       </table>
+
+      <p class="impacto-nota">
+        Seguimos montando el registro interno para medir otros {faltan}{' '}
+        indicadores, entre ellos las personas beneficiarias y las donaciones
+        entregadas. Irán apareciendo aquí con su fuente, como el resto.
+      </p>
     </div>
   </section>
 

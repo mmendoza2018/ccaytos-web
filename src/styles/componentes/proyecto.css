@@ -1,0 +1,72 @@
+/* Ficha de proyecto — un expediente.
+
+   Portada ancha, relato en columna estrecha. No reutiliza los bloques de la
+   home: comparte paleta, Fraunces, el barrido y el hilo. */
+
+.proyecto-cabeza {
+  padding-block: var(--space-12) var(--space-8);
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.proyecto-titulo {
+  font-size: var(--font-size-titulo-xl);
+  line-height: var(--font-leading-titulo-xl);
+  max-inline-size: 18ch;
+}
+
+.proyecto-resumen {
+  font-size: var(--font-size-titulo-s);
+  line-height: var(--font-leading-titulo-s);
+  color: var(--color-base-texto-suave);
+  max-inline-size: 52ch;
+}
+
+/* La meta en una fila de etiquetas, no en una frase: así el estado se lee de
+   un vistazo y un campo que falta —`desde` es opcional— no deja un hueco. */
+.proyecto-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-block-start: var(--space-4);
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-base-borde);
+  inline-size: 100%;
+}
+.proyecto-meta dt {
+  font-size: var(--font-size-nota);
+  letter-spacing: var(--font-tracking-amplio);
+  text-transform: uppercase;
+  color: var(--color-base-texto-suave);
+  margin-block-end: var(--space-1);
+}
+.proyecto-meta dd {
+  margin: 0;
+  font-family: var(--font-family-titulo);
+  font-size: var(--font-size-titulo-s);
+}
+.proyecto-meta dd[data-estado='activo'] { color: var(--color-accion-enlace); }
+
+.proyecto-portada {
+  margin: 0;
+  block-size: clamp(16rem, 48svb, 32rem);
+  overflow: hidden;
+}
+.proyecto-portada img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
+}
+
+.proyecto-cuerpo { padding-block: var(--space-12); }
+.proyecto-cuerpo .prosa { max-inline-size: 62ch; }
+.proyecto-datos { margin-block-start: var(--space-12); }
+
+.proyecto-mas {
+  font-size: var(--font-size-titulo-m);
+  padding-block-end: var(--space-3);
+  margin-block-end: var(--space-8);
+  border-block-end: 1px solid var(--color-base-borde);
+}

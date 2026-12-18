@@ -10,12 +10,18 @@
  *   · enlace al aviso de privacidad, obligatorio al recoger datos personales
  *   · funciona sin JS: `<form action method="post">` nativo
  *
- * Si no hay endpoint configurado el formulario NO se puede enviar. En desarrollo se
- * ve un aviso; en producción el botón queda deshabilitado y manda a la alternativa.
- * Es deliberado: un formulario que traga envíos y los pierde es peor que no tenerlo.
+ * Si no hay endpoint configurado el formulario NO se puede enviar. Antes eso
+ * dejaba en producción un botón deshabilitado al final de siete campos: alguien
+ * los rellenaba enteros y descubría al final que no había salida. Ahora, sin
+ * endpoint, la producción no enseña los campos: enseña los canales que sí
+ * funcionan. En desarrollo se siguen viendo, con su aviso, para poder trabajar.
+ *
+ * Un formulario que traga envíos y los pierde es peor que no tenerlo; uno que no
+ * se puede enviar y lo esconde hasta el final, también.
  */
 import Boton from './Boton.astro';
 import site from '../../data/site.json';
+import { hayEndpoint } from '../../data/formularios.js';
 
 interface Props {
   /** Identifica el tipo de envío en la hoja de cálculo. */
@@ -25,9 +31,16 @@ interface Props {
 const { tipo, etiqueta } = Astro.props;
 
 const endpoint = site.formularios?.endpoint ?? '';
-const listo = Boolean(endpoint) && !endpoint.startsWith('PENDIENTE');
+const listo = hayEndpoint;
 const hayAlternativa = Boolean(site.whatsapp && !String(site.whatsapp).startsWith('PENDIENTE'));
 const dev = import.meta.env.DEV;
+
+// Sin endpoint no hay envío. En desarrollo los campos se siguen viendo para poder
+// maquetarlos; en producción se reemplazan por los canales que sí responden.
+const mostrarCampos = listo || dev;
+const redes = Object.entries(site.redes ?? {}).filter(
+  ([, url]) => url && !String(url).startsWith('PENDIENTE')
+);
 ---
 
 <form
@@ -41,9 +54,13 @@ const dev = import.meta.env.DEV;
 >
   <input type="hidden" name="tipo" value={tipo} />
 
-  <div class="form__campos">
-    <slot />
-  </div>
+  {
+    mostrarCampos && (
+      <div class="form__campos">
+        <slot />
+      </div>
+    )
+  }
 
   {/* Honeypot: fuera de la vista y fuera del foco, pero en el DOM. */}
   <div class="honeypot" aria-hidden="true">
@@ -62,23 +79,40 @@ const dev = import.meta.env.DEV;
     )
   }
 
-  <div class="form__acciones">
-    <Boton type="submit" disabled={!listo}>Enviar</Boton>
-    <p class="form__estado" data-estado role="status" aria-live="polite"></p>
-  </div>
+  {
+    listo ? (
+      <>
+        <div class="form__acciones">
+          <Boton type="submit">Enviar</Boton>
+          <p class="form__estado" data-estado role="status" aria-live="polite" />
+        </div>
 
-  <p class="form__legal texto-nota texto-suave">
-    {
-      hayAlternativa ? (
-        <>
-          También puedes escribirnos por <a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a>.{' '}
-        </>
-      ) : (
-        /* PENDIENTE(Miguel, 2027-01-15): WhatsApp y correo institucional para la
-           alternativa de contacto. Sin ella, si el envío falla no hay salida. */
-        <></>
-      )
-    }
-    Al enviar aceptas nuestro <a href="/privacidad/">aviso de privacidad</a>.
-  </p>
+        <p class="form__legal texto-nota texto-suave">
+          {hayAlternativa && (
+            <>
+              También puedes escribirnos por{' '}
+              <a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a>.{' '}
+            </>
+          )}
+          Al enviar aceptas nuestro <a href="/privacidad/">aviso de privacidad</a>.
+        </p>
+      </>
+    ) : (
+      <div class="form__canales">
+        <p class="form__canales__texto">
+          Escríbenos por donde te resulte más cómodo. Respondemos en días hábiles.
+        </p>
+        <ul class="form__canales__lista" role="list">
+          {redes.map(([red, url]) => (
+            <li>
+              <a href={url} rel="me noopener" target="_blank">
+                {red}
+                <span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
 </form>

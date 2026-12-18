@@ -91,14 +91,11 @@ export const rutas = {
       'Súmate a un voluntariado juvenil con tres ejes de acción. Te contamos qué hacemos, cuánto tiempo toma y cómo postular.',
     tipo: 'pagina',
   },
-  '/noticias/': {
-    plantilla: 'listado',
-    h1: 'Noticias y convocatorias',
-    title: 'Noticias y convocatorias · Ccaytos AQP',
-    description:
-      'Lo último de nuestras campañas, convocatorias de voluntariado y logros del equipo.',
-    tipo: 'coleccion',
-  },
+  // `/noticias/` queda fuera de la primera versión: una sección de noticias sin
+  // noticias es peor que no tenerla. La ficha individual está guardada en
+  // `src/pages/_noticias/[slug].astro` —el guion bajo la saca del enrutado— y la
+  // colección y su esquema siguen en pie. Para revivirla: devolver esta entrada,
+  // quitar el guion bajo de la carpeta y volver a poner el enlace en `Cabecera.astro`.
   '/galeria/': {
     plantilla: 'listado',
     h1: 'Galería',

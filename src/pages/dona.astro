@@ -10,8 +10,9 @@
  *
  * Sobre el aporte económico: en Perú lo único con comisión cero y sin trámite
  * es un QR de Yape o Plin, que se publica como IMAGEN y no expone ningún
- * teléfono. Mientras no exista, esa puerta explica el estado en vez de fingir.
- * Al llegar el QR se sustituye el bloque y ya.
+ * teléfono. Mientras no exista, la puerta no anuncia que está «en preparación»
+ * —eso es hablarle al visitante del calendario interno—: ofrece la vía que sí
+ * funciona hoy, que es coordinarlo por escrito. Al llegar el QR se sustituye.
  *
  * El apartado «en qué se usa» no es decorativo: el dinero de un QR entra a una
  * cuenta personal —Yape no admite afiliar cuentas con personería jurídica— y
@@ -25,6 +26,7 @@ import Campo from '../components/ui/Campo.astro';
 import ChipEje from '../components/ui/ChipEje.astro';
 import Cuy from '../components/ui/Cuy.astro';
 import Formulario from '../components/ui/Formulario.astro';
+import { hayEndpoint } from '../data/formularios.js';
 import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas, migasDe } from '../data/rutas.js';
 import { paginaWeb, migas } from '../data/jsonld.js';
@@ -89,21 +91,21 @@ const hayQr = false;
     </section>
 
     <section class="puerta puerta--dinero" aria-labelledby="h-dinero">
-      <p class="puerta__eti">{hayQr ? 'Yape o Plin' : 'En preparación'}</p>
+      <p class="puerta__eti">{hayQr ? 'Yape o Plin' : 'Lo coordinamos contigo'}</p>
       <h2 class="puerta__titulo" id="h-dinero">Dinero</h2>
       {
         hayQr ? (
           <p class="puerta__texto">Escanea el código con tu app y listo.</p>
         ) : (
           <p class="puerta__texto">
-            Estamos habilitando el canal de aporte económico. Mientras tanto,
-            escríbenos y lo coordinamos directamente: no queremos pedir dinero
-            por un medio que todavía no podemos rendir bien.
+            Para un aporte económico hablamos antes contigo: te decimos a qué
+            campaña va y cómo hacerlo llegar. Preferimos acordar cada aporte
+            a recibirlo sin saber de quién viene ni para qué.
           </p>
         )
       }
       <a class="puerta__ir" href="#h-form">
-        {hayQr ? 'Ver el código' : 'Escríbenos'}
+        {hayQr ? 'Ver el código' : 'Hablemos'}
       </a>
       {/* PENDIENTE(Miguel, 2027-01-15): imagen del QR de Yape o Plin. Con el
           archivo en public/ y `hayQr = true` esta puerta queda terminada. */}
@@ -165,7 +167,11 @@ const hayQr = false;
   <section class="contenedor dona-form" aria-labelledby="h-form">
     <h2 class="dona-titulo" id="h-form">Cuéntanos qué puedes dar</h2>
     <p class="dona-form__texto">
-      Cuatro campos. Te escribimos para coordinar cómo y cuándo.
+      {
+        hayEndpoint ?
+          'Cuatro campos. Te escribimos para coordinar cómo y cuándo.'
+        : 'Dinos qué tienes y coordinamos cómo y cuándo recogerlo.'
+      }
     </p>
 
     <Formulario tipo="donacion" etiqueta="Formulario de donaciones">

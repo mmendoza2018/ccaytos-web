@@ -5,7 +5,7 @@ resumen: "Talleres educativos y formativos que acercan oportunidades de aprendiz
 estado: activo
 orden: 1
 portada: ../../assets/fotos/ccaytos-unsa.jpg
-portadaAlt: "Un voluntario de Ccaytos presenta ante un auditorio sosteniendo el logo de la organización, junto a una bandera del Perú y una proyección sobre los años de trabajo."
+portadaAlt: "Un voluntario presenta ante un auditorio sosteniendo el logo de Ccaytos, junto a una bandera del Perú."
 ---
 
 Proyecto educativo que busca acercar oportunidades de aprendizaje a personas

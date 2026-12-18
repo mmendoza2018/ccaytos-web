@@ -4,6 +4,8 @@ eje: educativo
 resumen: "Liderazgo juvenil con escolares de cuarto y quinto de secundaria: identifican problemáticas y proponen proyectos."
 estado: activo
 orden: 2
+portada: ../../assets/fotos/solidaridad-estrategica.jpg
+portadaAlt: "Auditorio lleno de jóvenes escuchando con atención durante una charla de Ccaytos."
 ---
 
 Proyecto orientado a promover el liderazgo y la participación de adolescentes de

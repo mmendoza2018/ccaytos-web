@@ -14,6 +14,7 @@ import Campo from '../components/ui/Campo.astro';
 import Cuy from '../components/ui/Cuy.astro';
 import Formulario from '../components/ui/Formulario.astro';
 import TituloLineas from '../components/ui/TituloLineas.astro';
+import { hayEndpoint } from '../data/formularios.js';
 import { rutas, migasDe } from '../data/rutas.js';
 import { paginaWeb, migas } from '../data/jsonld.js';
 import site from '../data/site.json';
@@ -80,9 +81,15 @@ const espacios = [
     <div class="contenedor paso__cabeza">
       <p class="paso__numero">02</p>
       <div>
-        <h2 class="paso__titulo" id="h-paso2">Déjanos tus datos</h2>
+        <h2 class="paso__titulo" id="h-paso2">
+          {hayEndpoint ? 'Déjanos tus datos' : 'Escríbenos'}
+        </h2>
         <p class="paso__texto">
-          Dos minutos. Lo único obligatorio es cómo encontrarte.
+          {
+            hayEndpoint ?
+              'Dos minutos. Lo único obligatorio es cómo encontrarte.'
+            : 'Dinos que te interesa y qué eje te llama. Te contamos el resto por mensaje.'
+          }
         </p>
       </div>
     </div>

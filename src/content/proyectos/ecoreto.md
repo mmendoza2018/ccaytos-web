@@ -4,6 +4,8 @@ eje: ambiental
 resumen: "Proyecto de conciencia ambiental en instituciones educativas, junto a la Municipalidad Distrital de Yanahuara."
 estado: concluido
 orden: 2
+portada: ../../assets/fotos/recoleccion-de-botellas-corso.jpg
+portadaAlt: "Voluntarios mostrando las bolsas de botellas recogidas en la calle, con el Misti al fondo."
 ---
 
 Proyecto desarrollado en articulación con la **Municipalidad Distrital de Yanahuara**,

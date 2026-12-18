@@ -3,12 +3,20 @@
 > **Este archivo se lee al empezar cualquier sesión.** Dice en qué fase estamos, qué
 > puertas están aprobadas y qué nos bloquea. Proceso completo: `.claude/PIPELINE.md`.
 
-- **Fase actual:** 8 — Páginas · 14 de 15 rutas + las 7 fichas de proyecto
+- **Fase actual:** 8 — Páginas · **20 rutas públicas, todas terminadas**
 - **Desde:** 2026-12-11
 - **Próxima acción:** desbloquear el **endpoint de formularios** (bloqueo F). El script
   y el instructivo ya están escritos: `scripts/apps-script/Codigo.gs` y
   `docs/COMO-CONECTAR-EL-FORMULARIO.md`. Solo falta que Miguel lo despliegue y pase la
-  URL. Lo único sin maquetar es `/noticias/`, que espera su primera noticia real.
+  URL.
+- **Objetivo vigente (2026-12-18): una primera versión presentable.** Criterio: que un
+  visitante no lea en ningún sitio que algo «todavía no está». Se comprueba con
+  `grep -riE "en preparación|contenido pendiente|próximamente|sin medir" dist` sobre el
+  build. Hoy da cero en las 20 rutas públicas.
+- `/noticias/` **queda fuera de esta primera versión** por decisión de Miguel el
+  2026-12-18: una sección de noticias sin noticias es peor que no tenerla. La ficha
+  individual está guardada en `src/pages/_noticias/[slug].astro` —el guion bajo la saca
+  del enrutado— y la colección sigue en pie.
 - **Orden de fases nuevo** (ADR-0003): `0 → 1 → 2 → 3 → 4 → 7 → 5′ → 8 → 6+9 → 10`.
 - Fases 0 y 1 cerradas en lo técnico; lo pendiente del cliente lo gestiona Miguel y no
   frena el diseño (ver más abajo).
@@ -25,7 +33,7 @@
 | 5′ | Maqueta en código | `/estilos/` + `docs/05-maqueta.md` | ✅ 2026-12-10 · pendiente de que el cliente la vea | TEC |
 | 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | 🔄 spec completa · 8 de 13 construidos (hilo trenzado, preloader `trazo`, barrido, cuy) | — |
 | 7 | Base técnica | proyecto Astro + 17 rutas | ✅ 2026-12-10 · build limpio, 0 KB de JS | TEC |
-| 8 | Páginas | sitio navegable | 🔄 14/15 + 7 fichas · + `/privacidad/` y `/404` · falta `/noticias/` | — |
+| 8 | Páginas | sitio navegable | ✅ **2026-12-18** · 20 rutas públicas sin texto de «pendiente» · `/noticias/` aplazada | — |
 | 10 | QA / lanzamiento | `docs/07-qa.md` | ⬜ | — |
 
 Estados: ⬜ no empezada · 🔄 en curso · ⚠️ bloqueada · ✅ aprobada (con fecha)
@@ -51,9 +59,9 @@ y 6 avanzan sin ellos.
 |---|---|---|---|---|
 | A | ~~Logo en vector~~ | — | — | ✅ **resuelto 2026-12-11**: trazado a SVG real desde el JPG (`public/marca.svg`, 4 KB) |
 | B | ~~Plan de Figma~~ | — | — | ✅ **resuelto por ADR-0002**: no se usa Figma |
-| C | **Cifras de impacto** — `/impacto/` ya está publicada con lo contable y con los ocho indicadores marcados *sin medir*. En cuanto haya cifra con fuente, se escribe en `indicadores` del `.md` del proyecto y aparece sola | 8 | Miguel | ⚠️ abierto (ya no bloquea la maqueta) |
-| F | **Endpoint de formularios** (Apps Script → hoja) — los cinco formularios tienen **el botón de envío deshabilitado** hasta que `formularios.endpoint` deje de valer `PENDIENTE`. El script y los pasos ya están entregados | 8, 10 | Miguel | ⚠️ **abierto · listo para desplegar** |
-| G | **WhatsApp y correo institucional** — sin ellos el formulario no tiene alternativa si falla el envío. Mitigado en parte: `/contacto/` y el pie ya ofrecen las tres redes | 8 | Miguel | ⚠️ abierto |
+| C | **Cifras de impacto** — `/impacto/` publica los 3 indicadores con respaldo y resume los 5 que faltan en una línea. En cuanto haya cifra con fuente se escribe en `indicadores` del `.md` del proyecto y aparece sola | 8 | Miguel | 🔵 ya no bloquea nada |
+| F | **Endpoint de formularios** (Apps Script → hoja) — **el único bloqueo duro de la primera versión.** Sin él los 5 formularios no recogen nada: en producción no se dibujan los campos, se ofrecen las tres redes (`src/data/formularios.js`). Al pegar la URL se encienden solos. Script y pasos entregados | 8, 10 | Miguel | ⚠️ **abierto · listo para desplegar** |
+| G | **WhatsApp y correo institucional** — sin ellos el formulario no tiene alternativa si falla el envío. Mitigado: las tres redes hacen de canal en el pie, en `/contacto/` y dentro de cada formulario | 8 | Miguel | 🔵 mitigado |
 | D | **Fotos del eje educativo** — solo hay 2 en todo el archivo | 8 | Miguel | ⚠️ abierto |
 | E | **Dominio** — `astro.config.mjs` usa `https://ccaytos.org` como marcador. Cambio de una línea | 10 | Miguel | 🔵 gestión externa |
 

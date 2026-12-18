@@ -4,8 +4,8 @@ eje: social
 resumen: "Campaña solidaria que lleva apoyo, alegría y acompañamiento a niños y familias, sobre todo en Navidad."
 estado: activo
 orden: 1
-portada: ../../assets/fotos/actividades-recreativas.jpg
-portadaAlt: "Voluntarios corriendo por un sendero de tierra en una actividad recreativa al aire libre, con la cordillera nevada de Arequipa al fondo."
+portada: ../../assets/fotos/bandas.jpg
+portadaAlt: "Grupo de voluntarios sosteniendo alimentos y aceite recogidos en una campaña solidaria."
 ---
 
 Campaña solidaria orientada a brindar apoyo y generar espacios de alegría y

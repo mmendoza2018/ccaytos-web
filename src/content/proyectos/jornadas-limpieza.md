@@ -4,8 +4,8 @@ eje: ambiental
 resumen: "Limpieza y recuperación de espacios naturales de Arequipa, en coordinación con municipalidades e instituciones."
 estado: activo
 orden: 1
-portada: ../../assets/fotos/limpieza-voluntarios.jpg
-portadaAlt: "Voluntarios con polos verdes y blancos recogiendo botellas en una jornada de limpieza durante el Corso, con el Misti al fondo."
+portada: ../../assets/fotos/limpieza-con-ism.jpg
+portadaAlt: "Voluntarios con chalecos verdes en una jornada de limpieza en la calle, junto al cartel de Ccaytos."
 ---
 
 Participación en campañas de limpieza y recuperación de espacios naturales, en
