@@ -31,7 +31,7 @@
 | 3 | Contenido | `docs/03-contenido.md` | 🔄 faltantes identificados | — |
 | 4 | Design system | `docs/04-design-system.md` + `tokens/tokens.json` | ✅ 2026-12-10 · 25/25 contraste | TEC (pendiente CLI) |
 | 5′ | Maqueta en código | `/estilos/` + `docs/05-maqueta.md` | ✅ 2026-12-10 · pendiente de que el cliente la vea | TEC |
-| 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | 🔄 spec completa · 8 de 13 construidos (hilo trenzado, preloader `trazo`, barrido, cuy) | — |
+| 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | 🔄 spec completa · 8 de 13 construidos (hilo trenzado, preloader `trazo` en todas las rutas por ADR-0004, barrido, cuy) | — |
 | 7 | Base técnica | proyecto Astro + 17 rutas | ✅ 2026-12-10 · build limpio, 0 KB de JS | TEC |
 | 8 | Páginas | sitio navegable | ✅ **2026-12-18** · 20 rutas públicas sin texto de «pendiente» · `/noticias/` aplazada | — |
 | 10 | QA / lanzamiento | `docs/07-qa.md` | ⬜ | — |

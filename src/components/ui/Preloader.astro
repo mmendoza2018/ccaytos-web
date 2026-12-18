@@ -7,8 +7,12 @@
  * cliente el 2026-12-15 entre las ocho del banco de `/preloader/`.
  *
  * Reglas de producción:
- *   · Solo en la home, nunca en rutas internas.
- *   · Solo en la PRIMERA visita de la sesión.
+ *   · En TODAS las rutas públicas (ADR-0004). Lo apagan `/estilos/`, `/preloader/`
+ *     y `/404`. Limitarlo a la home hacía que quien entraba por una ruta interna
+ *     se topara con él a mitad de sesión, al pulsar el logo, y que no lo viera
+ *     nunca si no pasaba por la home.
+ *   · Solo en la PRIMERA página de la sesión, sea cual sea. No se repite al
+ *     navegar: la bandera de `sessionStorage` la escribe la página de llegada.
  *   · Duración FIJA de 4 s: la animación se ve entera aunque la página ya esté
  *     cargada, y sale igual aunque algo tarde. Decisión del cliente.
  *   · El contenido de debajo ya está renderizado; el preloader solo lo cubre.

@@ -17,7 +17,9 @@ interface Props {
   /** Oculta la barra de CTA: solo en /estilos/ y en las páginas de formulario,
    *  donde el CTA ya está en el contenido. */
   sinBarraCta?: boolean;
-  /** Preloader: SOLO la home. Ver docs/06-motion.md, efecto 10. */
+  /** Preloader: en TODAS las rutas públicas, no solo la home — ver ADR-0004.
+   *  El `sessionStorage` lo limita a la primera página de la sesión, sea cual
+   *  sea; no se repite al navegar. Se apaga en las páginas internas. */
   preloader?: boolean;
   /** La cabecera flota sobre el hero y no aparece hasta que se hace scroll.
    *  Solo donde hay un hero a sangre que deba ganar la pantalla entera. */
@@ -31,7 +33,7 @@ const {
   jsonLd,
   noindex,
   sinBarraCta = false,
-  preloader = false,
+  preloader = true,
   cabeceraSobreHero = false,
 } = Astro.props;
 ---
