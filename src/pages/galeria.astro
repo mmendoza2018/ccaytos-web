@@ -1,31 +1,185 @@
 ---
+/**
+ * `/galeria/` — página de ARCHIVO.
+ *
+ * Forma propia: rejilla regular y densa, agrupada por tipo de actividad, con un
+ * índice de anclas arriba. Distinta del mosaico de la home, que es irregular y
+ * de nueve piezas: aquí el trabajo es que quepan muchas y se puedan recorrer.
+ *
+ * Cero JavaScript: el «filtro» son enlaces a anclas. Un filtro de verdad
+ * obligaría a cargar un script para algo que el navegador ya sabe hacer.
+ *
+ * Las 39 fotos son las de actividades. Quedan fuera siete que no lo son:
+ * pantallazos, un diploma y equipo de cámara.
+ */
+import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Boton from '../components/ui/Boton.astro';
+import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas, migasDe } from '../data/rutas.js';
-import { organizacion, paginaWeb, coleccion, migas } from '../data/jsonld.js';
+import { coleccion, migas } from '../data/jsonld.js';
+import site from '../data/site.json';
+
+// Astro necesita los importes estáticos para optimizar las imágenes: un glob
+// con `eager` los resuelve en el build sin tener que escribir 39 líneas.
+const archivos = import.meta.glob('../assets/fotos/*.jpg', { eager: true });
+const foto = (nombre) => archivos[`../assets/fotos/${nombre}`].default;
 
 const ruta = '/galeria/';
 const d = rutas[ruta];
 
-const principal =
-  d.tipo === 'organizacion' ? organizacion
-  : d.tipo === 'coleccion'  ? coleccion(d.h1, ruta)
-  : paginaWeb(d.h1, ruta);
+const grupos = [
+  {
+    id: 'calles',
+    titulo: 'Calles y corsos',
+    texto: 'Salimos a la fiesta de la ciudad, y volvemos al día siguiente a limpiar lo que deja.',
+    fotos: [
+      ['corso.jpg', 'Voluntarios con traje típico y máscaras de carnaval durante el Corso, sosteniendo el cartel de Ccaytos.'],
+      ['corso-ccaytos.jpg', 'Voluntarias desfilando con traje blanco por una avenida durante el Corso.'],
+      ['fan-aqp-bailes.jpg', 'Grupo de voluntarias con traje de danza posando antes de salir al Corso.'],
+      ['fan-arequipeno.jpg', 'Grupo numeroso de voluntarias con traje blanco en la calle antes de una actividad.'],
+      ['fan-requipeno.jpg', 'Voluntario con tocado de plumas rojo junto a otro voluntario en una actividad cultural.'],
+      ['voluntarios-fan-aqp.jpg', 'Dos voluntarias sonriendo con botellas en la mano durante una actividad.'],
+      ['bandas-fan-arequipen.jpg', 'Voluntarios reunidos en el interior de un local antes de salir a una actividad.'],
+    ],
+  },
+  {
+    id: 'ambiental',
+    titulo: 'Jornadas de limpieza',
+    texto: 'Recogida de residuos y recuperación de espacios, con municipalidades e instituciones.',
+    fotos: [
+      ['limpieza-con-ism.jpg', 'Voluntarios con chalecos verdes en una jornada de limpieza en la calle, junto al cartel de Ccaytos.'],
+      ['limpieza-corso.jpg', 'Voluntarios con gorras verdes recogiendo residuos en la calle después del Corso.'],
+      ['limpieza-ism.jpg', 'Voluntario recogiendo residuos en la calle durante una jornada de limpieza.'],
+      ['limpieza-voluntarios.jpg', 'Voluntaria repartiendo bolsas bajo un toldo durante una jornada de limpieza.'],
+      ['voluntario-limpieza.jpg', 'Voluntario con un vaso y una bolsa de residuos en plena calle.'],
+      ['recoleccion-de-botellas-corso.jpg', 'Voluntarios mostrando las bolsas de botellas recogidas, con el Misti al fondo.'],
+    ],
+  },
+  {
+    id: 'solidarias',
+    titulo: 'Campañas solidarias',
+    texto: 'Recolección y entrega de donaciones: juguetes, útiles, ropa y alimentos.',
+    fotos: [
+      ['bandas.jpg', 'Grupo de jóvenes sosteniendo donaciones de aceite y alimentos.'],
+      ['bandas-2.jpg', 'Dos voluntarios con productos recogidos en una campaña de donaciones.'],
+      ['bandas-fan-aqp.jpg', 'Dos voluntarias con botellas en la mano durante una campaña.'],
+      ['mas-bandas.jpg', 'Cuatro voluntarios posando en el pasillo de un local durante una campaña.'],
+      ['marketing.jpg', 'Voluntarios en un parque sosteniendo un cartel pintado a mano.'],
+      ['area-de-proyects.jpg', 'Voluntarios en un parque con un cartel pintado a mano con el nombre de Ccaytos AQP y huellas de pintura amarilla.'],
+    ],
+  },
+  {
+    id: 'charlas',
+    titulo: 'Charlas y talleres',
+    texto: 'Información y formación en colegios, universidades y espacios públicos.',
+    fotos: [
+      ['690639287-973460372046537-8780037832286704101-n.jpg', 'Auditorio lleno de jóvenes durante una charla.'],
+      ['691521091-973459888713252-3163774449717693805-n.jpg', 'Panel de jóvenes en el escenario de un auditorio durante una charla.'],
+      ['692513595-973459928713248-8429653146036461762-n.jpg', 'Tres ponentes sentadas en el escenario frente a una pantalla de presentación.'],
+      ['693402075-973460018713239-4001559825132093088-n.jpg', 'Vista del escenario y las butacas durante un evento en un auditorio.'],
+      ['solidaridad-estrategica.jpg', 'Auditorio lleno de jóvenes escuchando con atención durante una charla.'],
+      ['ccaytos-unsa.jpg', 'Un voluntario presenta ante un auditorio sosteniendo el logo de Ccaytos, junto a una bandera del Perú.'],
+    ],
+  },
+  {
+    id: 'salidas',
+    titulo: 'Salidas e integración',
+    texto: 'Caminatas, quebradas y jornadas de convivencia entre voluntarios.',
+    fotos: [
+      ['salidas-ccaytos.jpg', 'Voluntarios posando al pie de una pared de roca con una cascada delgada, en una quebrada de Arequipa.'],
+      ['paseos.jpg', 'Grupo de voluntarios caminando por el cauce de una quebrada.'],
+      ['mas-salidas.jpg', 'Voluntarios caminando por el campo en una salida de integración.'],
+      ['actividades-recreativas.jpg', 'Voluntarios corriendo por un sendero de tierra, con la cordillera nevada de Arequipa al fondo.'],
+      ['paseo.jpg', 'Voluntario en un campo abierto durante una actividad recreativa.'],
+      ['salidas-ccaytos-1.jpg', 'Voluntarios reunidos a la entrada de un restaurante campestre.'],
+      ['momentos-inolvidables.jpg', 'Voluntarios compartiendo el almuerzo en una mesa larga bajo un toldo azul.'],
+    ],
+  },
+  {
+    id: 'equipo',
+    titulo: 'El equipo',
+    texto: 'Bienvenidas, reuniones y las fotos de grupo de cada año.',
+    fotos: [
+      ['foto-grupal.jpg', 'Una veintena de voluntarios posando bajo los árboles de un parque de Arequipa, varios sosteniendo flores.'],
+      ['foto-grupal-1.jpg', 'Voluntarias sosteniendo el cartel redondo de Ccaytos AQP junto al resto del grupo.'],
+      ['foto-grupal-2.jpg', 'Una veintena de voluntarios posando en un mirador de tierra, con los cerros secos de Arequipa detrás.'],
+      ['bienvenida-1.jpg', 'Voluntarios sentados en el césped de un parque junto a un cartel de campaña.'],
+      ['bienvenida-2.jpg', 'Voluntarios sentados en círculo sobre el césped durante una jornada de bienvenida.'],
+      ['bienvenida-3.jpg', 'Voluntarios reunidos bajo los árboles con carteles de bienvenida.'],
+      ['recursos-humanos.jpg', 'Voluntarios sentados en el césped de un parque junto a un cartel de la organización.'],
+    ],
+  },
+];
 
-const jsonLd = [principal, migas(migasDe(ruta))];
+const total = grupos.reduce((n, g) => n + g.fotos.length, 0);
 ---
 
 <BaseLayout
   title={d.title}
   description={d.description}
-  jsonLd={jsonLd}
-  noindex={d.noindex}
+  jsonLd={[coleccion(d.h1, ruta), migas(migasDe(ruta))]}
 >
-  <div class="contenedor seccion">
-    <h1>{d.h1}</h1>
-    <p class="texto-suave">
-      <!-- PENDIENTE(fase-8): contenido de /galeria/ (plantilla listado) -->
-      Contenido pendiente. Esta ruta existe con su SEO correcto desde la Fase 7;
-      se maqueta en la Fase 8.
+  <!-- ===== Cabecera e índice ===== -->
+  <div class="contenedor galeria-entrada">
+    <TituloLineas como="h1" lineas={['Galería']} barrido={true} />
+    <p class="galeria-entrada__texto">
+      {total} fotos de lo que hemos hecho entre 2022 y 2026. Salta al grupo que
+      te interese:
     </p>
+    <nav class="galeria-indice" aria-label="Grupos de la galería">
+      <ul role="list">
+        {
+          grupos.map((g) => (
+            <li>
+              <a href={`#${g.id}`}>
+                {g.titulo} <span class="galeria-indice__n">{g.fotos.length}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
   </div>
+
+  <!-- ===== Los grupos ===== -->
+  {
+    grupos.map((g) => (
+      <section class="contenedor galeria-grupo" id={g.id} aria-labelledby={`h-${g.id}`}>
+        <div class="galeria-grupo__cabeza">
+          <h2 class="galeria-grupo__titulo" id={`h-${g.id}`}>{g.titulo}</h2>
+          <p class="galeria-grupo__texto">{g.texto}</p>
+        </div>
+
+        <ul class="galeria-rejilla revelar-grupo" role="list">
+          {g.fotos.map(([archivo, alt]) => (
+            <li class="galeria-pieza zoom-lento">
+              <Picture
+                src={foto(archivo)}
+                alt={alt}
+                widths={[320, 640]}
+                width={640}
+                height={480}
+                sizes="(min-width: 64rem) 22vw, (min-width: 40rem) 32vw, 48vw"
+                formats={['avif']}
+                fallbackFormat="webp"
+                loading="lazy"
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+
+  <!-- ===== Cierre ===== -->
+  <section class="contenedor seccion" aria-labelledby="h-cta">
+    <div class="nosotros__cta">
+      <TituloLineas como="h2" id="h-cta" lineas={['¿Quieres salir', 'en la próxima?']} barrido={true} />
+      <div class="grupo">
+        <Boton href={site.ctaSecundario.ruta}>{site.ctaSecundarioLargo}</Boton>
+        <Boton href="/ejes/" variante="secundario">Ver qué hacemos</Boton>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

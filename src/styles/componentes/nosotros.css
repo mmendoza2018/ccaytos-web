@@ -171,6 +171,12 @@
   margin-block-end: var(--space-2);
 }
 .datos-contacto dd { margin: 0; font-size: var(--font-size-titulo-s); }
+/* Una URL no tiene espacios: sin esto se sale de su columna y se monta encima
+   de la de al lado. */
+.datos-contacto dd a { overflow-wrap: anywhere; }
+
+/* El párrafo que sigue a un título suelto no hereda el `gap` de ninguna caja. */
+.contacto__nota { margin-block-start: var(--space-4); }
 
 /* ===========================================================================
    `/nosotros/` — formas propias de esta página.

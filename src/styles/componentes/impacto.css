@@ -1,0 +1,155 @@
+/* `/impacto/` — página de DATOS.
+
+   Forma propia: una tabla de indicadores, que no existe en ninguna otra página
+   del sitio. Publicar los que faltan, y no solo los que salen bien, es lo que
+   hace creíble a los que sí tienen cifra. */
+
+.impacto-entrada { padding-block: var(--space-16) var(--space-8); }
+.impacto-entrada__texto {
+  margin-block-start: var(--space-6);
+  font-size: var(--font-size-titulo-s);
+  line-height: var(--font-leading-titulo-s);
+  color: var(--color-base-texto-suave);
+  max-inline-size: 48ch;
+}
+
+.impacto-bloque { padding-block: var(--space-12); }
+.impacto-bloque__texto {
+  margin-block-start: var(--space-4);
+  color: var(--color-base-texto-suave);
+  max-inline-size: 60ch;
+}
+
+.impacto-titulo {
+  font-size: var(--font-size-titulo-m);
+  padding-block-end: var(--space-3);
+  border-block-end: 1px solid var(--color-base-borde);
+}
+
+/* ---------- Lo que se puede contar ---------- */
+
+.contables {
+  display: grid;
+  gap: var(--space-6);
+  margin-block-start: var(--space-8);
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+}
+.contable__caja { display: grid; gap: var(--space-1); margin: 0; }
+
+.contable__valor {
+  font-family: var(--font-family-titulo);
+  font-size: clamp(2.6rem, 1.4rem + 3.4vw, 4.5rem);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-marca-marron);
+}
+.contable__etiqueta { font-size: var(--font-size-titulo-s); }
+
+/* La fuente va pegada a la cifra, no en una nota al pie: una cifra sin fuente
+   envejece y se vuelve falsa sin que nadie la toque. */
+.contable__fuente {
+  font-size: var(--font-size-nota);
+  color: var(--color-base-texto-suave);
+}
+
+/* ---------- La tabla ---------- */
+
+.impacto-tabla-zona {
+  background-color: var(--color-base-fondo-alt);
+  padding-block: var(--space-16);
+}
+
+.tabla-ind {
+  inline-size: 100%;
+  margin-block-start: var(--space-8);
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.tabla-ind th,
+.tabla-ind td {
+  text-align: start;
+  padding-block: var(--space-3);
+  padding-inline-end: var(--space-4);
+  border-block-end: 1px solid var(--color-base-borde);
+  vertical-align: baseline;
+}
+
+.tabla-ind thead th {
+  font-size: var(--font-size-nota);
+  letter-spacing: var(--font-tracking-amplio);
+  text-transform: uppercase;
+  color: var(--color-base-texto-suave);
+  font-weight: var(--font-weight-media);
+}
+
+.tabla-ind tbody th {
+  font-weight: var(--font-weight-normal);
+  font-family: var(--font-family-titulo);
+  font-size: var(--font-size-titulo-s);
+}
+
+.tabla-ind__valor {
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-titulo-s);
+  white-space: nowrap;
+}
+.tabla-ind__fuente { color: var(--color-base-texto-suave); }
+
+/* Lo que falta se marca, no se disimula. */
+.tabla-ind__falta {
+  font-family: var(--font-family-texto);
+  font-size: var(--font-size-nota);
+  color: var(--color-base-texto-suave);
+  border: 1px dashed var(--color-base-borde);
+  border-radius: var(--radius-pill);
+  padding: 0.15em 0.7em;
+}
+.tabla-ind tbody tr[data-estado='pendiente'] th { color: var(--color-base-texto-suave); }
+
+@media (width < 48rem) {
+  .tabla-ind thead { display: none; }
+  .tabla-ind tr { display: grid; gap: var(--space-1); padding-block: var(--space-4); border-block-end: 1px solid var(--color-base-borde); }
+  .tabla-ind th, .tabla-ind td { border: 0; padding-block: 0; }
+  /* Apiladas, la raya de «sin fuente» es una línea vacía más. En la tabla de
+     escritorio sí hace falta: ahí ocupa una celda de una columna. */
+  .tabla-ind td[data-vacio] { display: none; }
+}
+
+/* ---------- Cifras por proyecto ---------- */
+
+.por-proyecto {
+  display: grid;
+  gap: var(--space-8);
+  margin-block-start: var(--space-8);
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+.por-proyecto__nombre { font-size: var(--font-size-titulo-s); margin-block: var(--space-3) var(--space-4); }
+.por-proyecto__cifras { display: grid; gap: var(--space-3); }
+.por-proyecto__cifras dt { font-size: var(--font-size-nota); color: var(--color-base-texto-suave); }
+.por-proyecto__cifras dd { margin: 0; display: grid; }
+.por-proyecto__cifras strong {
+  font-family: var(--font-family-titulo);
+  font-size: var(--font-size-titulo-m);
+  font-variant-numeric: tabular-nums;
+}
+.por-proyecto__cifras span { font-size: var(--font-size-nota); color: var(--color-base-texto-suave); }
+
+/* ---------- Lugares ---------- */
+
+.lugares {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  margin-block-start: var(--space-8);
+}
+.lugares li {
+  font-family: var(--font-family-titulo);
+  font-size: clamp(1.3rem, 0.9rem + 1.4vw, 2.2rem);
+  color: var(--color-base-texto);
+}
+.lugares li + li::before {
+  content: '·';
+  margin-inline-end: var(--space-6);
+  color: var(--color-adorno-oro);
+}

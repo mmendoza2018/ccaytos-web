@@ -1,31 +1,194 @@
 ---
+/**
+ * `/impacto/` — página de DATOS.
+ *
+ * La guía §5 pide ocho indicadores. Hoy no hay ni una cifra con respaldo, así
+ * que la página se monta sin inventar ninguna:
+ *
+ *   1. lo que sí se puede contar, con su fuente al lado;
+ *   2. la tabla de los ocho indicadores con su estado — publicar lo que todavía
+ *      no se mide es más honesto que callarlo, y deja el hueco a la vista;
+ *   3. las cifras que ya tengan los proyectos.
+ *
+ * Lo tercero sale solo: el esquema de la colección ya tiene `indicadores` con
+ * `fuente` OBLIGATORIA (`src/content.config.ts`). En cuanto se escriba una
+ * cifra en el `.md` de un proyecto aparece aquí, y una cifra sin fuente no
+ * compila. No es disciplina, es el build.
+ *
+ * Forma propia: tabla de indicadores. No existe en ninguna otra página.
+ */
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Boton from '../components/ui/Boton.astro';
+import ChipEje from '../components/ui/ChipEje.astro';
+import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas, migasDe } from '../data/rutas.js';
-import { organizacion, paginaWeb, coleccion, migas } from '../data/jsonld.js';
+import { paginaWeb, migas } from '../data/jsonld.js';
+import site from '../data/site.json';
 
 const ruta = '/impacto/';
 const d = rutas[ruta];
 
-const principal =
-  d.tipo === 'organizacion' ? organizacion
-  : d.tipo === 'coleccion'  ? coleccion(d.h1, ruta)
-  : paginaWeb(d.h1, ruta);
+const proyectos = (await getCollection('proyectos')).sort(
+  (a, b) => a.data.orden - b.data.orden
+);
 
-const jsonLd = [principal, migas(migasDe(ruta))];
+const anios = new Date().getFullYear() - 2021;
+const aliados = ['Municipalidad de Yanahuara', 'I.E. de Cerro Colorado', 'Comisaría de Casimiro Cuadros', 'IYF', 'SENAJU'];
+
+// Lo que se puede contar hoy. Cada una dice de dónde sale: una cifra sin
+// fuente envejece y se vuelve falsa sin que nadie la toque.
+const contables = [
+  { valor: String(anios), etiqueta: 'años en marcha', fuente: 'desde el 21 de diciembre de 2021' },
+  { valor: String(proyectos.length), etiqueta: 'proyectos y campañas', fuente: 'publicados en este sitio' },
+  { valor: '3', etiqueta: 'ejes de acción', fuente: 'social, educativo y ambiental' },
+  { valor: String(aliados.length), etiqueta: 'instituciones aliadas', fuente: 'con trabajo conjunto registrado' },
+];
+
+// Los ocho de la guía §5, literales.
+const indicadores = [
+  { nombre: 'Voluntarios activos', estado: 'pendiente' },
+  { nombre: 'Voluntarios que han participado', estado: 'pendiente' },
+  { nombre: 'Proyectos ejecutados', estado: 'medido', valor: String(proyectos.filter((p) => p.data.estado !== 'planificado').length), fuente: 'proyectos publicados' },
+  { nombre: 'Campañas realizadas', estado: 'pendiente' },
+  { nombre: 'Personas beneficiarias', estado: 'pendiente' },
+  { nombre: 'Instituciones y organizaciones aliadas', estado: 'medido', valor: String(aliados.length), fuente: 'convenios y trabajo conjunto' },
+  { nombre: 'Donaciones recolectadas y entregadas', estado: 'pendiente' },
+  { nombre: 'Espacios y comunidades donde hemos intervenido', estado: 'medido', valor: '6', fuente: 'nombrados en los proyectos' },
+];
+
+const lugares = ['Yanahuara', 'Cerro Colorado', 'Casimiro Cuadros', 'UNSA', 'Chilina', 'Corso de Arequipa'];
+
+// Las cifras que ya tengan los proyectos. Hoy, ninguna.
+const conCifras = proyectos.filter((p) => p.data.indicadores.length > 0);
+const medidos = indicadores.filter((i) => i.estado === 'medido').length;
 ---
 
 <BaseLayout
   title={d.title}
   description={d.description}
-  jsonLd={jsonLd}
-  noindex={d.noindex}
+  jsonLd={[paginaWeb(d.h1, ruta), migas(migasDe(ruta))]}
 >
-  <div class="contenedor seccion">
-    <h1>{d.h1}</h1>
-    <p class="texto-suave">
-      <!-- PENDIENTE(fase-8): contenido de /impacto/ (plantilla pagina-contenido) -->
-      Contenido pendiente. Esta ruta existe con su SEO correcto desde la Fase 7;
-      se maqueta en la Fase 8.
+  <!-- ===== Entradilla ===== -->
+  <div class="contenedor impacto-entrada">
+    <TituloLineas como="h1" lineas={['Nuestro impacto']} barrido={true} />
+    <p class="impacto-entrada__texto">
+      No queremos enseñar solo lo que hacemos, sino qué cambia. Esta página
+      publica lo que podemos sustentar, y deja a la vista lo que todavía no.
     </p>
   </div>
+
+  <!-- ===== Lo que se puede contar hoy ===== -->
+  <section class="contenedor impacto-bloque" aria-labelledby="h-hoy">
+    <h2 class="impacto-titulo" id="h-hoy">Lo que podemos contar hoy</h2>
+    <dl class="contables">
+      {
+        contables.map((c) => (
+          <div class="contable">
+            <dt class="solo-lectores">{c.etiqueta}</dt>
+            <dd class="contable__caja">
+              <span class="contable__valor">{c.valor}</span>
+              <span class="contable__etiqueta">{c.etiqueta}</span>
+              <span class="contable__fuente">{c.fuente}</span>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- ===== La tabla de indicadores ===== -->
+  <section class="impacto-tabla-zona" aria-labelledby="h-tabla">
+    <div class="contenedor">
+      <h2 class="impacto-titulo" id="h-tabla">Los ocho indicadores</h2>
+      <p class="impacto-bloque__texto">
+        Son los que la organización se comprometió a medir. {medidos} de{' '}
+        {indicadores.length} tienen cifra; el resto espera a los registros
+        internos. Están publicados igualmente: un indicador que falta se arregla,
+        uno que se esconde no.
+      </p>
+
+      <table class="tabla-ind">
+        <thead>
+          <tr>
+            <th scope="col">Indicador</th>
+            <th scope="col">Cifra</th>
+            <th scope="col">De dónde sale</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            indicadores.map((i) => (
+              <tr data-estado={i.estado}>
+                <th scope="row">{i.nombre}</th>
+                <td class="tabla-ind__valor">
+                  {i.estado === 'medido' ? i.valor : <span class="tabla-ind__falta">Sin medir</span>}
+                </td>
+                <td class="tabla-ind__fuente" data-vacio={i.fuente ? undefined : 'si'}>
+                  {i.fuente ?? '—'}
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== Cifras por proyecto (aparecen solas) ===== -->
+  {
+    conCifras.length > 0 && (
+      <section class="contenedor impacto-bloque" aria-labelledby="h-proy">
+        <h2 class="impacto-titulo" id="h-proy">Cifras por proyecto</h2>
+        <div class="por-proyecto">
+          {conCifras.map((p) => (
+            <article class="por-proyecto__ficha">
+              <ChipEje eje={p.data.eje} />
+              <h3 class="por-proyecto__nombre">
+                <a href={`/proyectos/${p.id}/`}>{p.data.nombre}</a>
+              </h3>
+              <dl class="por-proyecto__cifras">
+                {p.data.indicadores.map((i) => (
+                  <div>
+                    <dt>{i.etiqueta}</dt>
+                    <dd>
+                      <strong>{i.valor}</strong>
+                      <span>{i.periodo} · {i.fuente}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- ===== Dónde hemos estado ===== -->
+  <section class="contenedor impacto-bloque" aria-labelledby="h-lugares">
+    <h2 class="impacto-titulo" id="h-lugares">Dónde hemos estado</h2>
+    <ul class="lugares" role="list">
+      {lugares.map((l) => <li>{l}</li>)}
+    </ul>
+    <p class="impacto-bloque__texto">
+      Salen de los proyectos publicados, no de una estimación.
+    </p>
+  </section>
+
+  <!-- ===== Cierre ===== -->
+  <section class="contenedor seccion" aria-labelledby="h-cta">
+    <div class="nosotros__cta">
+      <TituloLineas como="h2" id="h-cta" lineas={['Ayúdanos a que', 'la tabla se llene']} barrido={true} />
+      <p class="prosa">
+        Cada proyecto que sale adelante es una fila más con cifra. Puedes sumarte
+        como voluntario, donar o proponer una alianza.
+      </p>
+      <div class="grupo">
+        <Boton href={site.ctaSecundario.ruta}>{site.ctaSecundarioLargo}</Boton>
+        <Boton href="/dona/" variante="secundario">Dona</Boton>
+        <Boton href={site.ctaPrimario.ruta} variante="secundario">{site.ctaPrimario.texto}</Boton>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

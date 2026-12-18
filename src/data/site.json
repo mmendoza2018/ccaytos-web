@@ -12,7 +12,11 @@
   "areaServed": "Arequipa, Perú",
   "correo": "PENDIENTE",
   "whatsapp": "PENDIENTE",
-  "redes": {},
+  "redes": {
+    "Instagram": "https://www.instagram.com/ccaytosaqpvoluntariado/",
+    "Facebook": "https://www.facebook.com/ccaytosaqp",
+    "LinkedIn": "https://www.linkedin.com/company/ccaytos-aqp-voluntariado/"
+  },
   "ctaPrimario": {
     "texto": "Aliémonos",
     "ruta": "/aliados/"

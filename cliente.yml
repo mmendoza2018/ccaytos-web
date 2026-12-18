@@ -44,7 +44,9 @@ hosting:
 formularios:
   backend: apps-script
   endpoint: TODO
-  antispam: honeypot + cloudflare-turnstile
+  antispam: honeypot            # Turnstile NO está puesto: no hay widget en el
+                                # marcado ni `token` en el envío. Si el servidor
+                                # lo exigiera, rechazaría todos los envíos.
   destino: TODO                  # Google Sheet de Ccaytos + aviso por correo a quién
   requeridos:
     - alianzas
@@ -80,4 +82,7 @@ contacto:
   responsable_cliente: TODO
   responsable_tecnico: Miguel Mendoza
   canal: TODO
-  redes: {}                      # pendiente: cuentas oficiales para sameAs en JSON-LD
+  redes:
+    Instagram: https://www.instagram.com/ccaytosaqpvoluntariado/
+    Facebook: https://www.facebook.com/ccaytosaqp
+    LinkedIn: https://www.linkedin.com/company/ccaytos-aqp-voluntariado/

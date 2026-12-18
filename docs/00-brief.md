@@ -23,7 +23,6 @@
 | 2 | Captar voluntarios | Jóvenes de Arequipa | **PENDIENTE** — nº de postulaciones al mes | Formulario "Únete" |
 | 3 | Donaciones | Personas y empresas | **PENDIENTE** — nº de contactos por donación | Clics en "Dona" + contactos por WhatsApp |
 | 4 | Visibilidad e identidad | Comunidad, jóvenes | Visitas, tiempo en página | Analítica |
-| 5 | Transparencia | Aliados y donantes | Descargas de informes | Analítica |
 
 ⚠️ **Los objetivos 1-3 no tienen número comprometido.** "Más alianzas" no es una
 métrica. Al cerrar la Fase 0 hay que fijar la cifra con la que se juzgará el sitio a
@@ -51,7 +50,7 @@ concluir nada.
 | 4 | Comunidad / beneficiarios | Lee, se informa | **PENDIENTE** | — |
 
 Las objeciones del público 1 y 3 son la razón de que existan `/impacto/` y
-`/transparencia/`: no son secciones decorativas, responden a la objeción que frena la
+`/dona/`: no son secciones decorativas, responden a la objeción que frena la
 conversión.
 
 ## 5. Inventario de activos
@@ -64,7 +63,6 @@ conversión.
 | Fotos | Parcial | Sin inventariar | **Autorizaciones sin verificar; crítico si aparecen menores** |
 | Textos | Sí, parcial | En el documento guía | Reorganizar en Fase 3 |
 | Cifras con respaldo | **No** | — | Bloqueo nº 4 |
-| Documentos públicos (memorias, informes) | **PENDIENTE** | Sin aprobar para publicar | Bloquea `/transparencia/` |
 | Testimonios | **No** | — | Con autorización |
 | Logos de aliados | **PENDIENTE** | Sin permiso escrito | Municipalidad de Yanahuara, I.E. de Cerro Colorado, Comisaría de Casimiro Cuadros, entre otros |
 | Dominio | **No** | — | Bloqueo nº 1 |
@@ -121,7 +119,7 @@ Subconjunto de rutas, no recorte de puertas.
 
 - **Rutas del MVP:** `/`, `/nosotros/`, `/ejes/`, `/aliados/` (con formulario),
   `/contacto/` — con el hilo en SVG/CSS.
-- **Segunda etapa:** el 3D del hero, la galería tipo "Unwoven", `/transparencia/`,
+- **Segunda etapa:** el 3D del hero, la galería tipo "Unwoven",
   `/noticias/`, `/impacto/`, `/dona/`, `/galeria/`.
 
 ## 11. Concepto creativo aprobado

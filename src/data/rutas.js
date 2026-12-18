@@ -91,14 +91,6 @@ export const rutas = {
       'Súmate a un voluntariado juvenil con tres ejes de acción. Te contamos qué hacemos, cuánto tiempo toma y cómo postular.',
     tipo: 'pagina',
   },
-  '/transparencia/': {
-    plantilla: 'pagina-contenido',
-    h1: 'Transparencia',
-    title: 'Transparencia e informes · Ccaytos AQP',
-    description:
-      'Memorias anuales, informes de proyectos y rendición de cuentas de Ccaytos AQP, disponibles para descarga.',
-    tipo: 'pagina',
-  },
   '/noticias/': {
     plantilla: 'listado',
     h1: 'Noticias y convocatorias',

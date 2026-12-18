@@ -1,0 +1,159 @@
+/* `/dona/` — página de DECISIÓN.
+
+   Dos puertas a la misma altura y nada más arriba: quien llega aquí ya decidió
+   ayudar, lo que no sabe es cómo. Forma propia, no la de la home. */
+
+.dona-entrada {
+  position: relative;
+  padding-block: var(--space-24) var(--space-12);
+}
+
+.dona-entrada__texto {
+  margin-block-start: var(--space-6);
+  font-size: var(--font-size-titulo-s);
+  line-height: var(--font-leading-titulo-s);
+  color: var(--color-base-texto-suave);
+  max-inline-size: 38ch;
+}
+
+.dona-entrada__cuy { inline-size: clamp(4.5rem, 10vw, 7rem); margin-block-start: var(--space-8); }
+@media (width >= 60rem) {
+  .dona-entrada__cuy {
+    position: absolute;
+    inset-block-end: var(--space-12);
+    inset-inline-end: var(--layout-gutter);
+    margin: 0;
+  }
+}
+
+/* ---------- Las dos puertas ---------- */
+
+.puertas {
+  display: grid;
+  gap: var(--space-4);
+  padding-block-end: var(--space-16);
+}
+@media (width >= 48rem) {
+  .puertas { grid-template-columns: repeat(2, 1fr); }
+}
+
+.puerta {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  background-color: var(--_fondo);
+  color: var(--_texto);
+  min-block-size: 18rem;
+}
+
+/* La puerta de las cosas es la que de verdad sirve hoy, y se ve. */
+.puerta--cosas  { --_fondo: var(--color-marca-marron); --_texto: var(--color-accion-texto); }
+.puerta--dinero { --_fondo: var(--color-base-fondo-alt); --_texto: var(--color-base-texto); }
+
+.puerta :focus-visible { outline-color: var(--color-foco-inverso); }
+.puerta--dinero :focus-visible { outline-color: var(--color-foco); }
+
+.puerta__eti {
+  font-size: var(--font-size-nota);
+  letter-spacing: var(--font-tracking-amplio);
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.puerta__titulo {
+  font-size: clamp(2.4rem, 1.2rem + 3.6vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: var(--font-tracking-apretado);
+}
+
+.puerta__texto { max-inline-size: 38ch; opacity: 0.92; }
+
+.puerta__ir {
+  justify-self: start;
+  margin-block-start: var(--space-4);
+  color: inherit;
+  font-weight: var(--font-weight-fuerte);
+  border-block-end: 2px solid currentColor;
+  padding-block-end: 2px;
+  text-decoration: none;
+}
+
+/* ---------- Secciones ---------- */
+
+.dona-titulo {
+  font-size: var(--font-size-titulo-m);
+  padding-block-end: var(--space-3);
+  border-block-end: 1px solid var(--color-base-borde);
+}
+
+.dona-formas { padding-block-end: var(--space-16); }
+
+.formas { margin-block-start: var(--space-6); }
+.formas__fila {
+  display: grid;
+  gap: var(--space-2);
+  padding-block: var(--space-4);
+  border-block-end: 1px solid var(--color-base-borde);
+}
+.formas__nombre {
+  font-family: var(--font-family-titulo);
+  font-size: var(--font-size-titulo-s);
+}
+.formas__texto { margin: 0; color: var(--color-base-texto-suave); }
+@media (width >= 48rem) {
+  .formas__fila {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: var(--space-8);
+    align-items: baseline;
+  }
+}
+
+/* ---------- En qué se usa ---------- */
+
+.dona-destino {
+  background-color: var(--color-base-fondo-alt);
+  padding-block: var(--space-16);
+}
+.dona-destino__texto {
+  margin-block-start: var(--space-4);
+  color: var(--color-base-texto-suave);
+  max-inline-size: 56ch;
+}
+
+.destino-lista {
+  margin-block: var(--space-8) var(--space-6);
+  border-block-start: 1px solid var(--color-base-borde);
+}
+.destino-lista__fila {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding-block: var(--space-3);
+  border-block-end: 1px solid var(--color-base-borde);
+}
+.destino-lista__nombre {
+  font-family: var(--font-family-titulo);
+  font-size: var(--font-size-titulo-s);
+  color: var(--color-base-texto);
+}
+.destino-lista__estado {
+  font-size: var(--font-size-nota);
+  color: var(--color-base-texto-suave);
+}
+@media (width < 48rem) {
+  .destino-lista__fila { grid-template-columns: 1fr; gap: var(--space-2); }
+}
+
+.dona-destino__pie { color: var(--color-base-texto-suave); }
+
+/* ---------- Formulario ---------- */
+
+.dona-form { padding-block: var(--space-16); }
+.dona-form__texto {
+  margin-block: var(--space-4) var(--space-8);
+  color: var(--color-base-texto-suave);
+}
+.dona-form .form { max-inline-size: 40rem; }

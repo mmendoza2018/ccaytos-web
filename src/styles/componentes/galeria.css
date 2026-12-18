@@ -1,0 +1,90 @@
+/* `/galeria/` — página de ARCHIVO.
+
+   Rejilla regular y densa, agrupada por tipo de actividad. No es el mosaico de
+   la home: aquel es irregular y de nueve piezas, y su trabajo es romper el
+   ritmo; aquí el trabajo es que quepan treinta y nueve y se puedan recorrer. */
+
+.galeria-entrada {
+  padding-block: var(--space-16) var(--space-8);
+}
+
+.galeria-entrada__texto {
+  margin-block-start: var(--space-6);
+  font-size: var(--font-size-titulo-s);
+  line-height: var(--font-leading-titulo-s);
+  color: var(--color-base-texto-suave);
+  max-inline-size: 42ch;
+}
+
+/* El «filtro» son anclas. Un filtro de verdad pediría JavaScript para algo que
+   el navegador ya hace. */
+.galeria-indice {
+  margin-block-start: var(--space-8);
+  padding-block-start: var(--space-6);
+  border-block-start: 1px solid var(--color-base-borde);
+}
+.galeria-indice ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+.galeria-indice a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  font-family: var(--font-family-titulo);
+  font-size: var(--font-size-titulo-s);
+  color: var(--color-base-texto);
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--motion-duracion-rapida) ease;
+}
+.galeria-indice a:hover { text-decoration-color: var(--color-accion-enlace); }
+
+.galeria-indice__n {
+  font-family: var(--font-family-texto);
+  font-size: var(--font-size-nota);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-base-texto-suave);
+}
+
+/* ---------- Los grupos ---------- */
+
+.galeria-grupo {
+  padding-block: var(--space-12);
+  /* El ancla no debe quedar debajo de la cabecera pegajosa. */
+  scroll-margin-block-start: calc(var(--layout-altura-cabecera) + var(--space-4));
+}
+
+.galeria-grupo__cabeza {
+  display: grid;
+  gap: var(--space-2);
+  padding-block-end: var(--space-4);
+  border-block-end: 1px solid var(--color-base-borde);
+}
+
+.galeria-grupo__titulo { font-size: var(--font-size-titulo-m); }
+.galeria-grupo__texto {
+  color: var(--color-base-texto-suave);
+  max-inline-size: 60ch;
+}
+
+.galeria-rejilla {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: var(--space-6);
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+}
+
+.galeria-pieza {
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  /* Todas con la misma proporción: una rejilla de archivo se lee por el
+     conjunto, no por cada pieza. Lo contrario es el mosaico de la home. */
+  aspect-ratio: 4 / 3;
+}
+.galeria-pieza img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}

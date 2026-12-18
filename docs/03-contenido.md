@@ -25,7 +25,6 @@ De los 14 bloques de la matriz de la Fase 2, **7 no existen todavía**.
 | Datos de donación | `/dona/` | **falta del cliente** | — | ⬜ |
 | Testimonios | `/impacto/` | **falta del cliente** | — | ⬜ |
 | Logos de aliados | `/aliados/` | **falta permiso de uso** | — | ⬜ |
-| Documentos de transparencia | `/transparencia/` | **falta aprobación para publicar** | — | ⬜ |
 | Datos de contacto y redes | `src/data/site.json` | **falta del cliente** | — | ⬜ |
 | Fotos por eje | `/galeria/` | parcial, **sin autorizaciones** | — | ⬜ |
 | Aviso de privacidad | `/privacidad/` | hay que redactarlo | — | ⬜ |
@@ -47,7 +46,6 @@ La extracción del documento guía hacia esta estructura se hace con el agente
 | 8 | Fotos por eje y actividad, **con autorizaciones** (del tutor si hay menores) | `/galeria/`, fichas, `/ejes/*` | **sin asignar** | — | pedido | Fases 3 y 8 |
 | 9 | Testimonios de voluntarios, aliados y beneficiarios, con autorización | `/impacto/`, `/voluntariado/` | **sin asignar** | — | pedido | — |
 | 10 | Logos de aliados con permiso de uso por escrito (Municipalidad de Yanahuara, I.E. de Cerro Colorado, Comisaría de Casimiro Cuadros, etc.) | `/aliados/`, `/` | **sin asignar** | — | pedido | Fase 8 |
-| 11 | Documentos de transparencia aprobados para publicar | `/transparencia/` | **sin asignar** | — | pedido | ruta `/transparencia/` |
 | 12 | Texto del aviso de privacidad (qué datos se recogen, para qué, quién los ve, cuánto se guardan, cómo se piden de vuelta) | `/privacidad/` | **sin asignar** | — | por redactar | Fases 8 y 10 |
 | 13 | **Fotos del eje educativo** — solo hay 2 en todo el archivo (Ccaytos UNSA). Sin material propio no se maqueta `/ejes/educativo/` ni las fichas de Ccaytos Yachay y Ccaytos Joven | `/ejes/educativo/`, fichas | **sin asignar** | — | pedido | Fase 8 |
 | ~~15~~ | ~~Misión, visión, propósito, valores e hitos~~ | `/nosotros/` | — | 2026-12-10 | ✅ **resuelto**: llegó el documento guía | — |
@@ -193,7 +191,6 @@ nuestro: la organización todavía no los tiene.
 | Sin Límites, Sin Etiquetas: problemática, objetivos, población, actividades, resultados | §4.1 — "una vez que se cuente con la documentación oficial" | `/impacto/` |
 | Cuenta institucional y datos de transferencia | §7.3 | `/dona/` |
 | Correo, WhatsApp, redes oficiales | §10 | footer, `/contacto/`, `sameAs` del JSON-LD |
-| Documentos de transparencia | §8 — "sujeta a aprobación institucional" | `/transparencia/` |
 | Testimonios | §5 — "siempre con las autorizaciones correspondientes" | `/impacto/` |
 
 ### Hallazgos
@@ -209,7 +206,7 @@ nuestro: la organización todavía no los tiene.
 4. **`Captura de pantalla 2026-12-09 104337.png`** (822×310, 537 KB) es una captura,
    no contenido. Probablemente descartable.
 5. **`Constancia SENAJU.jpg`** (proporción A4) es un documento, no una foto: material
-   de `/transparencia/`, no de galería.
+   un documento, no una foto: se enlaza desde `/dona/`, no va en la galería.
 6. **Peso.** 14,3 MB sin optimizar. Objetivo tras AVIF/WebP: por debajo de 3 MB.
 7. **Menores identificables** en `Limpieza voluntarios.jpg` (al menos). Pendiente de
    revisar foto por foto. La gestión de autorizaciones la lleva Miguel.

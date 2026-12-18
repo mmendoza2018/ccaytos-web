@@ -5,7 +5,6 @@ const secciones = [
   { titulo: 'La organización', enlaces: [
     { texto: 'Quiénes somos', ruta: '/nosotros/' },
     { texto: 'Nuestro impacto', ruta: '/impacto/' },
-    { texto: 'Transparencia', ruta: '/transparencia/' },
   ]},
   { titulo: 'Qué hacemos', enlaces: site.ejes.map((e) => ({
     texto: e.nombre, ruta: `/ejes/${e.slug}/`,
@@ -17,6 +16,12 @@ const secciones = [
   ]},
 ];
 const anio = new Date().getFullYear();
+
+// A diferencia de `/contacto/`, el pie no leía nada de `site.json`: las redes
+// hay que pintarlas aquí. Se filtra `PENDIENTE` igual que en el resto del sitio.
+const redes = Object.entries(site.redes ?? {}).filter(
+  ([, url]) => url && !String(url).startsWith('PENDIENTE')
+);
 ---
 
 <footer class="pie">
@@ -37,13 +42,21 @@ const anio = new Date().getFullYear();
         <h2 class="pie__titulo">Contacto</h2>
         <ul class="pie__lista" role="list">
           <li><a href="/contacto/">Escríbenos</a></li>
-          {/* PENDIENTE(Miguel, 2027-01-15): correo, WhatsApp y redes oficiales */}
+          {redes.map(([red, url]) => (
+            <li>
+              <a href={url} rel="me noopener" target="_blank">
+                {red}
+                <span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+              </a>
+            </li>
+          ))}
+          {/* PENDIENTE(Miguel, 2027-01-15): correo institucional */}
         </ul>
       </div>
     </div>
 
     <p class="pie__legal">
-      © {anio} {site.nombre} · Arequipa, Perú ·
+      © {anio} {site.nombre} · Arequipa, Perú ·{' '}
       <a href="/privacidad/">Aviso de privacidad</a>
     </p>
   </div>

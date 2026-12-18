@@ -15,7 +15,13 @@ const d = rutas[ruta];
 const pendiente = (v) => !v || String(v).startsWith('PENDIENTE');
 const hayCorreo = !pendiente(site.correo);
 const hayWhatsapp = !pendiente(site.whatsapp);
-const hayRedes = Object.keys(site.redes ?? {}).length > 0;
+const redes = Object.entries(site.redes ?? {}).filter(([, url]) => !pendiente(url));
+const hayRedes = redes.length > 0;
+
+// Se enseña el identificador, no la URL entera: un enlace de 60 caracteres sin
+// espacios no parte en ninguna columna y se sale encima del de al lado.
+const identificador = (url) =>
+  '@' + (url.replace(/\/+$/, '').split('/').pop() ?? '');
 const hayDatos = hayCorreo || hayWhatsapp || hayRedes;
 
 const contacto = {
@@ -73,13 +79,17 @@ const contacto = {
         }
 
         {
-          hayRedes &&
-            Object.entries(site.redes).map(([red, url]) => (
-              <div>
-                <dt>{red}</dt>
-                <dd><a href={url}>{url.replace(/^https?:\/\//, '')}</a></dd>
-              </div>
-            ))
+          redes.map(([red, url]) => (
+            <div>
+              <dt>{red}</dt>
+              <dd>
+                <a href={url} rel="me noopener" target="_blank">
+                  {identificador(url)}
+                  <span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+                </a>
+              </dd>
+            </div>
+          ))
         }
       </dl>
 
@@ -99,7 +109,7 @@ const contacto = {
   <!-- ===== Formulario general ===== -->
   <section class="contenedor seccion" aria-labelledby="h-form">
     <TituloLineas como="h2" id="h-form" lineas={['O déjanos un mensaje']} barrido={true} />
-    <p class="prosa">Respondemos en días hábiles.</p>
+    <p class="prosa contacto__nota">Respondemos en días hábiles.</p>
 
     <Formulario tipo="contacto" etiqueta="Formulario de contacto">
       <Campo id="nombre" etiqueta="Nombre y apellido" requerido autocomplete="name" />

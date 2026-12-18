@@ -3,11 +3,12 @@
 > **Este archivo se lee al empezar cualquier sesión.** Dice en qué fase estamos, qué
 > puertas están aprobadas y qué nos bloquea. Proceso completo: `.claude/PIPELINE.md`.
 
-- **Fase actual:** 8 — Páginas · 11 de 16 rutas + las 7 fichas de proyecto
+- **Fase actual:** 8 — Páginas · 14 de 15 rutas + las 7 fichas de proyecto
 - **Desde:** 2026-12-11
-- **Próxima acción:** desbloquear el **endpoint de formularios** (bloqueo F). Todo lo
-  que no depende de terceros está hecho salvo `/noticias/`, `/galeria/`, `/dona/`,
-  `/impacto/` y `/transparencia/`, que necesitan contenido del cliente.
+- **Próxima acción:** desbloquear el **endpoint de formularios** (bloqueo F). El script
+  y el instructivo ya están escritos: `scripts/apps-script/Codigo.gs` y
+  `docs/COMO-CONECTAR-EL-FORMULARIO.md`. Solo falta que Miguel lo despliegue y pase la
+  URL. Lo único sin maquetar es `/noticias/`, que espera su primera noticia real.
 - **Orden de fases nuevo** (ADR-0003): `0 → 1 → 2 → 3 → 4 → 7 → 5′ → 8 → 6+9 → 10`.
 - Fases 0 y 1 cerradas en lo técnico; lo pendiente del cliente lo gestiona Miguel y no
   frena el diseño (ver más abajo).
@@ -24,7 +25,7 @@
 | 5′ | Maqueta en código | `/estilos/` + `docs/05-maqueta.md` | ✅ 2026-12-10 · pendiente de que el cliente la vea | TEC |
 | 6+9 | Motion (spec + impl.) | `docs/06-motion.md` | 🔄 spec completa · 8 de 13 construidos (hilo trenzado, preloader `trazo`, barrido, cuy) | — |
 | 7 | Base técnica | proyecto Astro + 17 rutas | ✅ 2026-12-10 · build limpio, 0 KB de JS | TEC |
-| 8 | Páginas | sitio navegable | 🔄 11/16 + 7 fichas · + `/privacidad/` y `/404` | — |
+| 8 | Páginas | sitio navegable | 🔄 14/15 + 7 fichas · + `/privacidad/` y `/404` · falta `/noticias/` | — |
 | 10 | QA / lanzamiento | `docs/07-qa.md` | ⬜ | — |
 
 Estados: ⬜ no empezada · 🔄 en curso · ⚠️ bloqueada · ✅ aprobada (con fecha)
@@ -40,9 +41,9 @@ y 6 avanzan sin ellos.
 |---|---|---|---|---|
 | 1 | Dominio, DNS y cuentas (GitHub, hosting) | 7, 10 | Miguel | 🔵 gestión externa |
 | 2 | Fotos con autorización | 8 | Miguel | 🔵 gestión externa |
-| 3 | Datos de donación, correo, WhatsApp y redes | 8 | Miguel | 🔵 gestión externa |
+| 3 | ~~Redes oficiales~~ | — | — | ✅ **resuelto 2026-12-17**: Instagram, Facebook y LinkedIn en `site.json`, en el pie, en `/contacto/` y en el `sameAs` |
+| 3b | QR de Yape o Plin para `/dona/` · correo institucional · WhatsApp | 8 | Miguel | 🔵 gestión externa |
 | 4 | Logos de aliados con permiso | 8 | Miguel | 🔵 gestión externa |
-| 5 | Documentos de transparencia | 8 | Miguel | 🔵 gestión externa |
 
 **Bloqueos técnicos reales (sí frenan la fase siguiente):**
 
@@ -50,9 +51,9 @@ y 6 avanzan sin ellos.
 |---|---|---|---|---|
 | A | ~~Logo en vector~~ | — | — | ✅ **resuelto 2026-12-11**: trazado a SVG real desde el JPG (`public/marca.svg`, 4 KB) |
 | B | ~~Plan de Figma~~ | — | — | ✅ **resuelto por ADR-0002**: no se usa Figma |
-| C | **Cifras de impacto** — no se maquetan contadores sin dato respaldado | 8 | Miguel | ⚠️ abierto |
-| F | **Endpoint de formularios** (Apps Script → hoja) — `/aliados/` está maquetado pero **el botón de envío está deshabilitado**: sin endpoint, un formulario que traga envíos y los pierde es peor que no tenerlo | 8, 10 | Miguel | ⚠️ **abierto** |
-| G | **WhatsApp y correo institucional** — sin ellos el formulario no tiene alternativa si falla el envío | 8 | Miguel | ⚠️ abierto |
+| C | **Cifras de impacto** — `/impacto/` ya está publicada con lo contable y con los ocho indicadores marcados *sin medir*. En cuanto haya cifra con fuente, se escribe en `indicadores` del `.md` del proyecto y aparece sola | 8 | Miguel | ⚠️ abierto (ya no bloquea la maqueta) |
+| F | **Endpoint de formularios** (Apps Script → hoja) — los cinco formularios tienen **el botón de envío deshabilitado** hasta que `formularios.endpoint` deje de valer `PENDIENTE`. El script y los pasos ya están entregados | 8, 10 | Miguel | ⚠️ **abierto · listo para desplegar** |
+| G | **WhatsApp y correo institucional** — sin ellos el formulario no tiene alternativa si falla el envío. Mitigado en parte: `/contacto/` y el pie ya ofrecen las tres redes | 8 | Miguel | ⚠️ abierto |
 | D | **Fotos del eje educativo** — solo hay 2 en todo el archivo | 8 | Miguel | ⚠️ abierto |
 | E | **Dominio** — `astro.config.mjs` usa `https://ccaytos.org` como marcador. Cambio de una línea | 10 | Miguel | 🔵 gestión externa |
 
@@ -239,7 +240,7 @@ donar (§7) y los espacios de participación para voluntarios (§3).
 **Lo que sigue faltando también falta en el documento**, que lo marca como
 "información por completar": todos los indicadores de impacto, el detalle de ECORETO
 y de Sin Límites Sin Etiquetas, la cuenta de donaciones, el correo y las redes, y los
-documentos de transparencia. Tabla completa en `docs/03-contenido.md`.
+cifras de impacto con respaldo. Tabla completa en `docs/03-contenido.md`.
 
 Dos bugs corregidos al maquetar: `grid-template-columns: 1fr auto` dejaba la columna
 de prosa en ~170px, y la **compresión de espacios al estilo JSX de Astro 7** se comía

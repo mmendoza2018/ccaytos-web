@@ -23,6 +23,9 @@
 @import url('./componentes/ejes.css') layer(componentes);
 @import url('./componentes/aliados.css') layer(componentes);
 @import url('./componentes/voluntariado.css') layer(componentes);
+@import url('./componentes/galeria.css') layer(componentes);
+@import url('./componentes/dona.css') layer(componentes);
+@import url('./componentes/impacto.css') layer(componentes);
 @import url('./componentes/banco.css') layer(componentes);
 @import url('./componentes/barra-cta.css') layer(componentes);
 @import url('./componentes/menu-movil.css') layer(componentes);

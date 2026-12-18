@@ -8,7 +8,7 @@
 //
 //   node scripts/rutas.mjs
 
-import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { rutas } from '../src/data/rutas.js';
 
@@ -62,12 +62,26 @@ const jsonLd = ${migas ? '[principal, migas(migasDe(ruta))]' : 'principal'};
 `;
 };
 
+/**
+ * Una ruta puede estar servida por una página DINÁMICA: `/ejes/social/` la
+ * resuelve `src/pages/ejes/[eje].astro`. Si se le crea encima un archivo
+ * estático, Astro prefiere el estático y la ruta pasa a devolver la cáscara
+ * vacía en lugar de la página real. Eso ya pasó una vez con los tres ejes.
+ */
+const laCubreUnaDinamica = (ruta) => {
+  const partes = ruta.replace(/^\/|\/$/g, '').split('/');
+  if (partes.length < 2) return false;
+  const carpeta = join('src/pages', ...partes.slice(0, -1));
+  if (!existsSync(carpeta)) return false;
+  return readdirSync(carpeta).some((f) => f.startsWith('[') && f.endsWith('.astro'));
+};
+
 let creadas = 0;
 let saltadas = 0;
 
 for (const [ruta, d] of Object.entries(rutas)) {
   const archivo = archivoDe(ruta);
-  if (existsSync(archivo)) {
+  if (existsSync(archivo) || laCubreUnaDinamica(ruta)) {
     saltadas++;
     continue;
   }

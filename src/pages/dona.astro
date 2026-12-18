@@ -1,31 +1,201 @@
 ---
+/**
+ * `/dona/` — página de DECISIÓN.
+ *
+ * Lo que trae a alguien aquí es «¿qué puedo dar?». La página responde eso y
+ * nada más: dos puertas a la misma altura, sin scroll para descubrir que hay
+ * dos caminos.
+ *
+ * Forma propia, no la de la home. Comparte el lenguaje del sitio.
+ *
+ * Sobre el aporte económico: en Perú lo único con comisión cero y sin trámite
+ * es un QR de Yape o Plin, que se publica como IMAGEN y no expone ningún
+ * teléfono. Mientras no exista, esa puerta explica el estado en vez de fingir.
+ * Al llegar el QR se sustituye el bloque y ya.
+ *
+ * El apartado «en qué se usa» no es decorativo: el dinero de un QR entra a una
+ * cuenta personal —Yape no admite afiliar cuentas con personería jurídica— y
+ * eso solo se compensa diciendo a dónde va. Va justo antes de pedir, que es
+ * donde pesa.
+ */
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Boton from '../components/ui/Boton.astro';
+import Campo from '../components/ui/Campo.astro';
+import ChipEje from '../components/ui/ChipEje.astro';
+import Cuy from '../components/ui/Cuy.astro';
+import Formulario from '../components/ui/Formulario.astro';
+import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas, migasDe } from '../data/rutas.js';
-import { organizacion, paginaWeb, coleccion, migas } from '../data/jsonld.js';
+import { paginaWeb, migas } from '../data/jsonld.js';
 
 const ruta = '/dona/';
 const d = rutas[ruta];
 
-const principal =
-  d.tipo === 'organizacion' ? organizacion
-  : d.tipo === 'coleccion'  ? coleccion(d.h1, ruta)
-  : paginaWeb(d.h1, ruta);
+const proyectos = (await getCollection('proyectos')).sort(
+  (a, b) => a.data.orden - b.data.orden
+);
 
-const jsonLd = [principal, migas(migasDe(ruta))];
+// Documento guía §7.2.
+const formas = [
+  {
+    nombre: 'Donaciones materiales',
+    texto: 'Juguetes, útiles escolares, ropa, alimentos y materiales educativos, según lo que necesite cada campaña.',
+  },
+  {
+    nombre: 'Apoyo para un proyecto concreto',
+    texto: 'Financiar o patrocinar una actividad específica, de principio a fin.',
+  },
+  {
+    nombre: 'Apoyo logístico',
+    texto: 'Transporte, espacios, equipos y materiales para una jornada.',
+  },
+  {
+    nombre: 'Donaciones económicas',
+    texto: 'Aportes para financiar actividades, campañas y proyectos sociales.',
+  },
+];
+
+// Mientras no llegue la imagen del QR, la puerta del dinero explica el estado.
+// Cambiar a `true` y poner el archivo en `public/` es todo lo que hará falta.
+const hayQr = false;
 ---
 
 <BaseLayout
   title={d.title}
   description={d.description}
-  jsonLd={jsonLd}
-  noindex={d.noindex}
+  jsonLd={[paginaWeb(d.h1, ruta), migas(migasDe(ruta))]}
 >
-  <div class="contenedor seccion">
-    <h1>{d.h1}</h1>
-    <p class="texto-suave">
-      <!-- PENDIENTE(fase-8): contenido de /dona/ (plantilla pagina-contenido) -->
-      Contenido pendiente. Esta ruta existe con su SEO correcto desde la Fase 7;
-      se maqueta en la Fase 8.
+  <!-- ===== La pregunta ===== -->
+  <div class="contenedor dona-entrada cuy-zona">
+    <TituloLineas como="h1" lineas={['¿Qué puedes', 'dar?']} barrido={true} />
+    <p class="dona-entrada__texto">
+      Cada aporte es una oportunidad de seguir haciendo cosas. Hay dos maneras y
+      las dos sirven.
     </p>
+    <Cuy class="dona-entrada__cuy" />
   </div>
+
+  <!-- ===== Las dos puertas ===== -->
+  <div class="contenedor puertas">
+    <section class="puerta puerta--cosas" aria-labelledby="h-cosas">
+      <p class="puerta__eti">Lo más útil hoy</p>
+      <h2 class="puerta__titulo" id="h-cosas">Cosas</h2>
+      <p class="puerta__texto">
+        Juguetes, útiles escolares, ropa, alimentos, materiales educativos. Nos
+        dices qué tienes y coordinamos la entrega.
+      </p>
+      <a class="puerta__ir" href="#h-form">Cuéntanos qué puedes dar</a>
+    </section>
+
+    <section class="puerta puerta--dinero" aria-labelledby="h-dinero">
+      <p class="puerta__eti">{hayQr ? 'Yape o Plin' : 'En preparación'}</p>
+      <h2 class="puerta__titulo" id="h-dinero">Dinero</h2>
+      {
+        hayQr ? (
+          <p class="puerta__texto">Escanea el código con tu app y listo.</p>
+        ) : (
+          <p class="puerta__texto">
+            Estamos habilitando el canal de aporte económico. Mientras tanto,
+            escríbenos y lo coordinamos directamente: no queremos pedir dinero
+            por un medio que todavía no podemos rendir bien.
+          </p>
+        )
+      }
+      <a class="puerta__ir" href="#h-form">
+        {hayQr ? 'Ver el código' : 'Escríbenos'}
+      </a>
+      {/* PENDIENTE(Miguel, 2027-01-15): imagen del QR de Yape o Plin. Con el
+          archivo en public/ y `hayQr = true` esta puerta queda terminada. */}
+    </section>
+  </div>
+
+  <!-- ===== Qué hace falta ===== -->
+  <section class="contenedor dona-formas" aria-labelledby="h-formas">
+    <h2 class="dona-titulo" id="h-formas">Las cuatro formas de ayudar</h2>
+    <dl class="formas">
+      {
+        formas.map((f) => (
+          <div class="formas__fila">
+            <dt class="formas__nombre">{f.nombre}</dt>
+            <dd class="formas__texto">{f.texto}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <!-- ===== En qué se usa ===== -->
+  <section class="dona-destino" aria-labelledby="h-destino">
+    <div class="contenedor">
+      <h2 class="dona-titulo" id="h-destino">En qué se usa</h2>
+      <p class="dona-destino__texto">
+        Todo lo que entra va a estos siete proyectos. Ninguno es una promesa:
+        están en marcha o ya se hicieron.
+      </p>
+
+      <ul class="destino-lista" role="list">
+        {
+          proyectos.map((p) => (
+            <li class="destino-lista__fila">
+              <ChipEje eje={p.data.eje} />
+              <a class="destino-lista__nombre" href={`/proyectos/${p.id}/`}>
+                {p.data.nombre}
+              </a>
+              <span class="destino-lista__estado">
+                {p.data.estado === 'activo' ? 'En marcha' : 'Concluido'}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p class="dona-destino__pie">
+        Ccaytos AQP está inscrita en el registro de organizaciones juveniles de
+        la SENAJU.{' '}
+        <a href="/docs/constancia-senaju.jpg" target="_blank" rel="noopener">
+          Ver la constancia
+          <span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== El formulario ===== -->
+  <section class="contenedor dona-form" aria-labelledby="h-form">
+    <h2 class="dona-titulo" id="h-form">Cuéntanos qué puedes dar</h2>
+    <p class="dona-form__texto">
+      Cuatro campos. Te escribimos para coordinar cómo y cuándo.
+    </p>
+
+    <Formulario tipo="donacion" etiqueta="Formulario de donaciones">
+      <Campo
+        id="aporte"
+        etiqueta="¿Qué puedes donar?"
+        requerido
+        opciones={formas.map((f) => f.nombre)}
+      />
+      <Campo id="nombre" etiqueta="Nombre y apellido" requerido autocomplete="name" />
+      <Campo id="correo" etiqueta="Correo electrónico" tipo="email" requerido autocomplete="email" inputmode="email" />
+      <Campo id="cuando" etiqueta="¿Cuándo te viene bien?" ayuda="Una fecha aproximada nos basta" />
+    </Formulario>
+  </section>
+
+  <!-- ===== Empresas ===== -->
+  <section class="contenedor seccion" aria-labelledby="h-empresa">
+    <div class="nosotros__cta">
+      <TituloLineas como="h2" id="h-empresa" lineas={['¿Representas', 'a una empresa?']} barrido={true} />
+      <p class="prosa">
+        Para instituciones y empresas hay otras seis modalidades: patrocinios,
+        voluntariado corporativo, apoyo profesional y más.
+      </p>
+      <div class="grupo">
+        <Boton href="/aliados/">Ver las alianzas</Boton>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import '../scripts/form.js';
+  </script>
 </BaseLayout>

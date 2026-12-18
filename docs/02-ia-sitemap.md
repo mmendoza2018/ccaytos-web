@@ -19,7 +19,6 @@
 /aliados/                 Por qué aliarse, modalidades, formulario, logos
 /dona/                    Formas de ayudar, datos de donación, campañas vigentes
 /voluntariado/            Únete: qué hacemos, espacios de participación, formulario
-/transparencia/           Memorias, informes, rendición de cuentas (PDFs)
 /noticias/                Listado de noticias y convocatorias
   /noticias/[slug]/       Cada noticia (Markdown)
 /galeria/                 Galería por categorías
@@ -46,7 +45,6 @@ profunda, que es la que posiciona en Google.** Esa es la razón de ser del MPA.
 | `/aliados/` | `formulario` | ✅ | Aliémonos | Aliémonos: alianzas con empresas · Ccaytos AQP | Alianza institucional, patrocinio, donación en especie, voluntariado corporativo o apoyo profesional. Escríbenos y armamos la propuesta. | alianzas ONG Arequipa | `WebPage` + `BreadcrumbList` | **Formulario de alianzas** |
 | `/dona/` | `pagina-contenido` | — | Dona | Dona y apoya nuestros proyectos · Ccaytos AQP | Transferencia, Yape, Plin o donación en especie: cada aporte sostiene las campañas que hacemos en Arequipa. | donar a ONG Arequipa | `DonateAction` + `BreadcrumbList` | Donar |
 | `/voluntariado/` | `formulario` | — | Únete como voluntario | Únete como voluntario en Arequipa · Ccaytos AQP | Súmate a un voluntariado juvenil con tres ejes de acción. Te contamos qué hacemos, cuánto tiempo toma y cómo postular. | ser voluntario en Arequipa | `WebPage` + `BreadcrumbList` | **Formulario de voluntariado** |
-| `/transparencia/` | `pagina-contenido` | — | Transparencia | Transparencia e informes · Ccaytos AQP | Memorias anuales, informes de proyectos y rendición de cuentas de Ccaytos AQP, disponibles para descarga. | transparencia ONG Perú | `WebPage` + `BreadcrumbList` | Aliémonos |
 | `/noticias/` | `listado` | — | Noticias y convocatorias | Noticias y convocatorias · Ccaytos AQP | Lo último de nuestras campañas, convocatorias de voluntariado y logros del equipo. | convocatorias voluntariado Arequipa | `CollectionPage` + `BreadcrumbList` | Únete |
 | `/noticias/[slug]/` | `ficha` | — | *(titular)* | *(titular)* · Ccaytos AQP | *(resumen, ≤155)* | *(titular)* | `NewsArticle` + `BreadcrumbList` | Únete |
 | `/galeria/` | `listado` | — | Galería | Galería de actividades · Ccaytos AQP | Fotos de nuestras campañas, jornadas y talleres, organizadas por eje de acción. | — *(sin keyword propia)* | `ImageGallery` + `BreadcrumbList` | Únete |
@@ -65,10 +63,10 @@ profunda, que es la que posiciona en Google.** Esa es la razón de ser del MPA.
 3. **`/galeria/` no tiene keyword propia** y es la ruta más caricia-visual del sitio.
    Existe por el objetivo de visibilidad, no por SEO. Si no hay fotos con autorización
    (bloqueo nº 6), esta ruta no entra en la v1.
-4. **`/impacto/` y `/transparencia/`** se solapan conceptualmente. Propuesta:
-   `/impacto/` son las cifras y los testimonios (emocional, para convencer);
-   `/transparencia/` son los documentos descargables (racional, para auditar).
-   Si el cliente no tiene documentos aprobados, `/transparencia/` se aplaza.
+4. ~~**`/impacto/` y `/transparencia/`** se solapan conceptualmente.~~
+   **Resuelto el 2026-12-17: `/transparencia/` se elimina** por decisión del
+   cliente. La rendición de cuentas se queda, pero dentro de `/dona/`, que es
+   donde de verdad pesa: justo antes de que alguien done.
 
 ## Plantillas de página
 
@@ -76,7 +74,7 @@ profunda, que es la que posiciona en Google.** Esa es la razón de ser del MPA.
 |---|---|---|---|
 | `home` | `/` | Preloader, hero, manifiesto, 4 datos, misión/visión, 3 ejes, impacto, formas de colaborar, 7 valores, últimas noticias, formulario corto, footer | Sin noticias publicadas |
 | `indice-seccion` | `/ejes/` y sus 3 hijas | Intro, grilla de hijos/proyectos, CTA | Eje sin proyectos publicados |
-| `pagina-contenido` | `/nosotros/`, `/impacto/`, `/dona/`, `/transparencia/` | H1, sumario, cuerpo, relacionados, CTA | Sección sin datos (p. ej. impacto sin cifras aprobadas) |
+| `pagina-contenido` | `/nosotros/`, `/impacto/`, `/dona/` | H1, sumario, cuerpo, relacionados, CTA | Sección sin datos (p. ej. impacto sin cifras aprobadas) |
 | `ficha` | `/proyectos/[slug]/`, `/noticias/[slug]/` | Datos estructurados, galería, relacionados | Sin imágenes, sin proyectos relacionados |
 | `listado` | `/noticias/`, `/galeria/` | Filtros por categoría, paginación | Sin resultados, filtro sin coincidencias |
 | `formulario` | `/aliados/`, `/voluntariado/`, `/contacto/` | Formulario corto arriba, prueba social, alternativa de contacto visible | Enviado con éxito, error de envío, endpoint caído |
@@ -101,7 +99,6 @@ día, cuando todavía no hay contenido.
 | Datos de donación | **FALTA** (bloqueo nº 7) | `/dona/` | `/dona/` |
 | Testimonios | **FALTA** | `/impacto/`, `/voluntariado/` | `/impacto/` |
 | Logos de aliados | **FALTA** (permiso de uso) | `/`, `/aliados/` | `/aliados/` |
-| Documentos de transparencia | **FALTA** | `/transparencia/` | `/transparencia/` |
 | Datos de contacto y redes | **FALTA** (bloqueo nº 8) | footer de todas, `/contacto/` | `src/data/site.json` |
 | Noticias | Por crear | `/`, `/noticias/`, `/noticias/<slug>/` | `/noticias/<slug>/` |
 | Fotos por eje | Parcial, **sin autorizaciones** | `/galeria/`, fichas, `/ejes/<eje>/` | `/galeria/` |
