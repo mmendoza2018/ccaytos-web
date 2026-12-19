@@ -24,7 +24,7 @@ const d = rutas[ruta];
 const pendiente = (v) => !v || String(v).startsWith('PENDIENTE');
 const hayCorreo = !pendiente(site.correo);
 
-const actualizado = '10 de diciembre de 2026';
+const actualizado = '19 de diciembre de 2026';
 ---
 
 <BaseLayout
@@ -50,23 +50,23 @@ const actualizado = '10 de diciembre de 2026';
       </p>
 
       <h2>Qué datos recogemos</h2>
-      <p>Solo los que escribes tú en alguno de nuestros tres formularios:</p>
+      <p>Solo los que escribes tú en alguno de nuestros dos formularios:</p>
       <ul>
         <li>
-          <strong>Formulario de alianzas:</strong> nombre de la institución o empresa,
-          nombre y cargo de la persona de contacto, correo electrónico, número de
-          contacto, tipo de colaboración y la descripción de la propuesta.
+          <strong>Formulario de contacto</strong> —el mismo que se usa para escribirnos,
+          proponer una alianza o coordinar una donación—: nombre y apellido, institución
+          o empresa si la hay, correo electrónico, número de contacto si lo dejas, el
+          motivo por el que escribes y tu mensaje.
         </li>
         <li>
           <strong>Formulario de voluntariado:</strong> nombre y apellido, correo
           electrónico, número de contacto, ocupación, eje de interés, disponibilidad y
           tu motivación.
         </li>
-        <li>
-          <strong>Formulario de contacto:</strong> nombre y apellido, correo
-          electrónico, motivo y tu mensaje.
-        </li>
       </ul>
+      <p>
+        Guardamos también la página desde la que escribiste, para saber a qué venías.
+      </p>
       <p>
         No recogemos nada más. El sitio <strong>no usa cookies</strong> ni
         herramientas de seguimiento, y no hay publicidad ni perfilado.
@@ -88,13 +88,20 @@ const actualizado = '10 de diciembre de 2026';
       </p>
 
       <h2>Cuánto tiempo los conservamos</h2>
-      {/* PENDIENTE(Miguel, 2027-01-15): decidir y escribir el plazo de conservación.
-          Es el punto que más se improvisa y el que un auditor mira primero. */}
-      <Pendiente
-        que="El plazo de conservación de los datos. Hay que decidir cuánto tiempo se guardan los envíos de cada formulario y qué se hace al cumplirse. Es el punto que más se improvisa y el primero que miraría un auditor."
-        dueno="Miguel"
-        fecha="2027-01-15"
-      />
+      <ul>
+        <li>
+          <strong>Si te apuntas como voluntario:</strong> mientras participes con
+          nosotros y hasta <strong>un año</strong> después de tu última actividad.
+        </li>
+        <li>
+          <strong>Si nos escribes por cualquier otro motivo:</strong> hasta
+          <strong> dos años</strong> desde tu último mensaje.
+        </li>
+      </ul>
+      <p>
+        Cumplido el plazo borramos la fila de la hoja. Puedes pedirnos que lo hagamos
+        antes, cuando quieras, y lo haremos sin preguntarte por qué.
+      </p>
 
       <h2>Tus derechos</h2>
       <p>
