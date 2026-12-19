@@ -1,0 +1,67 @@
+---
+/**
+ * El formulario general. Uno solo para alianzas, donaciones, prensa y
+ * cualquier otra cosa que no sea apuntarse de voluntario.
+ *
+ * Antes había cinco tipos —`alianza`, `alianza-corta`, `contacto`, `donacion`,
+ * `voluntariado`— con campos que se solapaban casi del todo. Cinco tipos son
+ * cinco pestañas que mantener en la hoja, cinco validaciones en el script y
+ * cinco sitios donde se puede romper algo. Quedan dos: este y el de
+ * voluntariado, que sí pide cosas distintas (eje, disponibilidad, motivación).
+ *
+ * Lo que cambia entre una página y otra no son los campos, es el MOTIVO:
+ *
+ *   · `/contacto/`  → el visitante lo elige
+ *   · `/aliados/` y la home → viene fijo en «Propuesta de alianza»
+ *
+ * Cuando viene fijo va como campo oculto, no como un `select` con una sola
+ * opción: quien llega a `/aliados/` ya dijo a qué viene al entrar.
+ *
+ * `corto` deja tres campos para los cierres de página, donde un formulario de
+ * seis asusta. Es el mismo tipo y la misma pestaña: los campos que no se piden
+ * llegan vacíos.
+ */
+import Campo from './Campo.astro';
+import Formulario from './Formulario.astro';
+
+interface Props {
+  /** Si viene, el motivo es fijo y no se pregunta. */
+  motivo?: string;
+  /** Versión de tres campos para los cierres de página. */
+  corto?: boolean;
+  etiqueta: string;
+  /** Texto del campo libre, que cambia según desde dónde se escriba. */
+  mensajeEtiqueta?: string;
+}
+
+const { motivo, corto = false, etiqueta, mensajeEtiqueta } = Astro.props;
+
+export const MOTIVOS = [
+  'Propuesta de alianza',
+  'Quiero donar',
+  'Quiero ser voluntario',
+  'Prensa',
+  'Otro',
+];
+---
+
+<Formulario tipo="contacto" etiqueta={etiqueta} oculto={motivo ? { motivo } : undefined}>
+  {
+    corto ? (
+      <>
+        <Campo id="nombre" etiqueta="Tu nombre" requerido autocomplete="name" />
+        <Campo id="correo" etiqueta="Correo electrónico" tipo="email" requerido autocomplete="email" inputmode="email" />
+        <Campo id="mensaje" etiqueta={mensajeEtiqueta ?? '¿Qué tienen en mente?'} textarea requerido />
+      </>
+    ) : (
+      <>
+        <Campo id="nombre" etiqueta="Nombre y apellido" requerido autocomplete="name" />
+        <Campo id="organizacion" etiqueta="Institución o empresa" ayuda="Si escribes a título personal, déjalo en blanco" autocomplete="organization" />
+        <Campo id="correo" etiqueta="Correo electrónico" tipo="email" requerido autocomplete="email" inputmode="email" />
+        <Campo id="telefono" etiqueta="Número de contacto" tipo="tel" autocomplete="tel" inputmode="tel" />
+        {!motivo && <Campo id="motivo" etiqueta="¿Sobre qué nos escribes?" requerido opciones={MOTIVOS} />}
+        <Campo id="mensaje" etiqueta={mensajeEtiqueta ?? 'Tu mensaje'} textarea requerido />
+      </>
+    )
+  }
+</Formulario>

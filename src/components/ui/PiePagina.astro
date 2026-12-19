@@ -22,6 +22,8 @@ const anio = new Date().getFullYear();
 const redes = Object.entries(site.redes ?? {}).filter(
   ([, url]) => url && !String(url).startsWith('PENDIENTE')
 );
+
+const hayCorreo = Boolean(site.correo) && !String(site.correo).startsWith('PENDIENTE');
 ---
 
 <footer class="pie">
@@ -50,7 +52,11 @@ const redes = Object.entries(site.redes ?? {}).filter(
               </a>
             </li>
           ))}
-          {/* PENDIENTE(Miguel, 2027-01-15): correo institucional */}
+          {hayCorreo && (
+            <li>
+              <a href={`mailto:${site.correo}`}>{site.correo}</a>
+            </li>
+          )}
         </ul>
       </div>
     </div>

@@ -27,12 +27,14 @@ interface Props {
   /** Identifica el tipo de envío en la hoja de cálculo. */
   tipo: string;
   etiqueta: string;
+  /** Campos fijos que no se preguntan, como el motivo en `/aliados/`. */
+  oculto?: Record<string, string>;
 }
-const { tipo, etiqueta } = Astro.props;
+const { tipo, etiqueta, oculto } = Astro.props;
 
 const endpoint = site.formularios?.endpoint ?? '';
 const listo = hayEndpoint;
-const hayAlternativa = Boolean(site.whatsapp && !String(site.whatsapp).startsWith('PENDIENTE'));
+const hayCorreo = Boolean(site.correo) && !String(site.correo).startsWith('PENDIENTE');
 const dev = import.meta.env.DEV;
 
 // Sin endpoint no hay envío. En desarrollo los campos se siguen viendo para poder
@@ -53,6 +55,7 @@ const redes = Object.entries(site.redes ?? {}).filter(
   novalidate
 >
   <input type="hidden" name="tipo" value={tipo} />
+  {oculto && Object.entries(oculto).map(([k, v]) => <input type="hidden" name={k} value={v} />)}
 
   {
     mostrarCampos && (
@@ -88,10 +91,10 @@ const redes = Object.entries(site.redes ?? {}).filter(
         </div>
 
         <p class="form__legal texto-nota texto-suave">
-          {hayAlternativa && (
+          {hayCorreo && (
             <>
-              También puedes escribirnos por{' '}
-              <a href={`https://wa.me/${site.whatsapp}`}>WhatsApp</a>.{' '}
+              También puedes escribirnos a{' '}
+              <a href={`mailto:${site.correo}`}>{site.correo}</a>.{' '}
             </>
           )}
           Al enviar aceptas nuestro <a href="/privacidad/">aviso de privacidad</a>.
@@ -103,6 +106,11 @@ const redes = Object.entries(site.redes ?? {}).filter(
           Escríbenos por donde te resulte más cómodo. Respondemos en días hábiles.
         </p>
         <ul class="form__canales__lista" role="list">
+          {hayCorreo && (
+            <li>
+              <a href={`mailto:${site.correo}`}>{site.correo}</a>
+            </li>
+          )}
           {redes.map(([red, url]) => (
             <li>
               <a href={url} rel="me noopener" target="_blank">

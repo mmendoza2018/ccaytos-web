@@ -20,19 +20,24 @@
  * ---------------------------------------------------------------------------
  */
 
-// Un envío por tipo de formulario → una pestaña. Las cabeceras se escriben
-// solas la primera vez, en este orden.
+// Dos formularios, dos pestañas. Las cabeceras se escriben solas la primera
+// vez, en este orden.
+//
+// Eran cinco (`alianza`, `alianza-corta`, `contacto`, `donacion`,
+// `voluntariado`) con campos que se solapaban casi del todo. Ahora todo lo que
+// no es apuntarse de voluntario entra por `contacto` y se distingue por la
+// columna `motivo`, que `/aliados/` y la home mandan fija en un campo oculto.
+// Filtrar una columna en la hoja es más fácil que mantener cinco pestañas.
+//
+// `/dona/` ya no manda nada: las donaciones se coordinan por correo.
 var FORMULARIOS = {
-  'alianza': ['institucion', 'contacto', 'cargo', 'correo', 'telefono', 'modalidad', 'propuesta'],
-  'alianza-corta': ['institucion', 'correo', 'mensaje'],
+  'contacto': ['nombre', 'organizacion', 'correo', 'telefono', 'motivo', 'mensaje'],
   'voluntariado': ['nombre', 'correo', 'telefono', 'ocupacion', 'eje', 'disponibilidad', 'motivacion'],
-  'contacto': ['nombre', 'correo', 'motivo', 'mensaje'],
-  'donacion': ['aporte', 'nombre', 'correo', 'cuando'],
 };
 
-// Cómo se llama la persona que envía, según el formulario. Se usa en el asunto
-// del aviso: el formulario de alianzas NO tiene campo `nombre`.
-var QUIEN = ['nombre', 'contacto', 'institucion'];
+// Cómo se llama quien envía. Los dos formularios tienen `nombre`; se deja la
+// lista por si alguna vez entra uno que no.
+var QUIEN = ['nombre', 'organizacion'];
 
 var LIMITE_TEXTO = 4000;
 

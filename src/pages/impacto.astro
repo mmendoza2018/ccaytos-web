@@ -3,12 +3,15 @@
  * `/impacto/` — página de DATOS.
  *
  * La guía §5 pide ocho indicadores. Hoy tres tienen respaldo y cinco no, así que
- * la página publica los tres y no inventa los otros:
+ * la página publica los tres y no inventa los otros ni los anuncia:
  *
  *   1. lo que sí se puede contar, con su fuente al lado;
- *   2. la tabla con los indicadores que tienen cifra, y una línea al pie que
- *      dice cuántos faltan sin convertirlos en cinco huecos a la vista;
+ *   2. la tabla con los indicadores que tienen cifra;
  *   3. las cifras que ya tengan los proyectos.
+ *
+ * Nada dice «esto lo mediremos más adelante». Un visitante no vino a leer el
+ * calendario interno de la organización; si un indicador no está, no está. Al
+ * escribirlo en el `.md` del proyecto aparece aquí solo.
  *
  * Lo tercero sale solo: el esquema de la colección ya tiene `indicadores` con
  * `fuente` OBLIGATORIA (`src/content.config.ts`). En cuanto se escriba una
@@ -22,6 +25,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Boton from '../components/ui/Boton.astro';
 import ChipEje from '../components/ui/ChipEje.astro';
 import TituloLineas from '../components/ui/TituloLineas.astro';
+import { aliados } from '../data/aliados.js';
 import { rutas, migasDe } from '../data/rutas.js';
 import { paginaWeb, migas } from '../data/jsonld.js';
 import site from '../data/site.json';
@@ -34,7 +38,6 @@ const proyectos = (await getCollection('proyectos')).sort(
 );
 
 const anios = new Date().getFullYear() - 2021;
-const aliados = ['Municipalidad de Yanahuara', 'I.E. de Cerro Colorado', 'Comisaría de Casimiro Cuadros', 'IYF', 'SENAJU'];
 
 // Lo que se puede contar hoy. Cada una dice de dónde sale: una cifra sin
 // fuente envejece y se vuelve falsa sin que nadie la toque.
@@ -42,25 +45,23 @@ const contables = [
   { valor: String(anios), etiqueta: 'años en marcha', fuente: 'desde el 21 de diciembre de 2021' },
   { valor: String(proyectos.length), etiqueta: 'proyectos y campañas', fuente: 'publicados en este sitio' },
   { valor: '3', etiqueta: 'ejes de acción', fuente: 'social, educativo y ambiental' },
-  { valor: String(aliados.length), etiqueta: 'instituciones aliadas', fuente: 'con trabajo conjunto registrado' },
+  { valor: String(aliados.length), etiqueta: 'instituciones con las que trabajamos', fuente: 'aliadas y acreditadoras, con su logo en la portada' },
 ];
 
 // Los ocho de la guía §5. Solo se publican los que tienen cifra con fuente: una
 // tabla con cinco filas «sin medir» le dice a quien llega que no medimos, que no
 // es lo que pasa — es que el registro interno aún no está montado. Eso cabe en
 // una línea al pie. Al llegar la cifra, se añade aquí y la línea se ajusta sola.
-const TOTAL_GUIA = 8;
 const indicadores = [
   { nombre: 'Proyectos ejecutados', valor: String(proyectos.filter((p) => p.data.estado !== 'planificado').length), fuente: 'proyectos publicados en este sitio' },
   { nombre: 'Espacios y comunidades donde hemos intervenido', valor: '6', fuente: 'nombrados en los proyectos' },
-  { nombre: 'Instituciones y organizaciones aliadas', valor: String(aliados.length), fuente: 'convenios y trabajo conjunto' },
+  { nombre: 'Instituciones y organizaciones aliadas', valor: String(aliados.length), fuente: 'alianzas y acreditaciones vigentes' },
 ];
 
 const lugares = ['Yanahuara', 'Cerro Colorado', 'Casimiro Cuadros', 'UNSA', 'Chilina', 'Corso de Arequipa'];
 
 // Las cifras que ya tengan los proyectos. Hoy, ninguna.
 const conCifras = proyectos.filter((p) => p.data.indicadores.length > 0);
-const faltan = TOTAL_GUIA - indicadores.length;
 ---
 
 <BaseLayout
@@ -125,12 +126,6 @@ const faltan = TOTAL_GUIA - indicadores.length;
           }
         </tbody>
       </table>
-
-      <p class="impacto-nota">
-        Seguimos montando el registro interno para medir otros {faltan}{' '}
-        indicadores, entre ellos las personas beneficiarias y las donaciones
-        entregadas. Irán apareciendo aquí con su fuente, como el resto.
-      </p>
     </div>
   </section>
 

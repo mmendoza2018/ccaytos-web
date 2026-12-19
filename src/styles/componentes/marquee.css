@@ -3,6 +3,8 @@
 
 .marquee {
   --_duracion: 38s;
+  /* Aire respecto al título: la fila de tarjetas lo tocaba. */
+  margin-block-start: var(--space-8);
   overflow: hidden;
   inline-size: 100%;
   /* Se desvanece en los bordes para que no se corte en seco. */
@@ -33,7 +35,28 @@
   font-weight: var(--font-weight-media);
   text-align: center;
 }
-.marquee__item img { max-block-size: 100%; inline-size: auto; }
+/* Recuadro idéntico para todos. El logo va `contain`: un escudo vertical no se
+   estira para parecerse a un logotipo horizontal. La tarjeta blanca unifica a
+   los que traen su propio fondo con los que vienen en PNG transparente. */
+.marquee__item--logo {
+  min-inline-size: 12rem;
+  inline-size: 12rem;
+  block-size: 7.5rem; /* 480×300 */
+  background-color: #fff;
+  border: 1px solid var(--color-base-borde);
+  border-radius: var(--radius-md);
+  padding: var(--space-2);
+}
+
+.marquee__item picture { display: contents; }
+
+.marquee__item--logo img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+.marquee__item:not(.marquee__item--logo) img { max-block-size: 100%; inline-size: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee { mask-image: none; overflow-x: auto; }

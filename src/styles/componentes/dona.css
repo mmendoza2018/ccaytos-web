@@ -157,3 +157,13 @@
   color: var(--color-base-texto-suave);
 }
 .dona-form .form { max-inline-size: 40rem; }
+
+/* El correo es la acción de la página: se trata como un titular, no como un
+   enlace más en un párrafo. */
+.dona-correo {
+  margin-block: var(--space-6);
+  font-family: var(--font-family-titulo);
+  font-size: clamp(1.3rem, 0.9rem + 1.6vw, 2.2rem);
+  overflow-wrap: anywhere;
+}
+.dona-correo a { color: var(--color-accion-enlace); }

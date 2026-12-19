@@ -11,10 +11,10 @@ import { getCollection } from 'astro:content';
 import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Boton from '../components/ui/Boton.astro';
-import Campo from '../components/ui/Campo.astro';
 import Cuy from '../components/ui/Cuy.astro';
-import Formulario from '../components/ui/Formulario.astro';
+import FormContacto from '../components/ui/FormContacto.astro';
 import Marquee from '../components/ui/Marquee.astro';
+import { aliados } from '../data/aliados.js';
 import Tarjeta from '../components/ui/Tarjeta.astro';
 import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas } from '../data/rutas.js';
@@ -394,16 +394,7 @@ const momentos = [
     <div class="contenedor">
       <TituloLineas como="h2" id="h-aliados" lineas={['Quienes tejen', 'con nosotros']} barrido={true} />
     </div>
-    {/* PENDIENTE(Miguel, 2027-01-15): logos en vector y permiso de uso por escrito */}
-    <Marquee
-      items={[
-        { nombre: 'Municipalidad de Yanahuara' },
-        { nombre: 'I.E. de Cerro Colorado' },
-        { nombre: 'Comisaría de Casimiro Cuadros' },
-        { nombre: 'IYF' },
-        { nombre: 'SENAJU' },
-      ]}
-    />
+    <Marquee items={aliados} duracion={46} etiqueta="Instituciones aliadas y acreditadoras" />
   </section>
 
   <!-- ========== 9 · CIERRE A SANGRE CON FORMULARIO ========== -->
@@ -429,11 +420,11 @@ const momentos = [
         Déjanos lo básico y te escribimos. Si prefieres contarlo con detalle,{' '}
         <a href="/aliados/">usa el formulario completo</a>.
       </p>
-      <Formulario tipo="alianza-corta" etiqueta="Contacto rápido para alianzas">
-        <Campo id="institucion" etiqueta="Institución o empresa" requerido autocomplete="organization" />
-        <Campo id="correo" etiqueta="Correo electrónico" tipo="email" requerido autocomplete="email" inputmode="email" />
-        <Campo id="mensaje" etiqueta="¿Qué tienen en mente?" textarea requerido />
-      </Formulario>
+      <FormContacto
+        motivo="Propuesta de alianza"
+        corto
+        etiqueta="Contacto rápido para alianzas"
+      />
     </div>
   </section>
 

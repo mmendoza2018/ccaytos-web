@@ -13,6 +13,9 @@
   visitante no lea en ningún sitio que algo «todavía no está». Se comprueba con
   `grep -riE "en preparación|contenido pendiente|próximamente|sin medir" dist` sobre el
   build. Hoy da cero en las 20 rutas públicas.
+- **Dos formularios, no cinco** (2026-12-18). `contacto` —con la columna `motivo`— y
+  `voluntariado`. `/aliados/` y la home mandan el motivo fijo en un campo oculto, y
+  `/dona/` ya no tiene formulario: se coordina por correo.
 - `/noticias/` **queda fuera de esta primera versión** por decisión de Miguel el
   2026-12-18: una sección de noticias sin noticias es peor que no tenerla. La ficha
   individual está guardada en `src/pages/_noticias/[slug].astro` —el guion bajo la saca
@@ -49,9 +52,9 @@ y 6 avanzan sin ellos.
 |---|---|---|---|---|
 | 1 | Dominio, DNS y cuentas (GitHub, hosting) | 7, 10 | Miguel | 🔵 gestión externa |
 | 2 | Fotos con autorización | 8 | Miguel | 🔵 gestión externa |
-| 3 | ~~Redes oficiales~~ | — | — | ✅ **resuelto 2026-12-17**: Instagram, Facebook y LinkedIn en `site.json`, en el pie, en `/contacto/` y en el `sameAs` |
-| 3b | QR de Yape o Plin para `/dona/` · correo institucional · WhatsApp | 8 | Miguel | 🔵 gestión externa |
-| 4 | Logos de aliados con permiso | 8 | Miguel | 🔵 gestión externa |
+| 3 | ~~Redes y correo~~ | — | — | ✅ **resuelto 2026-12-18**: Instagram, Facebook y TikTok + `ccaytosaqp2022@gmail.com`. LinkedIn sale de la lista por decisión del cliente |
+| 4 | ~~Logos de aliados~~ | — | — | ✅ **resuelto 2026-12-18**: 7 logos normalizados a 480×300 por `npm run logos`, en una sola franja deslizante |
+| 3b | QR de Yape o Plin para `/dona/` · WhatsApp | 8 | Miguel | 🔵 opcional: `/dona/` ya funciona con el correo |
 
 **Bloqueos técnicos reales (sí frenan la fase siguiente):**
 
@@ -61,9 +64,10 @@ y 6 avanzan sin ellos.
 | B | ~~Plan de Figma~~ | — | — | ✅ **resuelto por ADR-0002**: no se usa Figma |
 | C | **Cifras de impacto** — `/impacto/` publica los 3 indicadores con respaldo y resume los 5 que faltan en una línea. En cuanto haya cifra con fuente se escribe en `indicadores` del `.md` del proyecto y aparece sola | 8 | Miguel | 🔵 ya no bloquea nada |
 | F | **Endpoint de formularios** (Apps Script → hoja) — **el único bloqueo duro de la primera versión.** Sin él los 5 formularios no recogen nada: en producción no se dibujan los campos, se ofrecen las tres redes (`src/data/formularios.js`). Al pegar la URL se encienden solos. Script y pasos entregados | 8, 10 | Miguel | ⚠️ **abierto · listo para desplegar** |
-| G | **WhatsApp y correo institucional** — sin ellos el formulario no tiene alternativa si falla el envío. Mitigado: las tres redes hacen de canal en el pie, en `/contacto/` y dentro de cada formulario | 8 | Miguel | 🔵 mitigado |
+| G | ~~WhatsApp y correo institucional~~ | — | — | ✅ **resuelto 2026-12-18**: `ccaytosaqp2022@gmail.com` en el pie, en `/contacto/`, en `/dona/` y como respaldo de los dos formularios |
 | D | **Fotos del eje educativo** — solo hay 2 en todo el archivo | 8 | Miguel | ⚠️ abierto |
-| E | **Dominio** — `astro.config.mjs` usa `https://ccaytos.org` como marcador. Cambio de una línea | 10 | Miguel | 🔵 gestión externa |
+| E | **Dominio** — Miguel lo tiene (2026-12-18); falta decirlo aquí. `astro.config.mjs` usa `https://ccaytos.org` como marcador: cambio de una línea ahí y otra en `site.json` | 10 | Miguel | ⚠️ pendiente de dato |
+| H | **Repositorio y despliegue** — no hay remoto de git ni workflow. Va a **AWS Amplify** (decidido el 2026-12-18). Hasta que exista el repo no se puede publicar nada | 10 | Miguel | ⚠️ abierto |
 
 Ninguno frena el scaffold ni la styleguide. Ambos frenan rutas concretas de la Fase 8.
 

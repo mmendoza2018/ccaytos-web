@@ -1,8 +1,9 @@
 # Cómo conectar los formularios
 
-Los cuatro formularios del sitio están maquetados, validan y son accesibles,
-pero **el botón de enviar está desactivado**. Falta el sitio donde dejar los
-datos.
+Los **dos** formularios del sitio —el general y el de voluntariado— están
+maquetados, validan y son accesibles, pero **todavía no pueden enviar**: falta
+el sitio donde dejar los datos. Mientras tanto, en su lugar se ofrecen el
+correo y las redes, así que ninguna página queda sin salida.
 
 Esto se arregla en unos 15 minutos y no hay que saber programar: se copia un
 archivo y se pegan dos líneas. Todo queda en una cuenta de Google de Ccaytos —
@@ -26,8 +27,12 @@ la que reciba los avisos por correo. Cambiar de dueño después es un lío.
 2. Crea una hoja en blanco.
 3. Ponle de nombre **`Ccaytos · Formularios web`**.
 
-No crees pestañas ni cabeceras: el script las crea solo, una por formulario, la
-primera vez que llega un envío de ese tipo.
+No crees pestañas ni cabeceras: el script crea las dos solo —`contacto` y
+`voluntariado`— la primera vez que llega un envío de cada tipo.
+
+Todo lo que no es apuntarse de voluntario entra por `contacto` y se distingue
+por la columna **`motivo`**: «Propuesta de alianza», «Quiero donar», «Prensa»…
+Para ver solo las alianzas, filtra esa columna.
 
 ---
 
@@ -107,7 +112,7 @@ La URL va a **dos sitios** del repositorio:
 
 Son dos porque `site.json` se mantiene a mano; está anotado en su primera
 línea. Puedes pegármela por chat y lo hago yo, o cambiarla tú: en cuanto deja
-de poner `PENDIENTE`, el botón de enviar se habilita solo en los cuatro
+de poner `PENDIENTE`, los campos y el botón de enviar aparecen solos en los dos
 formularios. No hay nada más que tocar.
 
 ---
@@ -126,6 +131,16 @@ formularios. No hay nada más que tocar.
 5. Guarda la fila en la pestaña del formulario correspondiente.
 6. Te manda el aviso por correo, con **responder-a** puesto en el correo de
    quien escribió: le respondes desde tu bandeja sin copiar nada.
+
+### Una pestaña por formulario
+
+| Pestaña | De dónde llega | Columnas |
+|---|---|---|
+| `contacto` | `/contacto/`, `/aliados/` y el cierre de la home | nombre · organizacion · correo · telefono · **motivo** · mensaje |
+| `voluntariado` | `/voluntariado/` | nombre · correo · telefono · ocupacion · eje · disponibilidad · motivacion |
+
+`/dona/` no manda nada: las donaciones se coordinan escribiendo a
+`ccaytosaqp2022@gmail.com`.
 
 ---
 

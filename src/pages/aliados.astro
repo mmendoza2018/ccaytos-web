@@ -13,10 +13,10 @@
  * escritorio la rejilla los recoloca.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Campo from '../components/ui/Campo.astro';
 import Cuy from '../components/ui/Cuy.astro';
-import Formulario from '../components/ui/Formulario.astro';
+import FormContacto from '../components/ui/FormContacto.astro';
 import Marquee from '../components/ui/Marquee.astro';
+import { aliados } from '../data/aliados.js';
 import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas, migasDe } from '../data/rutas.js';
 import { paginaWeb, migas } from '../data/jsonld.js';
@@ -117,17 +117,7 @@ const razones = [
 
       <section aria-labelledby="h-aliados">
         <h2 class="pareja__titulo" id="h-aliados">Quienes ya tejen con nosotros</h2>
-        {/* PENDIENTE(Miguel, 2027-01-15): logos en vector y permiso de uso por escrito
-            de cada entidad. Mientras tanto van como texto. */}
-        <Marquee
-          items={[
-            { nombre: 'Municipalidad de Yanahuara' },
-            { nombre: 'I.E. de Cerro Colorado' },
-            { nombre: 'Comisaría de Casimiro Cuadros' },
-            { nombre: 'IYF' },
-            { nombre: 'SENAJU' },
-          ]}
-        />
+        <Marquee items={aliados} duracion={46} etiqueta="Instituciones aliadas y acreditadoras" />
       </section>
     </div>
 
@@ -139,20 +129,11 @@ const razones = [
           Cuéntanos qué tienen en mente. Respondemos en días hábiles.
         </p>
 
-        <Formulario tipo="alianza" etiqueta="Formulario de alianzas">
-          <Campo id="institucion" etiqueta="Institución o empresa" requerido autocomplete="organization" />
-          <Campo id="contacto" etiqueta="Persona de contacto" requerido autocomplete="name" />
-          <Campo id="cargo" etiqueta="Cargo" autocomplete="organization-title" />
-          <Campo id="correo" etiqueta="Correo electrónico" tipo="email" requerido autocomplete="email" inputmode="email" />
-          <Campo id="telefono" etiqueta="Número de contacto" tipo="tel" autocomplete="tel" inputmode="tel" />
-          <Campo
-            id="modalidad"
-            etiqueta="Tipo de colaboración"
-            requerido
-            opciones={modalidades.map((m) => m.nombre)}
-          />
-          <Campo id="propuesta" etiqueta="Descripción de la propuesta" textarea requerido />
-        </Formulario>
+        <FormContacto
+          motivo="Propuesta de alianza"
+          etiqueta="Formulario de alianzas"
+          mensajeEtiqueta="¿Qué tienen en mente?"
+        />
       </div>
     </aside>
   </div>

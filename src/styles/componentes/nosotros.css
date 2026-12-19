@@ -178,6 +178,8 @@
 /* El párrafo que sigue a un título suelto no hereda el `gap` de ninguna caja. */
 .contacto__nota { margin-block-start: var(--space-4); }
 
+.datos-contacto__redes { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+
 /* ===========================================================================
    `/nosotros/` — formas propias de esta página.
 

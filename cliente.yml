@@ -38,7 +38,7 @@ hosting:
   repo: TODO                     # idealmente en una organización de GitHub de Ccaytos
   dominio: TODO
   dueno_dominio: TODO
-  correo_institucional: TODO
+  correo_institucional: ccaytosaqp2022@gmail.com
   analitica: cloudflare-web-analytics   # alternativa: goatcounter
 
 formularios:
@@ -82,7 +82,8 @@ contacto:
   responsable_cliente: TODO
   responsable_tecnico: Miguel Mendoza
   canal: TODO
-  redes:
-    Instagram: https://www.instagram.com/ccaytosaqpvoluntariado/
-    Facebook: https://www.facebook.com/ccaytosaqp
-    LinkedIn: https://www.linkedin.com/company/ccaytos-aqp-voluntariado/
+  redes:                         # actualizadas por el cliente el 2026-12-18
+    Instagram: https://www.instagram.com/ccaytosaqpvoluntariado?igsh=aDI1ZHpzcm1lcDNs
+    Facebook: https://www.facebook.com/share/1Gia5Cp67c/
+    TikTok: https://vm.tiktok.com/ZMS9MtVH8/
+    # LinkedIn sale de la lista: el cliente mandó estas tres como las vigentes.

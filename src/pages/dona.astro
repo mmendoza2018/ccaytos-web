@@ -8,11 +8,11 @@
  *
  * Forma propia, no la de la home. Comparte el lenguaje del sitio.
  *
- * Sobre el aporte económico: en Perú lo único con comisión cero y sin trámite
- * es un QR de Yape o Plin, que se publica como IMAGEN y no expone ningún
- * teléfono. Mientras no exista, la puerta no anuncia que está «en preparación»
- * —eso es hablarle al visitante del calendario interno—: ofrece la vía que sí
- * funciona hoy, que es coordinarlo por escrito. Al llegar el QR se sustituye.
+ * Las dos puertas llevan al mismo sitio: el correo. Donar no es rellenar un
+ * formulario, es ponerse de acuerdo —qué tienes, cuándo, dónde se recoge—, y
+ * eso son dos mensajes, no siete campos. Por eso esta página no tiene
+ * formulario propio: tenía uno y era el quinto del sitio para un trámite que
+ * se resuelve escribiendo.
  *
  * El apartado «en qué se usa» no es decorativo: el dinero de un QR entra a una
  * cuenta personal —Yape no admite afiliar cuentas con personería jurídica— y
@@ -22,13 +22,11 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Boton from '../components/ui/Boton.astro';
-import Campo from '../components/ui/Campo.astro';
 import ChipEje from '../components/ui/ChipEje.astro';
 import Cuy from '../components/ui/Cuy.astro';
-import Formulario from '../components/ui/Formulario.astro';
-import { hayEndpoint } from '../data/formularios.js';
 import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas, migasDe } from '../data/rutas.js';
+import site from '../data/site.json';
 import { paginaWeb, migas } from '../data/jsonld.js';
 
 const ruta = '/dona/';
@@ -58,9 +56,17 @@ const formas = [
   },
 ];
 
-// Mientras no llegue la imagen del QR, la puerta del dinero explica el estado.
+// Mientras no llegue la imagen del QR, la puerta del dinero manda al correo.
 // Cambiar a `true` y poner el archivo en `public/` es todo lo que hará falta.
 const hayQr = false;
+
+// El asunto ya escrito ahorra el «hola, escribo por...» y hace que el correo
+// llegue clasificado sin montar nada.
+const asunto = encodeURIComponent('Quiero donar a Ccaytos AQP');
+
+const redes = Object.entries(site.redes ?? {}).filter(
+  ([, url]) => url && !String(url).startsWith('PENDIENTE')
+);
 ---
 
 <BaseLayout
@@ -163,28 +169,33 @@ const hayQr = false;
     </div>
   </section>
 
-  <!-- ===== El formulario ===== -->
+  <!-- ===== Escríbenos ===== -->
   <section class="contenedor dona-form" aria-labelledby="h-form">
     <h2 class="dona-titulo" id="h-form">Cuéntanos qué puedes dar</h2>
     <p class="dona-form__texto">
-      {
-        hayEndpoint ?
-          'Cuatro campos. Te escribimos para coordinar cómo y cuándo.'
-        : 'Dinos qué tienes y coordinamos cómo y cuándo recogerlo.'
-      }
+      Escríbenos con lo que tengas en mente —qué puedes donar y cuándo te viene
+      bien— y coordinamos la entrega. No hace falta nada más.
     </p>
 
-    <Formulario tipo="donacion" etiqueta="Formulario de donaciones">
-      <Campo
-        id="aporte"
-        etiqueta="¿Qué puedes donar?"
-        requerido
-        opciones={formas.map((f) => f.nombre)}
-      />
-      <Campo id="nombre" etiqueta="Nombre y apellido" requerido autocomplete="name" />
-      <Campo id="correo" etiqueta="Correo electrónico" tipo="email" requerido autocomplete="email" inputmode="email" />
-      <Campo id="cuando" etiqueta="¿Cuándo te viene bien?" ayuda="Una fecha aproximada nos basta" />
-    </Formulario>
+    <p class="dona-correo">
+      <a href={`mailto:${site.correo}?subject=${asunto}`}>{site.correo}</a>
+    </p>
+
+    <p class="dona-form__texto">
+      Si prefieres, también estamos en{' '}
+      {
+        redes.map(([red, url], i) => (
+          <>
+            {i > 0 && ', '}
+            <a href={url} rel="me noopener" target="_blank">
+              {red}
+              <span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+            </a>
+          </>
+        ))
+      }{' '}
+      o en <a href="/contacto/">el formulario de contacto</a>.
+    </p>
   </section>
 
   <!-- ===== Empresas ===== -->
@@ -201,7 +212,4 @@ const hayQr = false;
     </div>
   </section>
 
-  <script>
-    import '../scripts/form.js';
-  </script>
 </BaseLayout>

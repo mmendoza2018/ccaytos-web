@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Boton from '../components/ui/Boton.astro';
-import Campo from '../components/ui/Campo.astro';
-import Formulario from '../components/ui/Formulario.astro';
+import FormContacto from '../components/ui/FormContacto.astro';
 import Pendiente from '../components/ui/Pendiente.astro';
 import TituloLineas from '../components/ui/TituloLineas.astro';
 import { rutas, migasDe } from '../data/rutas.js';
@@ -18,10 +17,6 @@ const hayWhatsapp = !pendiente(site.whatsapp);
 const redes = Object.entries(site.redes ?? {}).filter(([, url]) => !pendiente(url));
 const hayRedes = redes.length > 0;
 
-// Se enseña el identificador, no la URL entera: un enlace de 60 caracteres sin
-// espacios no parte en ninguna columna y se sale encima del de al lado.
-const identificador = (url) =>
-  '@' + (url.replace(/\/+$/, '').split('/').pop() ?? '');
 const hayDatos = hayCorreo || hayWhatsapp || hayRedes;
 
 const contacto = {
@@ -78,18 +73,24 @@ const contacto = {
           )
         }
 
+        {/* Una fila para las tres, no una por red. Los enlaces que manda la
+            organización son de compartir y acortadores —`?igsh=…`,
+            `vm.tiktok.com/ZMS9MtVH8`—, así que de la URL no sale ningún
+            identificador legible: el nombre de la red es el rótulo honesto. */}
         {
-          redes.map(([red, url]) => (
+          hayRedes && (
             <div>
-              <dt>{red}</dt>
-              <dd>
-                <a href={url} rel="me noopener" target="_blank">
-                  {identificador(url)}
-                  <span class="solo-lectores"> (se abre en una pestaña nueva)</span>
-                </a>
+              <dt>Redes</dt>
+              <dd class="datos-contacto__redes">
+                {redes.map(([red, url]) => (
+                  <a href={url} rel="me noopener" target="_blank">
+                    {red}
+                    <span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+                  </a>
+                ))}
               </dd>
             </div>
-          ))
+          )
         }
       </dl>
 
@@ -111,17 +112,7 @@ const contacto = {
     <TituloLineas como="h2" id="h-form" lineas={['O déjanos un mensaje']} barrido={true} />
     <p class="prosa contacto__nota">Respondemos en días hábiles.</p>
 
-    <Formulario tipo="contacto" etiqueta="Formulario de contacto">
-      <Campo id="nombre" etiqueta="Nombre y apellido" requerido autocomplete="name" />
-      <Campo id="correo" etiqueta="Correo electrónico" tipo="email" requerido autocomplete="email" inputmode="email" />
-      <Campo
-        id="motivo"
-        etiqueta="¿Sobre qué nos escribes?"
-        requerido
-        opciones={['Quiero ser voluntario', 'Propuesta de alianza', 'Donaciones', 'Prensa', 'Otro']}
-      />
-      <Campo id="mensaje" etiqueta="Tu mensaje" textarea requerido />
-    </Formulario>
+    <FormContacto etiqueta="Formulario de contacto" />
   </section>
 
   <!-- ===== Atajos ===== -->
