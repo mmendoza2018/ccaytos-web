@@ -1,0 +1,46 @@
+# Cómo compila AWS Amplify este sitio.
+#
+# Este archivo manda sobre lo que se configure en la consola: si está en el
+# repositorio, Amplify lo usa y la pantalla de «Build settings» pasa a ser solo
+# informativa. Eso es lo que se quiere — así el cómo se compila viaja con el
+# código y no se pierde en un panel.
+#
+# ---------------------------------------------------------------------------
+# Lo que NO hay que quitar de aquí:
+#
+# 1. `nvm install 22`. Astro 7 exige Node >= 22.23.4 (ver `engines` en
+#    package.json) y la imagen de Amplify arranca con una versión anterior.
+#    Sin esto la compilación falla en el primer intento, con un error de
+#    sintaxis que no se parece en nada a la causa real.
+#
+# 2. `npm ci`, no `npm install`. Instala exactamente lo del package-lock.json.
+#    `install` puede traer una versión distinta de una dependencia y hacer que
+#    el despliegue salga diferente de lo que se probó en local.
+#
+# 3. `baseDirectory: dist`. Es lo que genera Astro. Si se apunta a la raíz,
+#    Amplify publica el código fuente.
+# ---------------------------------------------------------------------------
+
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm install 22
+        - nvm use 22
+        - node -v
+        - npm ci
+    build:
+      commands:
+        # `npm run build` regenera los tokens desde tokens/tokens.json y falla
+        # si alguna hoja usa un token que no existe, antes de compilar. Un
+        # token inexistente no da error en CSS: se resuelve a nada y el estilo
+        # desaparece en silencio. Mejor que reviente aquí.
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*

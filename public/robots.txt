@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /estilos/
-
-Sitemap: https://ccaytos.org/sitemap-index.xml

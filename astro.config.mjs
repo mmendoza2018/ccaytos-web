@@ -2,9 +2,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// PROVISIONAL: el dominio no está decidido (cliente.yml -> hosting.dominio: TODO).
-// Es un bloqueo de la Fase 10, no del desarrollo. Cambiar aquí y en src/data/site.json.
-const SITIO = 'https://ccaytos.org';
+// El dominio de producción. Se usa para el canonical, el Open Graph y el
+// sitemap, así que un valor equivocado aquí se publica en todas las páginas.
+// Su espejo está en src/data/site.json, que se mantiene a mano.
+const SITIO = 'https://ccaytosaqp.org';
 
 export default defineConfig({
   site: SITIO,

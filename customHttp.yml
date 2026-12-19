@@ -1,0 +1,51 @@
+# Cabeceras HTTP que sirve AWS Amplify.
+#
+# Amplify lee este archivo de la raíz del repositorio. Sin él el sitio funciona
+# igual, pero va sin ninguna de estas protecciones.
+#
+# El sitio envía 12 KB de JavaScript propio y nada de terceros: ni CDN, ni
+# fuentes externas, ni analítica. Eso permite una política de contenido
+# estricta, que es la que de verdad frena un XSS. Si algún día se añade una
+# herramienta externa, hay que ampliar la lista o dejará de cargar — y es
+# preferible enterarse así a tener la puerta abierta por si acaso.
+#
+#   `'unsafe-inline'` en script-src: el preloader va en un `<script is:inline>`
+#   dentro del HTML, que es lo que permite que no aparezca si el JS falla.
+#   En style-src, por los `style="--_duracion:38s"` de los componentes.
+
+customHeaders:
+  - pattern: '**'
+    headers:
+      - key: Content-Security-Policy
+        value: >-
+          default-src 'self';
+          script-src 'self' 'unsafe-inline';
+          style-src 'self' 'unsafe-inline';
+          img-src 'self' data:;
+          font-src 'self';
+          connect-src 'self' https://script.google.com https://script.googleusercontent.com;
+          form-action 'self' https://script.google.com;
+          frame-ancestors 'none';
+          base-uri 'self';
+          object-src 'none'
+      - key: Strict-Transport-Security
+        value: 'max-age=31536000; includeSubDomains'
+      - key: X-Content-Type-Options
+        value: nosniff
+      - key: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - key: Permissions-Policy
+        value: 'camera=(), microphone=(), geolocation=(), interest-cohort=()'
+
+  # Los archivos con huella en el nombre (`/_astro/algo.a1b2c3.css`) no cambian
+  # nunca: si cambia el contenido, cambia el nombre. Se pueden cachear un año.
+  - pattern: '/_astro/**'
+    headers:
+      - key: Cache-Control
+        value: 'public, max-age=31536000, immutable'
+
+  # El HTML sí cambia con cada despliegue: se revalida siempre.
+  - pattern: '**/*.html'
+    headers:
+      - key: Cache-Control
+        value: 'public, max-age=0, must-revalidate'

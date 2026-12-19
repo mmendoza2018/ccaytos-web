@@ -36,7 +36,8 @@ stack:
 hosting:
   plataforma: github-pages
   repo: TODO                     # idealmente en una organización de GitHub de Ccaytos
-  dominio: TODO
+  plataforma: aws-amplify        # decidido el 2026-12-19
+  dominio: ccaytosaqp.org
   dueno_dominio: TODO
   correo_institucional: ccaytosaqp2022@gmail.com
   analitica: cloudflare-web-analytics   # alternativa: goatcounter
