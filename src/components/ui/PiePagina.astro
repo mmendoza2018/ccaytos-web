@@ -61,9 +61,20 @@ const hayCorreo = Boolean(site.correo) && !String(site.correo).startsWith('PENDI
       </div>
     </div>
 
-    <p class="pie__legal">
-      © {anio} {site.nombre} · Arequipa, Perú ·{' '}
-      <a href="/privacidad/">Aviso de privacidad</a>
-    </p>
+    <div class="pie__legal">
+      <p>
+        © {anio} {site.nombre} · Arequipa, Perú ·{' '}
+        <a href="/privacidad/">Aviso de privacidad</a>
+      </p>
+      {/* La firma va al otro extremo de la misma línea, no debajo del aviso
+          legal: son cosas distintas y juntas se leerían como una sola. */}
+      <p class="pie__firma">
+        Desarrollado por{' '}
+        <a href="https://mimesoft.site/" rel="noopener" target="_blank">
+          Miguel Mendoza
+          <span class="solo-lectores"> (se abre en una pestaña nueva)</span>
+        </a>
+      </p>
+    </div>
   </div>
 </footer>

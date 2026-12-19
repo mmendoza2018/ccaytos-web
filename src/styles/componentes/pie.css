@@ -21,4 +21,12 @@
   border-block-start: 1px solid var(--color-base-borde);
   color: var(--color-base-texto-suave);
   font-size: var(--font-size-nota);
+  /* Aviso legal a un extremo y firma al otro. Con `wrap`, en móvil se apilan
+     solas en vez de comprimirse hasta partir las palabras. */
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  justify-content: space-between;
+  align-items: baseline;
 }
+.pie__legal p { margin: 0; }
