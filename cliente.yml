@@ -43,15 +43,17 @@ hosting:
 
 formularios:
   backend: apps-script
-  endpoint: TODO
+  endpoint: https://script.google.com/macros/s/AKfycbzuM4sYRUjMANqxfaJWRsLQHNqCpZZGJK28j86T13Pqwcd9eg_MfENZRDL5mTqjVWdRcw/exec
   antispam: honeypot            # Turnstile NO está puesto: no hay widget en el
                                 # marcado ni `token` en el envío. Si el servidor
                                 # lo exigiera, rechazaría todos los envíos.
-  destino: TODO                  # Google Sheet de Ccaytos + aviso por correo a quién
-  requeridos:
-    - alianzas
+  destino: >-                    # hoja «Ccaytos · Formularios web», cuenta
+    ccaytosaqp2022@gmail.com     # ccaytosaqp2022@gmail.com. El correo del aviso
+                                 # vive en la propiedad AVISAR_A del script, no
+                                 # en el repo.
+  requeridos:                    # dos pestañas desde el 2026-12-18; «alianzas»
+    - contacto                   # entra por `contacto` con motivo fijo
     - voluntariado
-    - contacto
 
 presupuesto_rendimiento:
   lcp_movil_s: 2.5

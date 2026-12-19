@@ -5,10 +5,9 @@
 
 - **Fase actual:** 8 — Páginas · **20 rutas públicas, todas terminadas**
 - **Desde:** 2026-12-11
-- **Próxima acción:** desbloquear el **endpoint de formularios** (bloqueo F). El script
-  y el instructivo ya están escritos: `scripts/apps-script/Codigo.gs` y
-  `docs/COMO-CONECTAR-EL-FORMULARIO.md`. Solo falta que Miguel lo despliegue y pase la
-  URL.
+- **Próxima acción:** el **repositorio y el despliegue** (bloqueo H). Va a AWS Amplify.
+  Hasta que exista el repo remoto no se puede publicar nada. El dominio ya lo tiene
+  Miguel; falta el dato para `astro.config.mjs` y `site.json`.
 - **Objetivo vigente (2026-12-18): una primera versión presentable.** Criterio: que un
   visitante no lea en ningún sitio que algo «todavía no está». Se comprueba con
   `grep -riE "en preparación|contenido pendiente|próximamente|sin medir" dist` sobre el
@@ -63,7 +62,7 @@ y 6 avanzan sin ellos.
 | A | ~~Logo en vector~~ | — | — | ✅ **resuelto 2026-12-11**: trazado a SVG real desde el JPG (`public/marca.svg`, 4 KB) |
 | B | ~~Plan de Figma~~ | — | — | ✅ **resuelto por ADR-0002**: no se usa Figma |
 | C | **Cifras de impacto** — `/impacto/` publica los 3 indicadores con respaldo y resume los 5 que faltan en una línea. En cuanto haya cifra con fuente se escribe en `indicadores` del `.md` del proyecto y aparece sola | 8 | Miguel | 🔵 ya no bloquea nada |
-| F | **Endpoint de formularios** (Apps Script → hoja) — **el único bloqueo duro de la primera versión.** Sin él los 5 formularios no recogen nada: en producción no se dibujan los campos, se ofrecen las tres redes (`src/data/formularios.js`). Al pegar la URL se encienden solos. Script y pasos entregados | 8, 10 | Miguel | ⚠️ **abierto · listo para desplegar** |
+| F | ~~Endpoint de formularios~~ | — | — | ✅ **resuelto 2026-12-19**: desplegado y conectado. Probado contra el endpoint real: los dos formularios guardan, el honeypot descarta en silencio, un tipo inventado y un correo mal escrito se rechazan |
 | G | ~~WhatsApp y correo institucional~~ | — | — | ✅ **resuelto 2026-12-18**: `ccaytosaqp2022@gmail.com` en el pie, en `/contacto/`, en `/dona/` y como respaldo de los dos formularios |
 | D | **Fotos del eje educativo** — solo hay 2 en todo el archivo | 8 | Miguel | ⚠️ abierto |
 | E | **Dominio** — Miguel lo tiene (2026-12-18); falta decirlo aquí. `astro.config.mjs` usa `https://ccaytos.org` como marcador: cambio de una línea ahí y otra en `site.json` | 10 | Miguel | ⚠️ pendiente de dato |
