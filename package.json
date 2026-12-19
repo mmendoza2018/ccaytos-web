@@ -15,7 +15,8 @@
     "verificar": "npm run contraste && npm run pendientes && npm run build",
     "pendientes": "node scripts/pendientes.mjs",
     "tokens-usados": "node scripts/tokens-usados.mjs",
-    "logos": "node scripts/logos.mjs"
+    "logos": "node scripts/logos.mjs",
+    "probar-formulario": "node scripts/apps-script/probar.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
