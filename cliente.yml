@@ -36,7 +36,10 @@ stack:
 hosting:
   plataforma: github-pages
   repo: TODO                     # idealmente en una organización de GitHub de Ccaytos
-  plataforma: aws-amplify        # decidido el 2026-12-19
+  plataforma: github-pages       # decidido el 2026-12-19: AWS pide tarjeta
+                                 # para abrir la cuenta y el cliente no quiere darla.
+                                 # Obliga a repositorio PÚBLICO (Pages privado es de pago)
+                                 # y no admite cabeceras HTTP propias.
   dominio: ccaytosaqp.org
   dueno_dominio: TODO
   correo_institucional: ccaytosaqp2022@gmail.com

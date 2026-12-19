@@ -1,0 +1,77 @@
+# Compila el sitio y lo publica en GitHub Pages en cada push a `main`.
+#
+# ---------------------------------------------------------------------------
+# Lo que NO hay que quitar:
+#
+# 1. `node-version: 22`. Astro 7 exige >= 22.23.4 (ver `engines` en
+#    package.json). El corredor de GitHub trae una versión anterior por
+#    defecto y la compilación falla con un error de sintaxis que no se parece
+#    en nada a la causa real.
+#
+# 2. `npm ci`, no `npm install`. Instala exactamente lo del package-lock.json,
+#    así lo que se publica es lo que se probó en local.
+#
+# 3. Los dos trabajos separados. GitHub Pages exige que la publicación ocurra
+#    en un `environment: github-pages`; meterlo todo en uno no despliega.
+#
+# El paso de verificación va ANTES de compilar a propósito: si un par de
+# colores deja de cumplir el contraste AA, el despliegue no sale. Una web
+# institucional que se vuelve ilegible en producción es peor que una que no
+# se actualiza.
+# ---------------------------------------------------------------------------
+
+name: Desplegar a GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Permite relanzarlo a mano desde la pestaña Actions sin tocar el código.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si llegan dos push seguidos, que no se pisen. No se cancela el que está en
+# marcha: un despliegue a medias deja el sitio inconsistente.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Verificar contraste y pendientes
+        run: npm run contraste && npm run pendientes
+
+      - name: Compilar
+        # `npm run build` regenera los tokens y falla si alguna hoja usa uno
+        # que no existe. Un token inexistente no da error en CSS: se resuelve
+        # a nada y el estilo desaparece en silencio.
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  desplegar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4
